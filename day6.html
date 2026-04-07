@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6: Dictionaries & Sets | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #7C3AED;
+    --week-dark: #6D28D9;
+    --week-light: #EDE9FE;
+    --week-bg: #F5F3FF;
+    --week-border: #C4B5FD;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html" class="active"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#EDE9FE;color:#6D28D9">Week 2: Data Structures & OOP</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:40%;background:#7C3AED"></div></div>
+        <span class="progress-label">6/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#6D28D9,#7C3AED)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 6</div>
+        <h1 class="day-title">Dictionaries & Sets</h1>
+        <p class="day-week">Week 2: Data Structures & OOP</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<p class="content-p">By the end of Day 6 you will be able to:</p>
+<p class="content-p">  1. Create, access, modify, and delete entries in a Python dictionary.</p>
+<p class="content-p">  2. Use all major dictionary methods: keys(), values(), items(), get(),</p>
+<p class="content-p">     setdefault(), update(), pop(), clear().</p>
+<p class="content-p">  3. Write dictionary comprehensions for concise data transformation.</p>
+<p class="content-p">  4. Create and manipulate sets, including frozen sets.</p>
+<p class="content-p">  5. Apply set operations: union, intersection, difference, symmetric difference.</p>
+<p class="content-p">  6. Choose the right data structure (list vs tuple vs dict vs set) for a task.</p>
+<p class="content-p">  7. Build a complete command-line Contact Book application.</p>
+<p class="content-p">  8. Review and consolidate everything covered in Days 1–5.</p>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== PART 1: DICTIONARIES ===</p>
+<div class="spacer"></div>
+<p class="content-p">A dictionary maps KEYS to VALUES. Think of a real dictionary: you look up a</p>
+<p class="content-p">word (key) to find its definition (value). Dictionaries are:</p>
+<p class="content-p">  - Ordered (Python 3.7+, insertion order is preserved)</p>
+<p class="content-p">  - Mutable (you can change them)</p>
+<p class="content-p">  - Indexed by keys, not by position numbers</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.1 Creating Dictionaries</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Empty dictionary</p>
+<p class="content-p">empty = {}</p>
+<p class="content-p">also_empty = dict()</p>
+<div class="spacer"></div>
+<p class="content-p"># Dictionary with initial data</p>
+<p class="content-p">person = {</p>
+<p class="content-p">    &quot;name&quot;: &quot;Alice&quot;,</p>
+<p class="content-p">    &quot;age&quot;: 30,</p>
+<p class="content-p">    &quot;city&quot;: &quot;New York&quot;</p>
+<p class="content-p">}</p>
+<div class="spacer"></div>
+<p class="content-p"># Keys can be strings, integers, or any immutable type</p>
+<p class="content-p">mixed_keys = {</p>
+<p class="content-p">    1: &quot;one&quot;,</p>
+<p class="content-p">    &quot;two&quot;: 2,</p>
+<p class="content-p">    (3, 4): &quot;tuple key&quot;      # tuples can be keys, lists cannot!</p>
+<p class="content-p">}</p>
+<div class="spacer"></div>
+<p class="content-p"># dict() constructor with keyword arguments</p>
+<p class="content-p">car = dict(make=&quot;Toyota&quot;, model=&quot;Corolla&quot;, year=2022)</p>
+<div class="spacer"></div>
+<p class="content-p"># Building from a list of pairs</p>
+<p class="content-p">pairs = [(&quot;a&quot;, 1), (&quot;b&quot;, 2), (&quot;c&quot;, 3)]</p>
+<p class="content-p">from_pairs = dict(pairs)</p>
+<p class="content-p">print(from_pairs)   # {&#x27;a&#x27;: 1, &#x27;b&#x27;: 2, &#x27;c&#x27;: 3}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.2 Accessing Values</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">person = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30, &quot;city&quot;: &quot;New York&quot;}</p>
+<div class="spacer"></div>
+<p class="content-p"># Square-bracket access — raises KeyError if key doesn&#x27;t exist</p>
+<p class="content-p">print(person[&quot;name&quot;])    # Alice</p>
+<div class="spacer"></div>
+<p class="content-p"># .get() — returns None (or a default) if key is missing; NEVER raises error</p>
+<p class="content-p">print(person.get(&quot;age&quot;))           # 30</p>
+<p class="content-p">print(person.get(&quot;salary&quot;))        # None</p>
+<p class="content-p">print(person.get(&quot;salary&quot;, 0))     # 0  ← safer pattern</p>
+<div class="spacer"></div>
+<p class="content-p"># Check membership</p>
+<p class="content-p">print(&quot;name&quot; in person)    # True</p>
+<p class="content-p">print(&quot;email&quot; in person)   # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.3 Updating and Adding Entries</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">person = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30}</p>
+<div class="spacer"></div>
+<p class="content-p"># Add a new key-value pair</p>
+<p class="content-p">person[&quot;email&quot;] = &quot;alice@example.com&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Update an existing value</p>
+<p class="content-p">person[&quot;age&quot;] = 31</p>
+<div class="spacer"></div>
+<p class="content-p"># .update() merges another dict (or key=value pairs) in</p>
+<p class="content-p">person.update({&quot;city&quot;: &quot;Boston&quot;, &quot;age&quot;: 32})</p>
+<p class="content-p">person.update(country=&quot;USA&quot;)</p>
+<p class="content-p">print(person)</p>
+<p class="content-p"># {&#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;age&#x27;: 32, &#x27;email&#x27;: &#x27;alice@example.com&#x27;,</p>
+<p class="content-p">#  &#x27;city&#x27;: &#x27;Boston&#x27;, &#x27;country&#x27;: &#x27;USA&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.4 Deleting Entries</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">person = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30, &quot;city&quot;: &quot;New York&quot;}</p>
+<div class="spacer"></div>
+<p class="content-p"># del statement — raises KeyError if missing</p>
+<p class="content-p">del person[&quot;city&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p"># .pop() — removes and RETURNS the value; optional default prevents error</p>
+<p class="content-p">age = person.pop(&quot;age&quot;)          # returns 30</p>
+<p class="content-p">score = person.pop(&quot;score&quot;, 0)   # returns 0 without error</p>
+<div class="spacer"></div>
+<p class="content-p"># .popitem() — removes and returns the LAST inserted (key, value) pair</p>
+<p class="content-p">last = person.popitem()</p>
+<div class="spacer"></div>
+<p class="content-p"># .clear() — empties the entire dictionary</p>
+<p class="content-p">person.clear()</p>
+<p class="content-p">print(person)   # {}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.5 Dictionary Methods</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">inventory = {&quot;apples&quot;: 5, &quot;bananas&quot;: 12, &quot;cherries&quot;: 3}</p>
+<div class="spacer"></div>
+<p class="content-p"># .keys()   → view of all keys</p>
+<p class="content-p">print(inventory.keys())    # dict_keys([&#x27;apples&#x27;, &#x27;bananas&#x27;, &#x27;cherries&#x27;])</p>
+<div class="spacer"></div>
+<p class="content-p"># .values() → view of all values</p>
+<p class="content-p">print(inventory.values())  # dict_values([5, 12, 3])</p>
+<div class="spacer"></div>
+<p class="content-p"># .items()  → view of (key, value) tuples — great for looping!</p>
+<p class="content-p">for item, qty in inventory.items():</p>
+<p class="content-p">    print(f&quot;{item}: {qty}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># .setdefault() — returns value if key exists; otherwise inserts with default</p>
+<p class="content-p">inventory.setdefault(&quot;mangoes&quot;, 0)   # adds &quot;mangoes&quot;: 0</p>
+<p class="content-p">inventory.setdefault(&quot;apples&quot;, 99)   # does NOT change existing &quot;apples&quot;: 5</p>
+<p class="content-p">print(inventory[&quot;apples&quot;])   # 5 (unchanged)</p>
+<p class="content-p">print(inventory[&quot;mangoes&quot;])  # 0 (newly inserted)</p>
+<div class="spacer"></div>
+<p class="content-p"># Nested dictionaries</p>
+<p class="content-p">students = {</p>
+<p class="content-p">    &quot;Alice&quot;: {&quot;grade&quot;: &quot;A&quot;, &quot;score&quot;: 95},</p>
+<p class="content-p">    &quot;Bob&quot;:   {&quot;grade&quot;: &quot;B&quot;, &quot;score&quot;: 82}</p>
+<p class="content-p">}</p>
+<p class="content-p">print(students[&quot;Alice&quot;][&quot;score&quot;])   # 95</p>
+<p class="content-p">students[&quot;Carol&quot;] = {&quot;grade&quot;: &quot;A&quot;, &quot;score&quot;: 91}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.6 Iterating Over Dictionaries</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">scores = {&quot;math&quot;: 90, &quot;english&quot;: 85, &quot;science&quot;: 92}</p>
+<div class="spacer"></div>
+<p class="content-p"># Iterate keys (default)</p>
+<p class="content-p">for subject in scores:</p>
+<p class="content-p">    print(subject)</p>
+<div class="spacer"></div>
+<p class="content-p"># Iterate values</p>
+<p class="content-p">for score in scores.values():</p>
+<p class="content-p">    print(score)</p>
+<div class="spacer"></div>
+<p class="content-p"># Iterate key-value pairs (most common pattern)</p>
+<p class="content-p">for subject, score in scores.items():</p>
+<p class="content-p">    print(f&quot;{subject}: {score}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Sorted iteration</p>
+<p class="content-p">for subject in sorted(scores):</p>
+<p class="content-p">    print(f&quot;{subject}: {scores[subject]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.7 Dictionary Comprehensions</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Basic: {key_expr: value_expr for item in iterable}</p>
+<p class="content-p">squares = {n: n**2 for n in range(1, 6)}</p>
+<p class="content-p">print(squares)   # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</p>
+<div class="spacer"></div>
+<p class="content-p"># With condition</p>
+<p class="content-p">even_squares = {n: n**2 for n in range(1, 11) if n % 2 == 0}</p>
+<div class="spacer"></div>
+<p class="content-p"># Transform existing dict (swap keys and values)</p>
+<p class="content-p">original = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}</p>
+<p class="content-p">inverted = {v: k for k, v in original.items()}</p>
+<p class="content-p">print(inverted)   # {1: &#x27;a&#x27;, 2: &#x27;b&#x27;, 3: &#x27;c&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p"># Count character frequencies</p>
+<p class="content-p">text = &quot;hello&quot;</p>
+<p class="content-p">freq = {char: text.count(char) for char in set(text)}</p>
+<p class="content-p">print(freq)   # {&#x27;h&#x27;: 1, &#x27;e&#x27;: 1, &#x27;l&#x27;: 2, &#x27;o&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p"># Conditional value transformation</p>
+<p class="content-p">prices = {&quot;apple&quot;: 1.2, &quot;banana&quot;: 0.5, &quot;cherry&quot;: 3.0}</p>
+<p class="content-p">discounted = {item: round(price * 0.9, 2)</p>
+<p class="content-p">              for item, price in prices.items()</p>
+<p class="content-p">              if price &gt; 1.0}</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">=== PART 2: SETS ===</p>
+<div class="spacer"></div>
+<p class="content-p">A set is an UNORDERED collection of UNIQUE elements. Great for:</p>
+<p class="content-p">  - Removing duplicates from a list</p>
+<p class="content-p">  - Testing membership quickly (O(1) average)</p>
+<p class="content-p">  - Mathematical set operations</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">2.1 Creating Sets</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Curly braces — but {} creates a dict, not a set!</p>
+<p class="content-p">fruits = {&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;apple&quot;}  # duplicate removed</p>
+<p class="content-p">print(fruits)   # {&#x27;cherry&#x27;, &#x27;banana&#x27;, &#x27;apple&#x27;} — order is not guaranteed</p>
+<div class="spacer"></div>
+<p class="content-p"># set() constructor</p>
+<p class="content-p">from_list = set([1, 2, 3, 2, 1])</p>
+<p class="content-p">print(from_list)   # {1, 2, 3}</p>
+<div class="spacer"></div>
+<p class="content-p"># Empty set MUST use set(), not {}</p>
+<p class="content-p">empty_set = set()</p>
+<div class="spacer"></div>
+<p class="content-p"># Sets can hold any hashable (immutable) type</p>
+<p class="content-p">mixed = {1, &quot;hello&quot;, 3.14, (1, 2)}  # OK</p>
+<p class="content-p"># mixed = {1, [1,2]}  ← TypeError: list is unhashable</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">2.2 Adding and Removing Elements</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">colors = {&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;}</p>
+<div class="spacer"></div>
+<p class="content-p"># .add() — adds one element (no error if already present)</p>
+<p class="content-p">colors.add(&quot;yellow&quot;)</p>
+<p class="content-p">colors.add(&quot;red&quot;)    # silently ignored</p>
+<div class="spacer"></div>
+<p class="content-p"># .remove() — raises KeyError if not found</p>
+<p class="content-p">colors.remove(&quot;green&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># .discard() — NEVER raises an error; safe to use</p>
+<p class="content-p">colors.discard(&quot;purple&quot;)   # no error even though &quot;purple&quot; isn&#x27;t there</p>
+<div class="spacer"></div>
+<p class="content-p"># .pop() — removes and returns an ARBITRARY element (sets are unordered)</p>
+<p class="content-p">removed = colors.pop()</p>
+<div class="spacer"></div>
+<p class="content-p"># .clear() — empties the set</p>
+<p class="content-p">colors.clear()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">2.3 Set Operations</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">A = {1, 2, 3, 4, 5}</p>
+<p class="content-p">B = {4, 5, 6, 7, 8}</p>
+<div class="spacer"></div>
+<p class="content-p"># Union — all elements from both sets</p>
+<p class="content-p">print(A | B)          # {1, 2, 3, 4, 5, 6, 7, 8}</p>
+<p class="content-p">print(A.union(B))     # same result</p>
+<div class="spacer"></div>
+<p class="content-p"># Intersection — only elements in BOTH sets</p>
+<p class="content-p">print(A &amp; B)                  # {4, 5}</p>
+<p class="content-p">print(A.intersection(B))      # same result</p>
+<div class="spacer"></div>
+<p class="content-p"># Difference — elements in A but NOT in B</p>
+<p class="content-p">print(A - B)                  # {1, 2, 3}</p>
+<p class="content-p">print(A.difference(B))        # same result</p>
+<div class="spacer"></div>
+<p class="content-p"># Symmetric Difference — elements in either but NOT both</p>
+<p class="content-p">print(A ^ B)                           # {1, 2, 3, 6, 7, 8}</p>
+<p class="content-p">print(A.symmetric_difference(B))       # same result</p>
+<div class="spacer"></div>
+<p class="content-p"># Subset / Superset checks</p>
+<p class="content-p">small = {1, 2}</p>
+<p class="content-p">print(small.issubset(A))    # True  — all of small is in A</p>
+<p class="content-p">print(A.issuperset(small))  # True  — A contains all of small</p>
+<p class="content-p">print(A.isdisjoint(B))      # False — they share elements 4 and 5</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">2.4 Practical Set Uses</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Remove duplicates from a list (order NOT preserved)</p>
+<p class="content-p">numbers = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]</p>
+<p class="content-p">unique = list(set(numbers))</p>
+<p class="content-p">print(unique)   # some order: [1, 2, 3, 4, 5, 6, 9]</p>
+<div class="spacer"></div>
+<p class="content-p"># Remove duplicates preserving order (Python 3.7+ dict trick)</p>
+<p class="content-p">unique_ordered = list(dict.fromkeys(numbers))</p>
+<p class="content-p">print(unique_ordered)   # [3, 1, 4, 5, 9, 2, 6]</p>
+<div class="spacer"></div>
+<p class="content-p"># Fast membership testing</p>
+<p class="content-p">valid_users = {&quot;alice&quot;, &quot;bob&quot;, &quot;carol&quot;}</p>
+<p class="content-p">user_input = &quot;bob&quot;</p>
+<p class="content-p">if user_input in valid_users:          # O(1) — much faster than a list</p>
+<p class="content-p">    print(&quot;Access granted&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Find common elements between two lists</p>
+<p class="content-p">list1 = [1, 2, 3, 4, 5]</p>
+<p class="content-p">list2 = [3, 4, 5, 6, 7]</p>
+<p class="content-p">common = set(list1) &amp; set(list2)</p>
+<p class="content-p">print(common)   # {3, 4, 5}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">2.5 frozenset</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># frozenset is an IMMUTABLE set — can be used as a dict key or in another set</p>
+<p class="content-p">fs = frozenset([1, 2, 3])</p>
+<p class="content-p">print(fs)   # frozenset({1, 2, 3})</p>
+<div class="spacer"></div>
+<p class="content-p"># Cannot modify</p>
+<p class="content-p"># fs.add(4)  ← AttributeError</p>
+<div class="spacer"></div>
+<p class="content-p"># Use as dict key</p>
+<p class="content-p">graph = {</p>
+<p class="content-p">    frozenset({&quot;A&quot;, &quot;B&quot;}): 10,   # edge A-B has weight 10</p>
+<p class="content-p">    frozenset({&quot;B&quot;, &quot;C&quot;}): 20</p>
+<p class="content-p">}</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">=== SUMMARY TABLE: Choosing the Right Structure ===</p>
+<div class="spacer"></div>
+<p class="content-p">| Need                              | Use        |</p>
+<p class="content-p">|-----------------------------------|------------|</p>
+<p class="content-p">| Ordered, allow duplicates         | list       |</p>
+<p class="content-p">| Ordered, immutable, allow dups    | tuple      |</p>
+<p class="content-p">| Key-value mapping                 | dict       |</p>
+<p class="content-p">| Unique elements, fast lookup      | set        |</p>
+<p class="content-p">| Unique elements, immutable        | frozenset  |</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Create and Print a Dictionary</p>
+<p class="content-p">Create a dictionary with 5 key-value pairs representing a student&#x27;s profile</p>
+<p class="content-p">(name, age, major, gpa, year). Print each key and value on separate lines.</p>
+<div class="spacer"></div>
+<p class="content-p">student = {</p>
+<p class="content-p">    &quot;name&quot;: &quot;Alice&quot;,</p>
+<p class="content-p">    &quot;age&quot;: 20,</p>
+<p class="content-p">    &quot;major&quot;: &quot;Computer Science&quot;,</p>
+<p class="content-p">    &quot;gpa&quot;: 3.8,</p>
+<p class="content-p">    &quot;year&quot;: 2</p>
+<p class="content-p">}</p>
+<p class="content-p">for key, value in student.items():</p>
+<p class="content-p">    print(f&quot;{key}: {value}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 2 — Safe Key Access</p>
+<p class="content-p">Given the student dict above, use .get() to safely retrieve &quot;scholarship&quot;</p>
+<p class="content-p">(which doesn&#x27;t exist). Print &quot;Not available&quot; if the key is missing.</p>
+<div class="spacer"></div>
+<p class="content-p">status = student.get(&quot;scholarship&quot;, &quot;Not available&quot;)</p>
+<p class="content-p">print(status)   # Not available</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 3 — Update and Add</p>
+<p class="content-p">Add an &quot;email&quot; key to the student dict and update the &quot;gpa&quot; to 3.9.</p>
+<div class="spacer"></div>
+<p class="content-p">student[&quot;email&quot;] = &quot;alice@university.edu&quot;</p>
+<p class="content-p">student[&quot;gpa&quot;] = 3.9</p>
+<p class="content-p">print(student)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 4 — Delete and Pop</p>
+<p class="content-p">Remove &quot;year&quot; with del. Use .pop() to remove &quot;age&quot; and store its value.</p>
+<div class="spacer"></div>
+<p class="content-p">del student[&quot;year&quot;]</p>
+<p class="content-p">age_value = student.pop(&quot;age&quot;)</p>
+<p class="content-p">print(f&quot;Removed age: {age_value}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 5 — Count Frequencies</p>
+<p class="content-p">Write a function that counts how often each character appears in a string.</p>
+<div class="spacer"></div>
+<p class="content-p">def char_frequency(text):</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    for char in text:</p>
+<p class="content-p">        freq[char] = freq.get(char, 0) + 1</p>
+<p class="content-p">    return freq</p>
+<div class="spacer"></div>
+<p class="content-p">print(char_frequency(&quot;mississippi&quot;))</p>
+<p class="content-p"># {&#x27;m&#x27;: 1, &#x27;i&#x27;: 4, &#x27;s&#x27;: 4, &#x27;p&#x27;: 2}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 6 — Word Frequency</p>
+<p class="content-p">Count word frequencies in a sentence (case-insensitive).</p>
+<div class="spacer"></div>
+<p class="content-p">def word_frequency(sentence):</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    for word in sentence.lower().split():</p>
+<p class="content-p">        freq[word] = freq.get(word, 0) + 1</p>
+<p class="content-p">    return freq</p>
+<div class="spacer"></div>
+<p class="content-p">result = word_frequency(&quot;the cat sat on the mat the cat&quot;)</p>
+<p class="content-p">print(result)  # {&#x27;the&#x27;: 3, &#x27;cat&#x27;: 2, &#x27;sat&#x27;: 1, &#x27;on&#x27;: 1, &#x27;mat&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 7 — Invert a Dictionary</p>
+<p class="content-p">Swap keys and values. Assume values are unique.</p>
+<div class="spacer"></div>
+<p class="content-p">def invert_dict(d):</p>
+<p class="content-p">    return {v: k for k, v in d.items()}</p>
+<div class="spacer"></div>
+<p class="content-p">original = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}</p>
+<p class="content-p">print(invert_dict(original))   # {1: &#x27;a&#x27;, 2: &#x27;b&#x27;, 3: &#x27;c&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 8 — Merge Two Dicts</p>
+<p class="content-p">Merge dict2 into dict1. Values from dict2 should overwrite on conflict.</p>
+<div class="spacer"></div>
+<p class="content-p">dict1 = {&quot;a&quot;: 1, &quot;b&quot;: 2}</p>
+<p class="content-p">dict2 = {&quot;b&quot;: 99, &quot;c&quot;: 3}</p>
+<p class="content-p">merged = {<strong>dict1, </strong>dict2}    # ** unpacking trick</p>
+<p class="content-p">print(merged)   # {&#x27;a&#x27;: 1, &#x27;b&#x27;: 99, &#x27;c&#x27;: 3}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 9 — Group Items by First Letter</p>
+<p class="content-p">Given a list of words, create a dict where each key is a letter and the</p>
+<p class="content-p">value is a list of words starting with that letter.</p>
+<div class="spacer"></div>
+<p class="content-p">def group_by_first_letter(words):</p>
+<p class="content-p">    groups = {}</p>
+<p class="content-p">    for word in words:</p>
+<p class="content-p">        key = word[0].upper()</p>
+<p class="content-p">        groups.setdefault(key, []).append(word)</p>
+<p class="content-p">    return groups</p>
+<div class="spacer"></div>
+<p class="content-p">words = [&quot;apple&quot;, &quot;avocado&quot;, &quot;banana&quot;, &quot;blueberry&quot;, &quot;cherry&quot;]</p>
+<p class="content-p">print(group_by_first_letter(words))</p>
+<p class="content-p"># {&#x27;A&#x27;: [&#x27;apple&#x27;, &#x27;avocado&#x27;], &#x27;B&#x27;: [&#x27;banana&#x27;, &#x27;blueberry&#x27;], &#x27;C&#x27;: [&#x27;cherry&#x27;]}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 10 — Set Basics</p>
+<p class="content-p">Create two sets of numbers 1-5 and 3-7. Print their union, intersection,</p>
+<p class="content-p">and difference.</p>
+<div class="spacer"></div>
+<p class="content-p">A = set(range(1, 6))</p>
+<p class="content-p">B = set(range(3, 8))</p>
+<p class="content-p">print(&quot;Union:&quot;, A | B)           # {1, 2, 3, 4, 5, 6, 7}</p>
+<p class="content-p">print(&quot;Intersection:&quot;, A &amp; B)    # {3, 4, 5}</p>
+<p class="content-p">print(&quot;A - B:&quot;, A - B)           # {1, 2}</p>
+<p class="content-p">print(&quot;B - A:&quot;, B - A)           # {6, 7}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 11 — Remove Duplicates from a List</p>
+<p class="content-p">Remove duplicates while preserving order.</p>
+<div class="spacer"></div>
+<p class="content-p">def remove_duplicates(items):</p>
+<p class="content-p">    seen = set()</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for item in items:</p>
+<p class="content-p">        if item not in seen:</p>
+<p class="content-p">            result.append(item)</p>
+<p class="content-p">            seen.add(item)</p>
+<p class="content-p">    return result</p>
+<div class="spacer"></div>
+<p class="content-p">print(remove_duplicates([3, 1, 4, 1, 5, 9, 2, 6, 5, 3]))</p>
+<p class="content-p"># [3, 1, 4, 5, 9, 2, 6]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 12 — Anagram Checker Using Sets/Dicts</p>
+<p class="content-p">Two words are anagrams if they contain the same characters with same counts.</p>
+<div class="spacer"></div>
+<p class="content-p">def is_anagram(word1, word2):</p>
+<p class="content-p">    # Using dict comparison</p>
+<p class="content-p">    def char_count(w):</p>
+<p class="content-p">        return {c: w.count(c) for c in w}</p>
+<p class="content-p">    return char_count(word1.lower()) == char_count(word2.lower())</p>
+<div class="spacer"></div>
+<p class="content-p">print(is_anagram(&quot;listen&quot;, &quot;silent&quot;))   # True</p>
+<p class="content-p">print(is_anagram(&quot;hello&quot;, &quot;world&quot;))     # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 13 — Dict Comprehension: Filter by Value</p>
+<p class="content-p">From a scores dictionary, keep only scores &gt;= 80.</p>
+<div class="spacer"></div>
+<p class="content-p">scores = {&quot;Alice&quot;: 92, &quot;Bob&quot;: 74, &quot;Carol&quot;: 88, &quot;Dave&quot;: 61, &quot;Eve&quot;: 95}</p>
+<p class="content-p">passing = {name: score for name, score in scores.items() if score &gt;= 80}</p>
+<p class="content-p">print(passing)   # {&#x27;Alice&#x27;: 92, &#x27;Carol&#x27;: 88, &#x27;Eve&#x27;: 95}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 14 — Set Comprehension</p>
+<p class="content-p">Create a set of all even squares from 1 to 10.</p>
+<div class="spacer"></div>
+<p class="content-p">even_squares = {n**2 for n in range(1, 11) if n % 2 == 0}</p>
+<p class="content-p">print(even_squares)   # {4, 16, 36, 64, 100}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 15 — Nested Dict Access</p>
+<p class="content-p">Given a nested dictionary of countries and capitals, write a function that</p>
+<p class="content-p">returns the capital of a given country, or &quot;Unknown&quot; if not found.</p>
+<div class="spacer"></div>
+<p class="content-p">world = {</p>
+<p class="content-p">    &quot;France&quot;: {&quot;capital&quot;: &quot;Paris&quot;, &quot;population&quot;: 67_000_000},</p>
+<p class="content-p">    &quot;Japan&quot;:  {&quot;capital&quot;: &quot;Tokyo&quot;, &quot;population&quot;: 126_000_000},</p>
+<p class="content-p">    &quot;Brazil&quot;: {&quot;capital&quot;: &quot;Brasília&quot;, &quot;population&quot;: 213_000_000}</p>
+<p class="content-p">}</p>
+<div class="spacer"></div>
+<p class="content-p">def get_capital(country):</p>
+<p class="content-p">    country_info = world.get(country, {})</p>
+<p class="content-p">    return country_info.get(&quot;capital&quot;, &quot;Unknown&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(get_capital(&quot;Japan&quot;))    # Tokyo</p>
+<p class="content-p">print(get_capital(&quot;Canada&quot;))   # Unknown</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Most Common Word</p>
+<p class="content-p">Write a function most_common_word(text) that returns the word appearing most</p>
+<p class="content-p">often in a string (case-insensitive). If there&#x27;s a tie, return any.</p>
+<div class="spacer"></div>
+<p class="content-p">def most_common_word(text):</p>
+<p class="content-p">    words = text.lower().split()</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    for word in words:</p>
+<p class="content-p">        freq[word] = freq.get(word, 0) + 1</p>
+<p class="content-p">    return max(freq, key=freq.get)</p>
+<div class="spacer"></div>
+<p class="content-p">print(most_common_word(&quot;the quick brown fox jumps over the lazy dog the&quot;))</p>
+<p class="content-p"># &quot;the&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 2 — Phone Book App</p>
+<p class="content-p">Implement a phone book with add, search, and delete operations.</p>
+<div class="spacer"></div>
+<p class="content-p">class PhoneBook:</p>
+<p class="content-p">    def __init__(self):</p>
+<p class="content-p">        self.book = {}</p>
+<div class="spacer"></div>
+<p class="content-p">    def add(self, name, number):</p>
+<p class="content-p">        self.book[name] = number</p>
+<p class="content-p">        print(f&quot;Added {name}: {number}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def search(self, name):</p>
+<p class="content-p">        number = self.book.get(name)</p>
+<p class="content-p">        if number:</p>
+<p class="content-p">            print(f&quot;{name}: {number}&quot;)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            print(f&quot;{name} not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def delete(self, name):</p>
+<p class="content-p">        if self.book.pop(name, None) is not None:</p>
+<p class="content-p">            print(f&quot;Deleted {name}.&quot;)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            print(f&quot;{name} not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def display_all(self):</p>
+<p class="content-p">        if not self.book:</p>
+<p class="content-p">            print(&quot;Phone book is empty.&quot;)</p>
+<p class="content-p">        for name, number in sorted(self.book.items()):</p>
+<p class="content-p">            print(f&quot;  {name}: {number}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">pb = PhoneBook()</p>
+<p class="content-p">pb.add(&quot;Alice&quot;, &quot;555-1234&quot;)</p>
+<p class="content-p">pb.add(&quot;Bob&quot;, &quot;555-5678&quot;)</p>
+<p class="content-p">pb.search(&quot;Alice&quot;)</p>
+<p class="content-p">pb.delete(&quot;Bob&quot;)</p>
+<p class="content-p">pb.display_all()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 3 — Find Common Elements (Two Lists)</p>
+<p class="content-p">Return a sorted list of elements that appear in both lists (no duplicates).</p>
+<div class="spacer"></div>
+<p class="content-p">def common_elements(list1, list2):</p>
+<p class="content-p">    return sorted(set(list1) &amp; set(list2))</p>
+<div class="spacer"></div>
+<p class="content-p">print(common_elements([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]))   # [3, 4, 5]</p>
+<p class="content-p">print(common_elements([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], [&quot;b&quot;, &quot;c&quot;, &quot;d&quot;]))    # [&#x27;b&#x27;, &#x27;c&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 4 — Remove Duplicates Using Set</p>
+<p class="content-p">Given a list, return a new list with duplicates removed, preserving original</p>
+<p class="content-p">order.</p>
+<div class="spacer"></div>
+<p class="content-p">def deduplicate(items):</p>
+<p class="content-p">    seen = set()</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for item in items:</p>
+<p class="content-p">        if item not in seen:</p>
+<p class="content-p">            seen.add(item)</p>
+<p class="content-p">            result.append(item)</p>
+<p class="content-p">    return result</p>
+<div class="spacer"></div>
+<p class="content-p">print(deduplicate([1, 2, 2, 3, 4, 4, 4, 5]))   # [1, 2, 3, 4, 5]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 5 — Anagram Checker (Robust Version)</p>
+<p class="content-p">Handle punctuation, spaces, and case differences.</p>
+<div class="spacer"></div>
+<p class="content-p">def are_anagrams(s1, s2):</p>
+<p class="content-p">    # Keep only alphabetic characters, lowercase</p>
+<p class="content-p">    clean = lambda s: sorted(c.lower() for c in s if c.isalpha())</p>
+<p class="content-p">    return clean(s1) == clean(s2)</p>
+<div class="spacer"></div>
+<p class="content-p">print(are_anagrams(&quot;Astronomer&quot;, &quot;Moon starer&quot;))   # True</p>
+<p class="content-p">print(are_anagrams(&quot;Hello&quot;, &quot;World&quot;))              # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 6 — Group Students by Grade</p>
+<p class="content-p">Given a list of (name, grade) tuples, create a dict grouping names by grade.</p>
+<div class="spacer"></div>
+<p class="content-p">def group_by_grade(students):</p>
+<p class="content-p">    groups = {}</p>
+<p class="content-p">    for name, grade in students:</p>
+<p class="content-p">        groups.setdefault(grade, []).append(name)</p>
+<p class="content-p">    return groups</p>
+<div class="spacer"></div>
+<p class="content-p">data = [(&quot;Alice&quot;, &quot;A&quot;), (&quot;Bob&quot;, &quot;B&quot;), (&quot;Carol&quot;, &quot;A&quot;), (&quot;Dave&quot;, &quot;C&quot;),</p>
+<p class="content-p">        (&quot;Eve&quot;, &quot;B&quot;)]</p>
+<p class="content-p">print(group_by_grade(data))</p>
+<p class="content-p"># {&#x27;A&#x27;: [&#x27;Alice&#x27;, &#x27;Carol&#x27;], &#x27;B&#x27;: [&#x27;Bob&#x27;, &#x27;Eve&#x27;], &#x27;C&#x27;: [&#x27;Dave&#x27;]}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 7 — Symmetric Difference</p>
+<p class="content-p">Find elements that are in exactly ONE of the two input lists.</p>
+<div class="spacer"></div>
+<p class="content-p">def only_in_one(list1, list2):</p>
+<p class="content-p">    return sorted(set(list1) ^ set(list2))</p>
+<div class="spacer"></div>
+<p class="content-p">print(only_in_one([1, 2, 3, 4], [3, 4, 5, 6]))   # [1, 2, 5, 6]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 8 — Dictionary from Two Lists (zip)</p>
+<p class="content-p">Given a list of keys and a list of values, create a dictionary.</p>
+<div class="spacer"></div>
+<p class="content-p">def make_dict(keys, values):</p>
+<p class="content-p">    return dict(zip(keys, values))</p>
+<div class="spacer"></div>
+<p class="content-p">subjects = [&quot;math&quot;, &quot;english&quot;, &quot;science&quot;]</p>
+<p class="content-p">scores   = [90, 85, 92]</p>
+<p class="content-p">print(make_dict(subjects, scores))</p>
+<p class="content-p"># {&#x27;math&#x27;: 90, &#x27;english&#x27;: 85, &#x27;science&#x27;: 92}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 9 — Count Unique Words</p>
+<p class="content-p">Return the number of unique words in a text (case-insensitive).</p>
+<div class="spacer"></div>
+<p class="content-p">def unique_word_count(text):</p>
+<p class="content-p">    words = text.lower().split()</p>
+<p class="content-p">    return len(set(words))</p>
+<div class="spacer"></div>
+<p class="content-p">print(unique_word_count(&quot;The cat sat on the mat the cat&quot;))   # 5</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 10 — Flatten and Count</p>
+<p class="content-p">Given a list of lists of words, count how often each word appears overall.</p>
+<div class="spacer"></div>
+<p class="content-p">from collections import Counter</p>
+<div class="spacer"></div>
+<p class="content-p">def flatten_count(lists):</p>
+<p class="content-p">    all_words = [word for sublist in lists for word in sublist]</p>
+<p class="content-p">    return dict(Counter(all_words))</p>
+<div class="spacer"></div>
+<p class="content-p">data = [[&quot;apple&quot;, &quot;banana&quot;], [&quot;apple&quot;, &quot;cherry&quot;], [&quot;banana&quot;, &quot;apple&quot;]]</p>
+<p class="content-p">print(flatten_count(data))   # {&#x27;apple&#x27;: 3, &#x27;banana&#x27;: 2, &#x27;cherry&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 11 — Safe Nested Access</p>
+<p class="content-p">Write get_nested(d, *keys) that safely retrieves a value from an arbitrarily</p>
+<p class="content-p">deep nested dictionary.</p>
+<div class="spacer"></div>
+<p class="content-p">def get_nested(d, *keys):</p>
+<p class="content-p">    for key in keys:</p>
+<p class="content-p">        if isinstance(d, dict):</p>
+<p class="content-p">            d = d.get(key)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            return None</p>
+<p class="content-p">    return d</p>
+<div class="spacer"></div>
+<p class="content-p">data = {&quot;user&quot;: {&quot;profile&quot;: {&quot;city&quot;: &quot;Paris&quot;}}}</p>
+<p class="content-p">print(get_nested(data, &quot;user&quot;, &quot;profile&quot;, &quot;city&quot;))   # Paris</p>
+<p class="content-p">print(get_nested(data, &quot;user&quot;, &quot;address&quot;, &quot;zip&quot;))    # None</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 12 — Dict Diff</p>
+<p class="content-p">Given two dicts, return a dict describing differences:</p>
+<p class="content-p">  - &quot;added&quot;: keys in d2 but not d1</p>
+<p class="content-p">  - &quot;removed&quot;: keys in d1 but not d2</p>
+<p class="content-p">  - &quot;changed&quot;: keys in both but different values</p>
+<div class="spacer"></div>
+<p class="content-p">def dict_diff(d1, d2):</p>
+<p class="content-p">    keys1, keys2 = set(d1), set(d2)</p>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;added&quot;:   {k: d2[k] for k in keys2 - keys1},</p>
+<p class="content-p">        &quot;removed&quot;: {k: d1[k] for k in keys1 - keys2},</p>
+<p class="content-p">        &quot;changed&quot;: {k: (d1[k], d2[k]) for k in keys1 &amp; keys2</p>
+<p class="content-p">                    if d1[k] != d2[k]}</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">d1 = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}</p>
+<p class="content-p">d2 = {&quot;b&quot;: 99, &quot;c&quot;: 3, &quot;d&quot;: 4}</p>
+<p class="content-p">print(dict_diff(d1, d2))</p>
+<p class="content-p"># {&#x27;added&#x27;: {&#x27;d&#x27;: 4}, &#x27;removed&#x27;: {&#x27;a&#x27;: 1}, &#x27;changed&#x27;: {&#x27;b&#x27;: (2, 99)}}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 13 — Top N Words</p>
+<p class="content-p">Return the top N most frequent words in a text.</p>
+<div class="spacer"></div>
+<p class="content-p">def top_n_words(text, n):</p>
+<p class="content-p">    words = text.lower().split()</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    for w in words:</p>
+<p class="content-p">        freq[w] = freq.get(w, 0) + 1</p>
+<p class="content-p">    sorted_words = sorted(freq, key=freq.get, reverse=True)</p>
+<p class="content-p">    return sorted_words[:n]</p>
+<div class="spacer"></div>
+<p class="content-p">text = &quot;apple banana apple cherry banana apple cherry cherry&quot;</p>
+<p class="content-p">print(top_n_words(text, 2))   # [&#x27;apple&#x27;, &#x27;cherry&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 14 — Inventory Summary</p>
+<p class="content-p">Given a list of (item, quantity) purchase records, sum quantities per item.</p>
+<div class="spacer"></div>
+<p class="content-p">def summarize_inventory(purchases):</p>
+<p class="content-p">    summary = {}</p>
+<p class="content-p">    for item, qty in purchases:</p>
+<p class="content-p">        summary[item] = summary.get(item, 0) + qty</p>
+<p class="content-p">    return summary</p>
+<div class="spacer"></div>
+<p class="content-p">purchases = [(&quot;apple&quot;, 3), (&quot;banana&quot;, 2), (&quot;apple&quot;, 5), (&quot;cherry&quot;, 1),</p>
+<p class="content-p">             (&quot;banana&quot;, 4)]</p>
+<p class="content-p">print(summarize_inventory(purchases))</p>
+<p class="content-p"># {&#x27;apple&#x27;: 8, &#x27;banana&#x27;: 6, &#x27;cherry&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 15 — Two-Sum (LeetCode #1 Easy)</p>
+<p class="content-p">Given a list of numbers and a target, return the indices of two numbers</p>
+<p class="content-p">that add up to the target. Use a dict for O(n) solution.</p>
+<div class="spacer"></div>
+<p class="content-p">def two_sum(nums, target):</p>
+<p class="content-p">    seen = {}   # value -&gt; index</p>
+<p class="content-p">    for i, num in enumerate(nums):</p>
+<p class="content-p">        complement = target - num</p>
+<p class="content-p">        if complement in seen:</p>
+<p class="content-p">            return [seen[complement], i]</p>
+<p class="content-p">        seen[num] = i</p>
+<p class="content-p">    return []</p>
+<div class="spacer"></div>
+<p class="content-p">print(two_sum([2, 7, 11, 15], 9))    # [0, 1]</p>
+<p class="content-p">print(two_sum([3, 2, 4], 6))         # [1, 2]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== CONTACT BOOK ===</p>
+<p class="content-p">A complete command-line application to manage contacts.</p>
+<p class="content-p">Features: add, search, delete, update, display all contacts.</p>
+<div class="spacer"></div>
+<p class="content-p"># contact_book.py</p>
+<div class="spacer"></div>
+<p class="content-p">def display_menu():</p>
+<p class="content-p">    print(&quot;\n===== CONTACT BOOK =====&quot;)</p>
+<p class="content-p">    print(&quot;1. Add Contact&quot;)</p>
+<p class="content-p">    print(&quot;2. Search Contact&quot;)</p>
+<p class="content-p">    print(&quot;3. Update Contact&quot;)</p>
+<p class="content-p">    print(&quot;4. Delete Contact&quot;)</p>
+<p class="content-p">    print(&quot;5. Display All Contacts&quot;)</p>
+<p class="content-p">    print(&quot;6. Exit&quot;)</p>
+<p class="content-p">    print(&quot;========================&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def add_contact(contacts):</p>
+<p class="content-p">    name = input(&quot;Enter name: &quot;).strip().title()</p>
+<p class="content-p">    if not name:</p>
+<p class="content-p">        print(&quot;Name cannot be empty.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    if name in contacts:</p>
+<p class="content-p">        print(f&quot;&#x27;{name}&#x27; already exists. Use Update (option 3) to edit.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    phone = input(&quot;Enter phone number: &quot;).strip()</p>
+<p class="content-p">    email = input(&quot;Enter email: &quot;).strip()</p>
+<p class="content-p">    contacts[name] = {&quot;phone&quot;: phone, &quot;email&quot;: email}</p>
+<p class="content-p">    print(f&quot;Contact &#x27;{name}&#x27; added successfully!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def search_contact(contacts):</p>
+<p class="content-p">    query = input(&quot;Enter name to search: &quot;).strip().title()</p>
+<p class="content-p">    if query in contacts:</p>
+<p class="content-p">        info = contacts[query]</p>
+<p class="content-p">        print(f&quot;\n  Name:  {query}&quot;)</p>
+<p class="content-p">        print(f&quot;  Phone: {info[&#x27;phone&#x27;]}&quot;)</p>
+<p class="content-p">        print(f&quot;  Email: {info[&#x27;email&#x27;]}&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        # Partial match search</p>
+<p class="content-p">        matches = [name for name in contacts if query.lower() in name.lower()]</p>
+<p class="content-p">        if matches:</p>
+<p class="content-p">            print(f&quot;\nPartial matches for &#x27;{query}&#x27;:&quot;)</p>
+<p class="content-p">            for name in matches:</p>
+<p class="content-p">                print(f&quot;  - {name}: {contacts[name][&#x27;phone&#x27;]}&quot;)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            print(f&quot;No contact found for &#x27;{query}&#x27;.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def update_contact(contacts):</p>
+<p class="content-p">    name = input(&quot;Enter name of contact to update: &quot;).strip().title()</p>
+<p class="content-p">    if name not in contacts:</p>
+<p class="content-p">        print(f&quot;&#x27;{name}&#x27; not found.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    print(f&quot;Current info for {name}: {contacts[name]}&quot;)</p>
+<p class="content-p">    print(&quot;Leave blank to keep current value.&quot;)</p>
+<p class="content-p">    new_phone = input(&quot;New phone number: &quot;).strip()</p>
+<p class="content-p">    new_email = input(&quot;New email: &quot;).strip()</p>
+<p class="content-p">    if new_phone:</p>
+<p class="content-p">        contacts[name][&quot;phone&quot;] = new_phone</p>
+<p class="content-p">    if new_email:</p>
+<p class="content-p">        contacts[name][&quot;email&quot;] = new_email</p>
+<p class="content-p">    print(f&quot;Contact &#x27;{name}&#x27; updated.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def delete_contact(contacts):</p>
+<p class="content-p">    name = input(&quot;Enter name of contact to delete: &quot;).strip().title()</p>
+<p class="content-p">    if name in contacts:</p>
+<p class="content-p">        confirm = input(f&quot;Are you sure you want to delete &#x27;{name}&#x27;? (y/n): &quot;)</p>
+<p class="content-p">        if confirm.lower() == &#x27;y&#x27;:</p>
+<p class="content-p">            del contacts[name]</p>
+<p class="content-p">            print(f&quot;&#x27;{name}&#x27; deleted.&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(f&quot;&#x27;{name}&#x27; not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def display_all_contacts(contacts):</p>
+<p class="content-p">    if not contacts:</p>
+<p class="content-p">        print(&quot;Contact book is empty.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    print(f&quot;\n  {&#x27;NAME&#x27;:&lt;20} {&#x27;PHONE&#x27;:&lt;15} EMAIL&quot;)</p>
+<p class="content-p">    print(&quot;  &quot; + &quot;-&quot; * 55)</p>
+<p class="content-p">    for name in sorted(contacts):</p>
+<p class="content-p">        info = contacts[name]</p>
+<p class="content-p">        print(f&quot;  {name:&lt;20} {info[&#x27;phone&#x27;]:&lt;15} {info[&#x27;email&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;\n  Total contacts: {len(contacts)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def main():</p>
+<p class="content-p">    contacts = {}   # name -&gt; {&quot;phone&quot;: ..., &quot;email&quot;: ...}</p>
+<p class="content-p">    print(&quot;Welcome to Contact Book!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    while True:</p>
+<p class="content-p">        display_menu()</p>
+<p class="content-p">        choice = input(&quot;Enter your choice (1-6): &quot;).strip()</p>
+<div class="spacer"></div>
+<p class="content-p">        if choice == &quot;1&quot;:</p>
+<p class="content-p">            add_contact(contacts)</p>
+<p class="content-p">        elif choice == &quot;2&quot;:</p>
+<p class="content-p">            search_contact(contacts)</p>
+<p class="content-p">        elif choice == &quot;3&quot;:</p>
+<p class="content-p">            update_contact(contacts)</p>
+<p class="content-p">        elif choice == &quot;4&quot;:</p>
+<p class="content-p">            delete_contact(contacts)</p>
+<p class="content-p">        elif choice == &quot;5&quot;:</p>
+<p class="content-p">            display_all_contacts(contacts)</p>
+<p class="content-p">        elif choice == &quot;6&quot;:</p>
+<p class="content-p">            print(&quot;Goodbye!&quot;)</p>
+<p class="content-p">            break</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            print(&quot;Invalid choice. Please enter 1-6.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">    main()</p>
+<div class="spacer"></div>
+<p class="content-p"># Sample interaction:</p>
+<p class="content-p"># ===== CONTACT BOOK =====</p>
+<p class="content-p"># 1. Add Contact</p>
+<p class="content-p"># ...</p>
+<p class="content-p"># &gt; 1</p>
+<p class="content-p"># Enter name: alice smith</p>
+<p class="content-p"># Enter phone number: 555-1234</p>
+<p class="content-p"># Enter email: alice@email.com</p>
+<p class="content-p"># Contact &#x27;Alice Smith&#x27; added successfully!</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== DAYS 1–5 QUICK RECAP ===</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1 — Python Basics</p>
+<p class="content-p">  - Variables, data types (int, float, str, bool), type conversion</p>
+<p class="content-p">  - input(), print(), arithmetic operators (+, -, <em>, /, //, %, </em>*)</p>
+<p class="content-p">  - Example: name = input(&quot;Name? &quot;); age = int(input(&quot;Age? &quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">Day 2 — Conditionals</p>
+<p class="content-p">  - if / elif / else, comparison operators, logical operators (and, or, not)</p>
+<p class="content-p">  - Nested conditions, truthy/falsy values</p>
+<p class="content-p">  - Example: grade = &quot;A&quot; if score &gt;= 90 else &quot;B&quot; if score &gt;= 80 else &quot;C&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">Day 3 — Loops</p>
+<p class="content-p">  - for loops (range, iterating lists/strings), while loops</p>
+<p class="content-p">  - break, continue, else on loops, nested loops</p>
+<p class="content-p">  - Example: for i in range(1, 6): print(i <em> &quot;</em>&quot; * i)</p>
+<div class="spacer"></div>
+<p class="content-p">Day 4 — Functions</p>
+<p class="content-p">  - def, parameters, return values, default arguments, <em>args, </em>*kwargs</p>
+<p class="content-p">  - Scope (local vs global), docstrings, pure functions</p>
+<p class="content-p">  - Example: def greet(name, greeting=&quot;Hello&quot;): return f&quot;{greeting}, {name}!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">Day 5 — Lists and Tuples</p>
+<p class="content-p">  - Lists: indexing, slicing, append/extend/insert/remove/pop/sort</p>
+<p class="content-p">  - List comprehensions: [x**2 for x in range(10) if x % 2 == 0]</p>
+<p class="content-p">  - Tuples: immutable, packing/unpacking, use as dict keys</p>
+<p class="content-p">  - Example: matrix = [[i*j for j in range(1,4)] for i in range(1,4)]</p>
+<div class="spacer"></div>
+<p class="content-p">Key Patterns to Remember:</p>
+<p class="content-p">  - Use enumerate() when you need both index and value</p>
+<p class="content-p">  - Use zip() to pair up two lists</p>
+<p class="content-p">  - Use list comprehensions instead of manual append loops when readable</p>
+<p class="content-p">  - Always name variables meaningfully</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== WATCH OUT! COMMON MISTAKES ===</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 1 — KeyError when accessing a missing key</p>
+<p class="content-p">  WRONG:  value = my_dict[&quot;missing_key&quot;]     # crashes!</p>
+<p class="content-p">  RIGHT:  value = my_dict.get(&quot;missing_key&quot;, default_value)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 2 — Using {} to create an empty set</p>
+<p class="content-p">  WRONG:  empty = {}           # this creates an empty DICT</p>
+<p class="content-p">  RIGHT:  empty = set()        # this creates an empty SET</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 3 — Modifying a dict while iterating over it</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    for key in my_dict:</p>
+<p class="content-p">        if condition:</p>
+<p class="content-p">            del my_dict[key]   # RuntimeError!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    keys_to_delete = [k for k, v in my_dict.items() if condition]</p>
+<p class="content-p">    for key in keys_to_delete:</p>
+<p class="content-p">        del my_dict[key]</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 4 — Assuming set order is consistent</p>
+<p class="content-p">  WRONG:  first_element = list(my_set)[0]   # unpredictable result</p>
+<p class="content-p">  RIGHT:  first_element = min(my_set)        # if order matters, use sorted()</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 5 — Using mutable types as dict keys</p>
+<p class="content-p">  WRONG:  d[[1, 2]] = &quot;value&quot;    # TypeError: list is unhashable</p>
+<p class="content-p">  RIGHT:  d[(1, 2)] = &quot;value&quot;    # tuples are hashable</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 6 — Confusing .remove() vs .discard() on sets</p>
+<p class="content-p">  WRONG:  my_set.remove(&quot;x&quot;)     # KeyError if &quot;x&quot; not present</p>
+<p class="content-p">  RIGHT:  my_set.discard(&quot;x&quot;)    # silent if not present</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 7 — Dict comprehension vs set comprehension</p>
+<p class="content-p">  Set comprehension:  {x for x in items}         → a set</p>
+<p class="content-p">  Dict comprehension: {k: v for k, v in pairs}   → a dict</p>
+<p class="content-p">  The colon makes all the difference!</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 8 — Shallow copy of nested dicts</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    original = {&quot;a&quot;: [1, 2, 3]}</p>
+<p class="content-p">    copy = original.copy()</p>
+<p class="content-p">    copy[&quot;a&quot;].append(4)</p>
+<p class="content-p">    print(original[&quot;a&quot;])   # [1, 2, 3, 4] — original is ALSO changed!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    import copy</p>
+<p class="content-p">    deep_copy = copy.deepcopy(original)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Official Documentation:</p>
+<p class="content-p">  - Python dict: https://docs.python.org/3/library/stdtypes.html#mapping-types-dict</p>
+<p class="content-p">  - Python set:  https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset</p>
+<div class="spacer"></div>
+<p class="content-p">Practice Problems:</p>
+<p class="content-p">  - HackerRank: &quot;Python Dictionaries&quot; section</p>
+<p class="content-p">    https://www.hackerrank.com/domains/python?filters%5Bsubdomains%5D%5B%5D=py-collections</p>
+<p class="content-p">  - LeetCode: &quot;Two Sum&quot; (#1), &quot;Valid Anagram&quot; (#242), &quot;Group Anagrams&quot; (#49)</p>
+<p class="content-p">    https://leetcode.com/problems/two-sum/</p>
+<p class="content-p">    https://leetcode.com/problems/valid-anagram/</p>
+<p class="content-p">  - Codewars: &quot;Word count&quot; katas (6-7 kyu)</p>
+<p class="content-p">    https://www.codewars.com/kata/search/python?q=word+count</p>
+<div class="spacer"></div>
+<p class="content-p">Video Resources:</p>
+<p class="content-p">  - Corey Schafer: Python Dictionaries Tutorial</p>
+<p class="content-p">    https://www.youtube.com/watch?v=daefaLgNkw0</p>
+<p class="content-p">  - Tech With Tim: Python Sets Tutorial</p>
+<p class="content-p">    https://www.youtube.com/watch?v=sBvaPopl4p0</p>
+<div class="spacer"></div>
+<p class="content-p">Reading:</p>
+<p class="content-p">  - Real Python: &quot;Dictionaries in Python&quot;</p>
+<p class="content-p">    https://realpython.com/python-dicts/</p>
+<p class="content-p">  - Real Python: &quot;Sets in Python&quot;</p>
+<p class="content-p">    https://realpython.com/python-sets/</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">After completing Day 6 you can:</p>
+<p class="content-p">  [x] Create, access, modify, and delete dictionary entries confidently</p>
+<p class="content-p">  [x] Use .get(), .setdefault(), .update(), .pop() without fear of KeyErrors</p>
+<p class="content-p">  [x] Write dictionary and set comprehensions</p>
+<p class="content-p">  [x] Perform union, intersection, difference, and symmetric difference</p>
+<p class="content-p">  [x] Remove duplicates from lists using sets</p>
+<p class="content-p">  [x] Check for anagrams, common elements, and word frequencies</p>
+<p class="content-p">  [x] Build a multi-function command-line Contact Book application</p>
+<p class="content-p">  [x] Explain the difference between list, tuple, dict, and set</p>
+<p class="content-p">  [x] Avoid the most common dict/set pitfalls</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">================================================================================</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day5.html" class="nav-btn prev-btn">&#8592; Day 5</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day7.html" class="nav-btn next-btn">Day 7 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

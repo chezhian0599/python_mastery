@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 9: Exception Handling | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #7C3AED;
+    --week-dark: #6D28D9;
+    --week-light: #EDE9FE;
+    --week-bg: #F5F3FF;
+    --week-border: #C4B5FD;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html" class="active"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#EDE9FE;color:#6D28D9">Week 2: Data Structures & OOP</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:60%;background:#7C3AED"></div></div>
+        <span class="progress-label">9/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#6D28D9,#7C3AED)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 9</div>
+        <h1 class="day-title">Exception Handling</h1>
+        <p class="day-week">Week 2: Data Structures & OOP</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<p class="content-p">By the end of Day 9 you will be able to:</p>
+<p class="content-p">  1. Use try/except to catch and handle exceptions gracefully.</p>
+<p class="content-p">  2. Catch multiple exception types with multiple except blocks.</p>
+<p class="content-p">  3. Use the else clause (runs when NO exception occurred).</p>
+<p class="content-p">  4. Use the finally clause (always runs, for cleanup).</p>
+<p class="content-p">  5. Raise exceptions manually with raise.</p>
+<p class="content-p">  6. Create custom exception classes by inheriting from Exception.</p>
+<p class="content-p">  7. Identify and handle common exceptions: ValueError, TypeError,</p>
+<p class="content-p">     IndexError, KeyError, FileNotFoundError, ZeroDivisionError.</p>
+<p class="content-p">  8. Understand the exception hierarchy.</p>
+<p class="content-p">  9. Build a robust number processor application.</p>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== PART 1: EXCEPTION BASICS ===</p>
+<div class="spacer"></div>
+<p class="content-p">An exception is Python&#x27;s way of signaling that something went wrong.</p>
+<p class="content-p">Without handling, exceptions crash your program. With handling, you can</p>
+<p class="content-p">respond gracefully and keep running.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.1 What Happens Without Exception Handling</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># This crashes with ZeroDivisionError:</p>
+<p class="content-p">result = 10 / 0</p>
+<div class="spacer"></div>
+<p class="content-p"># This crashes with ValueError:</p>
+<p class="content-p">age = int(&quot;abc&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># This crashes with KeyError:</p>
+<p class="content-p">d = {&quot;a&quot;: 1}</p>
+<p class="content-p">print(d[&quot;b&quot;])</p>
+<div class="spacer"></div>
+<p class="content-p"># This crashes with IndexError:</p>
+<p class="content-p">lst = [1, 2, 3]</p>
+<p class="content-p">print(lst[10])</p>
+<div class="spacer"></div>
+<p class="content-p"># This crashes with FileNotFoundError:</p>
+<p class="content-p">with open(&quot;nonexistent.txt&quot;) as f:</p>
+<p class="content-p">    content = f.read()</p>
+<div class="spacer"></div>
+<p class="content-p"># The goal: NEVER let the program crash unexpectedly.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.2 Basic try/except</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># SYNTAX:</p>
+<p class="content-p"># try:</p>
+<p class="content-p">#     &lt;code that might raise an exception&gt;</p>
+<p class="content-p"># except ExceptionType:</p>
+<p class="content-p">#     &lt;code to handle the exception&gt;</p>
+<div class="spacer"></div>
+<p class="content-p"># Example: safe division</p>
+<p class="content-p">try:</p>
+<p class="content-p">    result = 10 / 0</p>
+<p class="content-p">except ZeroDivisionError:</p>
+<p class="content-p">    print(&quot;Error: Cannot divide by zero!&quot;)</p>
+<p class="content-p">    result = None</p>
+<div class="spacer"></div>
+<p class="content-p">print(f&quot;Result: {result}&quot;)   # Result: None</p>
+<div class="spacer"></div>
+<p class="content-p"># Example: safe integer input</p>
+<p class="content-p">def get_integer(prompt):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return int(input(prompt))</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        print(&quot;That&#x27;s not a valid integer!&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p"># Catching any exception (use sparingly — too broad!)</p>
+<p class="content-p">try:</p>
+<p class="content-p">    risky_operation = 1 / 0</p>
+<p class="content-p">except Exception as e:</p>
+<p class="content-p">    print(f&quot;Something went wrong: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.3 Accessing the Exception Object</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    x = int(&quot;not a number&quot;)</p>
+<p class="content-p">except ValueError as e:</p>
+<p class="content-p">    print(f&quot;ValueError caught: {e}&quot;)</p>
+<p class="content-p">    # Output: ValueError caught: invalid literal for int() with base 10: &#x27;not a number&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    result = 10 / 0</p>
+<p class="content-p">except ZeroDivisionError as e:</p>
+<p class="content-p">    print(f&quot;ZeroDivisionError: {e}&quot;)</p>
+<p class="content-p">    # Output: ZeroDivisionError: division by zero</p>
+<div class="spacer"></div>
+<p class="content-p"># The &#x27;as e&#x27; gives you the exception object with its message</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.4 Multiple Except Blocks</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_list_access(lst, index):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return lst[index]</p>
+<p class="content-p">    except IndexError:</p>
+<p class="content-p">        print(f&quot;Error: Index {index} is out of range.&quot;)</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    except TypeError:</p>
+<p class="content-p">        print(f&quot;Error: Index must be an integer, got {type(index).__name__}.&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">print(safe_list_access([1, 2, 3], 1))    # 2</p>
+<p class="content-p">print(safe_list_access([1, 2, 3], 10))   # Error: Index 10 is out of range.</p>
+<p class="content-p">print(safe_list_access([1, 2, 3], &quot;a&quot;))  # Error: Index must be an integer...</p>
+<div class="spacer"></div>
+<p class="content-p"># Multiple exception types in ONE except block</p>
+<p class="content-p">def process_input(value):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        result = 10 / int(value)</p>
+<p class="content-p">        return result</p>
+<p class="content-p">    except (ValueError, ZeroDivisionError) as e:</p>
+<p class="content-p">        print(f&quot;Input error: {e}&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.5 else Clause</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># else runs ONLY when NO exception was raised in try</p>
+<p class="content-p"># Use it for code that should only run if try succeeded</p>
+<div class="spacer"></div>
+<p class="content-p">def read_number_from_file(filename):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename) as f:</p>
+<p class="content-p">            content = f.read().strip()</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        print(f&quot;&#x27;{filename}&#x27; not found.&quot;)</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        # This runs only if open() succeeded</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            return float(content)</p>
+<p class="content-p">        except ValueError:</p>
+<p class="content-p">            print(f&quot;File does not contain a valid number: &#x27;{content}&#x27;&quot;)</p>
+<p class="content-p">            return None</p>
+<div class="spacer"></div>
+<p class="content-p"># Pattern: try/except for errors, else for the &quot;happy path&quot;</p>
+<p class="content-p">def get_and_process():</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        value = int(input(&quot;Enter a number: &quot;))</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        print(&quot;Invalid input.&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(f&quot;Square: {value ** 2}&quot;)   # only runs if input was valid</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.6 finally Clause</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># finally ALWAYS runs — even if there was an exception, even with return!</p>
+<p class="content-p"># Use for cleanup: closing files, releasing resources, logging.</p>
+<div class="spacer"></div>
+<p class="content-p">def divide(a, b):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        result = a / b</p>
+<p class="content-p">    except ZeroDivisionError:</p>
+<p class="content-p">        print(&quot;Division by zero!&quot;)</p>
+<p class="content-p">        result = None</p>
+<p class="content-p">    finally:</p>
+<p class="content-p">        print(&quot;Division operation complete.&quot;)   # always printed</p>
+<p class="content-p">    return result</p>
+<div class="spacer"></div>
+<p class="content-p">print(divide(10, 2))    # prints: Division operation complete. → 5.0</p>
+<p class="content-p">print(divide(10, 0))    # prints: Division by zero! → Division operation complete. → None</p>
+<div class="spacer"></div>
+<p class="content-p"># Classic use case: ensure file is always closed</p>
+<p class="content-p">f = None</p>
+<p class="content-p">try:</p>
+<p class="content-p">    f = open(&quot;data.txt&quot;, &quot;r&quot;)</p>
+<p class="content-p">    content = f.read()</p>
+<p class="content-p">    # process...</p>
+<p class="content-p">except FileNotFoundError:</p>
+<p class="content-p">    print(&quot;File not found&quot;)</p>
+<p class="content-p">finally:</p>
+<p class="content-p">    if f:</p>
+<p class="content-p">        f.close()   # ALWAYS close the file</p>
+<p class="content-p"># (Note: &#x27;with&#x27; statement does this automatically — prefer &#x27;with&#x27;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.7 raise Statement</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># raise lets you trigger exceptions manually</p>
+<p class="content-p"># Use this to signal invalid inputs or states</p>
+<div class="spacer"></div>
+<p class="content-p">def set_age(age):</p>
+<p class="content-p">    if not isinstance(age, int):</p>
+<p class="content-p">        raise TypeError(f&quot;Age must be an integer, got {type(age).__name__}&quot;)</p>
+<p class="content-p">    if age &lt; 0 or age &gt; 150:</p>
+<p class="content-p">        raise ValueError(f&quot;Age {age} is not realistic (must be 0-150)&quot;)</p>
+<p class="content-p">    return age</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    set_age(-5)</p>
+<p class="content-p">except ValueError as e:</p>
+<p class="content-p">    print(f&quot;Invalid age: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Re-raising an exception (after logging, then let it propagate)</p>
+<p class="content-p">def process():</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        result = risky()</p>
+<p class="content-p">    except Exception as e:</p>
+<p class="content-p">        print(f&quot;Logging error: {e}&quot;)</p>
+<p class="content-p">        raise   # re-raise the same exception</p>
+<div class="spacer"></div>
+<p class="content-p"># raise with a new exception from an old one (chaining)</p>
+<p class="content-p">def load_config(filename):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename) as f:</p>
+<p class="content-p">            return f.read()</p>
+<p class="content-p">    except FileNotFoundError as e:</p>
+<p class="content-p">        raise RuntimeError(f&quot;Config file missing: {filename}&quot;) from e</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.8 Custom Exception Classes</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Create custom exceptions by inheriting from Exception (or a subclass)</p>
+<div class="spacer"></div>
+<p class="content-p">class InsufficientFundsError(Exception):</p>
+<p class="content-p">    &quot;&quot;&quot;Raised when a bank account has insufficient funds.&quot;&quot;&quot;</p>
+<p class="content-p">    def __init__(self, balance, amount):</p>
+<p class="content-p">        self.balance = balance</p>
+<p class="content-p">        self.amount  = amount</p>
+<p class="content-p">        super().__init__(</p>
+<p class="content-p">            f&quot;Insufficient funds: tried to withdraw ${amount:.2f} &quot;</p>
+<p class="content-p">            f&quot;but balance is only ${balance:.2f}&quot;</p>
+<p class="content-p">        )</p>
+<div class="spacer"></div>
+<p class="content-p">class NegativeAmountError(ValueError):</p>
+<p class="content-p">    &quot;&quot;&quot;Raised when a monetary amount is negative.&quot;&quot;&quot;</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class BankAccount:</p>
+<p class="content-p">    def __init__(self, owner, balance=0):</p>
+<p class="content-p">        self.owner   = owner</p>
+<p class="content-p">        self.balance = balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def deposit(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise NegativeAmountError(f&quot;Deposit amount must be positive, got {amount}&quot;)</p>
+<p class="content-p">        self.balance += amount</p>
+<p class="content-p">        print(f&quot;Deposited ${amount:.2f}. Balance: ${self.balance:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def withdraw(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise NegativeAmountError(f&quot;Withdrawal amount must be positive, got {amount}&quot;)</p>
+<p class="content-p">        if amount &gt; self.balance:</p>
+<p class="content-p">            raise InsufficientFundsError(self.balance, amount)</p>
+<p class="content-p">        self.balance -= amount</p>
+<p class="content-p">        print(f&quot;Withdrew ${amount:.2f}. Balance: ${self.balance:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Using custom exceptions</p>
+<p class="content-p">account = BankAccount(&quot;Alice&quot;, 100)</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    account.withdraw(150)</p>
+<p class="content-p">except InsufficientFundsError as e:</p>
+<p class="content-p">    print(f&quot;Transaction failed: {e}&quot;)</p>
+<p class="content-p">except NegativeAmountError as e:</p>
+<p class="content-p">    print(f&quot;Invalid amount: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.9 Exception Hierarchy</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Python exceptions form a hierarchy. Catching a parent catches all children.</p>
+<div class="spacer"></div>
+<p class="content-p">BaseException</p>
+<p class="content-p">├── SystemExit          ← sys.exit() calls this</p>
+<p class="content-p">├── KeyboardInterrupt   ← Ctrl+C</p>
+<p class="content-p">└── Exception           ← CATCH THIS (not BaseException)</p>
+<p class="content-p">    ├── ArithmeticError</p>
+<p class="content-p">    │   ├── ZeroDivisionError</p>
+<p class="content-p">    │   └── OverflowError</p>
+<p class="content-p">    ├── LookupError</p>
+<p class="content-p">    │   ├── IndexError</p>
+<p class="content-p">    │   └── KeyError</p>
+<p class="content-p">    ├── ValueError</p>
+<p class="content-p">    ├── TypeError</p>
+<p class="content-p">    ├── NameError</p>
+<p class="content-p">    ├── AttributeError</p>
+<p class="content-p">    ├── OSError (IOError)</p>
+<p class="content-p">    │   └── FileNotFoundError</p>
+<p class="content-p">    ├── RuntimeError</p>
+<p class="content-p">    └── StopIteration</p>
+<div class="spacer"></div>
+<p class="content-p"># More specific exceptions should come BEFORE more general ones:</p>
+<p class="content-p">try:</p>
+<p class="content-p">    result = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">except ValueError:             # more specific</p>
+<p class="content-p">    print(&quot;Not a number&quot;)</p>
+<p class="content-p">except Exception:              # general fallback</p>
+<p class="content-p">    print(&quot;Unexpected error&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># NEVER catch BaseException — it swallows Ctrl+C and sys.exit()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.10 Robust Input Validation Pattern</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">def get_valid_input(prompt, converter, validator=None, error_msg=&quot;Invalid input.&quot;):</p>
+<p class="content-p">    &quot;&quot;&quot;Loop until the user provides valid input.&quot;&quot;&quot;</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        raw = input(prompt).strip()</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            value = converter(raw)</p>
+<p class="content-p">        except (ValueError, TypeError):</p>
+<p class="content-p">            print(f&quot;  Error: {error_msg}&quot;)</p>
+<p class="content-p">            continue</p>
+<p class="content-p">        if validator is not None and not validator(value):</p>
+<p class="content-p">            print(f&quot;  Error: {error_msg}&quot;)</p>
+<p class="content-p">            continue</p>
+<p class="content-p">        return value</p>
+<div class="spacer"></div>
+<p class="content-p"># Usage examples</p>
+<p class="content-p">age = get_valid_input(</p>
+<p class="content-p">    &quot;Enter your age: &quot;,</p>
+<p class="content-p">    int,</p>
+<p class="content-p">    lambda x: 0 &lt;= x &lt;= 120,</p>
+<p class="content-p">    &quot;Age must be an integer between 0 and 120.&quot;</p>
+<p class="content-p">)</p>
+<div class="spacer"></div>
+<p class="content-p">score = get_valid_input(</p>
+<p class="content-p">    &quot;Enter your score (0-100): &quot;,</p>
+<p class="content-p">    float,</p>
+<p class="content-p">    lambda x: 0.0 &lt;= x &lt;= 100.0,</p>
+<p class="content-p">    &quot;Score must be a number between 0 and 100.&quot;</p>
+<p class="content-p">)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Basic try/except</p>
+<p class="content-p">Safely divide two numbers, handle ZeroDivisionError.</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_divide(a, b):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return a / b</p>
+<p class="content-p">    except ZeroDivisionError:</p>
+<p class="content-p">        print(&quot;Error: Division by zero!&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">print(safe_divide(10, 2))   # 5.0</p>
+<p class="content-p">print(safe_divide(10, 0))   # Error: Division by zero! → None</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 2 — Multiple Exceptions</p>
+<p class="content-p">Handle ValueError and ZeroDivisionError in one function.</p>
+<div class="spacer"></div>
+<p class="content-p">def calculate(expression_str):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        a, op, b = expression_str.split()</p>
+<p class="content-p">        a, b = float(a), float(b)</p>
+<p class="content-p">        if op == &quot;+&quot;:   return a + b</p>
+<p class="content-p">        if op == &quot;-&quot;:   return a - b</p>
+<p class="content-p">        if op == &quot;<em>&quot;:   return a </em> b</p>
+<p class="content-p">        if op == &quot;/&quot;:   return a / b</p>
+<p class="content-p">        raise ValueError(f&quot;Unknown operator: {op}&quot;)</p>
+<p class="content-p">    except ValueError as e:</p>
+<p class="content-p">        print(f&quot;Value error: {e}&quot;)</p>
+<p class="content-p">    except ZeroDivisionError:</p>
+<p class="content-p">        print(&quot;Cannot divide by zero&quot;)</p>
+<p class="content-p">    return None</p>
+<div class="spacer"></div>
+<p class="content-p">print(calculate(&quot;10 / 2&quot;))    # 5.0</p>
+<p class="content-p">print(calculate(&quot;10 / 0&quot;))    # Cannot divide by zero</p>
+<p class="content-p">print(calculate(&quot;bad input&quot;)) # Value error</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 3 — try/except/else/finally</p>
+<p class="content-p">Show all four clauses working together.</p>
+<div class="spacer"></div>
+<p class="content-p">def load_and_process(filename):</p>
+<p class="content-p">    print(f&quot;Attempting to load &#x27;{filename}&#x27;...&quot;)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;) as f:</p>
+<p class="content-p">            content = f.read()</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        print(&quot;  ERROR: File not found.&quot;)</p>
+<p class="content-p">        content = None</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(f&quot;  SUCCESS: Loaded {len(content)} characters.&quot;)</p>
+<p class="content-p">        content = content.upper()   # process the content</p>
+<p class="content-p">    finally:</p>
+<p class="content-p">        print(&quot;  DONE: load_and_process() finished.&quot;)</p>
+<p class="content-p">    return content</p>
+<div class="spacer"></div>
+<p class="content-p">load_and_process(&quot;existing.txt&quot;)   # if it exists</p>
+<p class="content-p">load_and_process(&quot;missing.txt&quot;)    # always shows DONE</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 4 — Input Validation Loop</p>
+<p class="content-p">Keep asking until the user enters a valid integer.</p>
+<div class="spacer"></div>
+<p class="content-p">def get_integer_input(prompt, min_val=None, max_val=None):</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            value = int(input(prompt))</p>
+<p class="content-p">        except ValueError:</p>
+<p class="content-p">            print(&quot;  Please enter a whole number.&quot;)</p>
+<p class="content-p">            continue</p>
+<p class="content-p">        if min_val is not None and value &lt; min_val:</p>
+<p class="content-p">            print(f&quot;  Must be at least {min_val}.&quot;)</p>
+<p class="content-p">            continue</p>
+<p class="content-p">        if max_val is not None and value &gt; max_val:</p>
+<p class="content-p">            print(f&quot;  Must be at most {max_val}.&quot;)</p>
+<p class="content-p">            continue</p>
+<p class="content-p">        return value</p>
+<div class="spacer"></div>
+<p class="content-p"># age = get_integer_input(&quot;Age: &quot;, min_val=0, max_val=120)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 5 — Raise Custom Error</p>
+<p class="content-p">Implement a temperature validator.</p>
+<div class="spacer"></div>
+<p class="content-p">class InvalidTemperatureError(ValueError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">def set_temperature(temp):</p>
+<p class="content-p">    if temp &lt; -273.15:   # absolute zero</p>
+<p class="content-p">        raise InvalidTemperatureError(</p>
+<p class="content-p">            f&quot;Temperature {temp}°C is below absolute zero (-273.15°C)&quot;</p>
+<p class="content-p">        )</p>
+<p class="content-p">    return temp</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    set_temperature(-300)</p>
+<p class="content-p">except InvalidTemperatureError as e:</p>
+<p class="content-p">    print(f&quot;Invalid: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 6 — Safe Dictionary Access</p>
+<p class="content-p">Handle KeyError gracefully.</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_get(dictionary, key, default=None):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return dictionary[key]</p>
+<p class="content-p">    except KeyError:</p>
+<p class="content-p">        print(f&quot;Key &#x27;{key}&#x27; not found.&quot;)</p>
+<p class="content-p">        return default</p>
+<div class="spacer"></div>
+<p class="content-p">data = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30}</p>
+<p class="content-p">print(safe_get(data, &quot;name&quot;))       # Alice</p>
+<p class="content-p">print(safe_get(data, &quot;salary&quot;, 0))  # Key &#x27;salary&#x27; not found. → 0</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 7 — File Error Handler</p>
+<p class="content-p">Read a file, return content or error message.</p>
+<div class="spacer"></div>
+<p class="content-p">def read_file_safely(filename):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            return f.read()</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        return f&quot;Error: &#x27;{filename}&#x27; does not exist.&quot;</p>
+<p class="content-p">    except PermissionError:</p>
+<p class="content-p">        return f&quot;Error: No permission to read &#x27;{filename}&#x27;.&quot;</p>
+<p class="content-p">    except UnicodeDecodeError:</p>
+<p class="content-p">        return f&quot;Error: &#x27;{filename}&#x27; contains non-text content.&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">print(read_file_safely(&quot;sample.txt&quot;))</p>
+<p class="content-p">print(read_file_safely(&quot;doesnotexist.txt&quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 8 — Custom Exception Hierarchy</p>
+<p class="content-p">Create a hierarchy for a simple database.</p>
+<div class="spacer"></div>
+<p class="content-p">class DatabaseError(Exception):</p>
+<p class="content-p">    &quot;&quot;&quot;Base class for all database errors.&quot;&quot;&quot;</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class ConnectionError(DatabaseError):</p>
+<p class="content-p">    &quot;&quot;&quot;Cannot connect to database.&quot;&quot;&quot;</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class QueryError(DatabaseError):</p>
+<p class="content-p">    &quot;&quot;&quot;SQL query failed.&quot;&quot;&quot;</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class RecordNotFoundError(DatabaseError):</p>
+<p class="content-p">    &quot;&quot;&quot;Requested record does not exist.&quot;&quot;&quot;</p>
+<p class="content-p">    def __init__(self, table, record_id):</p>
+<p class="content-p">        super().__init__(f&quot;Record {record_id} not found in table &#x27;{table}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    raise RecordNotFoundError(&quot;users&quot;, 42)</p>
+<p class="content-p">except DatabaseError as e:     # catches all database errors</p>
+<p class="content-p">    print(f&quot;DB Error: {e}&quot;)    # DB Error: Record 42 not found in table &#x27;users&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 9 — Exception in a Loop</p>
+<p class="content-p">Process a list of values, skip bad ones, log errors.</p>
+<div class="spacer"></div>
+<p class="content-p">def process_values(values):</p>
+<p class="content-p">    results = []</p>
+<p class="content-p">    errors = []</p>
+<p class="content-p">    for i, val in enumerate(values):</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            result = 100 / int(val)</p>
+<p class="content-p">            results.append(result)</p>
+<p class="content-p">        except ValueError:</p>
+<p class="content-p">            errors.append(f&quot;Item {i}: &#x27;{val}&#x27; is not a number&quot;)</p>
+<p class="content-p">        except ZeroDivisionError:</p>
+<p class="content-p">            errors.append(f&quot;Item {i}: division by zero&quot;)</p>
+<p class="content-p">    return results, errors</p>
+<div class="spacer"></div>
+<p class="content-p">data = [&quot;10&quot;, &quot;0&quot;, &quot;five&quot;, &quot;25&quot;, &quot;2&quot;]</p>
+<p class="content-p">results, errors = process_values(data)</p>
+<p class="content-p">print(&quot;Results:&quot;, results)    # [10.0, 4.0, 50.0]</p>
+<p class="content-p">print(&quot;Errors:&quot;, errors)      # [&#x27;Item 1: ...&#x27;, &#x27;Item 2: ...&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 10 — Re-raising Exceptions</p>
+<p class="content-p">Log and then re-raise.</p>
+<div class="spacer"></div>
+<p class="content-p">import logging</p>
+<p class="content-p">logging.basicConfig(level=logging.ERROR)</p>
+<div class="spacer"></div>
+<p class="content-p">def fetch_user(user_id):</p>
+<p class="content-p">    users = {1: &quot;Alice&quot;, 2: &quot;Bob&quot;}</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return users[user_id]</p>
+<p class="content-p">    except KeyError:</p>
+<p class="content-p">        logging.error(f&quot;User {user_id} not found in database.&quot;)</p>
+<p class="content-p">        raise   # re-raise so caller also sees the error</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    print(fetch_user(99))</p>
+<p class="content-p">except KeyError:</p>
+<p class="content-p">    print(&quot;Handled at top level: user not found&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 11 — Safe Type Conversion</p>
+<p class="content-p">Convert a value to int, float, or bool safely.</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_convert(value, target_type):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return target_type(value)</p>
+<p class="content-p">    except (ValueError, TypeError) as e:</p>
+<p class="content-p">        print(f&quot;Cannot convert {repr(value)} to {target_type.__name__}: {e}&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">print(safe_convert(&quot;42&quot;, int))      # 42</p>
+<p class="content-p">print(safe_convert(&quot;3.14&quot;, float))  # 3.14</p>
+<p class="content-p">print(safe_convert(&quot;abc&quot;, int))     # error → None</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 12 — Context Manager Exception Safety</p>
+<p class="content-p">Demonstrate that finally runs even when exception escapes.</p>
+<div class="spacer"></div>
+<p class="content-p">def demonstrate_finally():</p>
+<p class="content-p">    resource = &quot;Database Connection&quot;</p>
+<p class="content-p">    print(f&quot;Opening: {resource}&quot;)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        print(&quot;Doing work...&quot;)</p>
+<p class="content-p">        raise RuntimeError(&quot;Something failed mid-work!&quot;)</p>
+<p class="content-p">    except RuntimeError as e:</p>
+<p class="content-p">        print(f&quot;Caught: {e}&quot;)</p>
+<p class="content-p">        raise   # re-raise after noting it</p>
+<p class="content-p">    finally:</p>
+<p class="content-p">        print(f&quot;Closing: {resource}&quot;)   # ALWAYS runs</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    demonstrate_finally()</p>
+<p class="content-p">except RuntimeError:</p>
+<p class="content-p">    print(&quot;Main: handled the re-raised error&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 13 — Validate Email with Custom Exception</p>
+<p class="content-p">Raise custom error for invalid email format.</p>
+<div class="spacer"></div>
+<p class="content-p">class InvalidEmailError(ValueError):</p>
+<p class="content-p">    def __init__(self, email):</p>
+<p class="content-p">        super().__init__(f&quot;&#x27;{email}&#x27; is not a valid email address&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def validate_email(email):</p>
+<p class="content-p">    if &quot;@&quot; not in email:</p>
+<p class="content-p">        raise InvalidEmailError(email)</p>
+<p class="content-p">    local, _, domain = email.partition(&quot;@&quot;)</p>
+<p class="content-p">    if not local or &quot;.&quot; not in domain:</p>
+<p class="content-p">        raise InvalidEmailError(email)</p>
+<p class="content-p">    return email</p>
+<div class="spacer"></div>
+<p class="content-p">for email in [&quot;good@example.com&quot;, &quot;bad-email&quot;, &quot;no-dot@nodot&quot;]:</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        print(f&quot;Valid: {validate_email(email)}&quot;)</p>
+<p class="content-p">    except InvalidEmailError as e:</p>
+<p class="content-p">        print(f&quot;Error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 14 — BankAccount with All Exception Types</p>
+<p class="content-p">Full bank account with custom exceptions.</p>
+<div class="spacer"></div>
+<p class="content-p">class InsufficientFundsError(Exception):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class NegativeAmountError(ValueError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class BankAccount:</p>
+<p class="content-p">    def __init__(self, name, balance=0):</p>
+<p class="content-p">        self.name    = name</p>
+<p class="content-p">        self.balance = balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def deposit(self, amount):</p>
+<p class="content-p">        if not isinstance(amount, (int, float)):</p>
+<p class="content-p">            raise TypeError(f&quot;Amount must be a number, got {type(amount).__name__}&quot;)</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise NegativeAmountError(&quot;Deposit amount must be positive&quot;)</p>
+<p class="content-p">        self.balance += amount</p>
+<div class="spacer"></div>
+<p class="content-p">    def withdraw(self, amount):</p>
+<p class="content-p">        if not isinstance(amount, (int, float)):</p>
+<p class="content-p">            raise TypeError(f&quot;Amount must be a number, got {type(amount).__name__}&quot;)</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise NegativeAmountError(&quot;Withdrawal amount must be positive&quot;)</p>
+<p class="content-p">        if amount &gt; self.balance:</p>
+<p class="content-p">            raise InsufficientFundsError(</p>
+<p class="content-p">                f&quot;Cannot withdraw ${amount:.2f}: balance is ${self.balance:.2f}&quot;</p>
+<p class="content-p">            )</p>
+<p class="content-p">        self.balance -= amount</p>
+<div class="spacer"></div>
+<p class="content-p">acc = BankAccount(&quot;Alice&quot;, 100)</p>
+<p class="content-p">for op in [(&quot;deposit&quot;, 50), (&quot;withdraw&quot;, 200), (&quot;deposit&quot;, -10)]:</p>
+<p class="content-p">    action, amount = op</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        if action == &quot;deposit&quot;:</p>
+<p class="content-p">            acc.deposit(amount)</p>
+<p class="content-p">            print(f&quot;Deposited ${amount}. Balance: ${acc.balance}&quot;)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            acc.withdraw(amount)</p>
+<p class="content-p">            print(f&quot;Withdrew ${amount}. Balance: ${acc.balance}&quot;)</p>
+<p class="content-p">    except InsufficientFundsError as e:</p>
+<p class="content-p">        print(f&quot;Insufficient funds: {e}&quot;)</p>
+<p class="content-p">    except (NegativeAmountError, TypeError) as e:</p>
+<p class="content-p">        print(f&quot;Invalid amount: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 15 — Exception Message Formatter</p>
+<p class="content-p">Create a utility that formats exception info neatly.</p>
+<div class="spacer"></div>
+<p class="content-p">import traceback</p>
+<p class="content-p">import sys</p>
+<div class="spacer"></div>
+<p class="content-p">def handle_exception(exc, context=&quot;&quot;):</p>
+<p class="content-p">    exc_type = type(exc).__name__</p>
+<p class="content-p">    message  = str(exc)</p>
+<p class="content-p">    if context:</p>
+<p class="content-p">        print(f&quot;[{context}] {exc_type}: {message}&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(f&quot;{exc_type}: {message}&quot;)</p>
+<p class="content-p">    return False   # indicates failure</p>
+<div class="spacer"></div>
+<p class="content-p">def risky_operation(x):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return 100 / x</p>
+<p class="content-p">    except ZeroDivisionError as e:</p>
+<p class="content-p">        handle_exception(e, context=&quot;risky_operation&quot;)</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    except TypeError as e:</p>
+<p class="content-p">        handle_exception(e, context=&quot;risky_operation&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">print(risky_operation(5))    # 20.0</p>
+<p class="content-p">print(risky_operation(0))    # [risky_operation] ZeroDivisionError: ...</p>
+<p class="content-p">print(risky_operation(&quot;a&quot;))  # [risky_operation] TypeError: ...</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Safe Division Function</p>
+<p class="content-p">Handles ZeroDivisionError and non-numeric inputs.</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_divide(a, b):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        a = float(a)</p>
+<p class="content-p">        b = float(b)</p>
+<p class="content-p">        return a / b</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        return &quot;Error: Both arguments must be numbers.&quot;</p>
+<p class="content-p">    except ZeroDivisionError:</p>
+<p class="content-p">        return &quot;Error: Cannot divide by zero.&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">print(safe_divide(10, 3))     # 3.333...</p>
+<p class="content-p">print(safe_divide(10, 0))     # Error: Cannot divide by zero.</p>
+<p class="content-p">print(safe_divide(&quot;a&quot;, 3))    # Error: Both arguments must be numbers.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 2 — File Not Found Handler</p>
+<p class="content-p">Try to read a file; if missing, create it with default content.</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<div class="spacer"></div>
+<p class="content-p">def read_or_create(filename, default_content=&quot;New file.\n&quot;):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            return f.read()</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        print(f&quot;&#x27;{filename}&#x27; not found. Creating with default content.&quot;)</p>
+<p class="content-p">        with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            f.write(default_content)</p>
+<p class="content-p">        return default_content</p>
+<div class="spacer"></div>
+<p class="content-p">content = read_or_create(&quot;config.txt&quot;, &quot;setting=default\n&quot;)</p>
+<p class="content-p">print(content)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 3 — Input Validator with Loop</p>
+<p class="content-p">Get a valid positive integer from the user. Retry on bad input.</p>
+<div class="spacer"></div>
+<p class="content-p">def get_positive_integer(prompt):</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            value = int(input(prompt))</p>
+<p class="content-p">            if value &lt;= 0:</p>
+<p class="content-p">                raise ValueError(&quot;Must be positive&quot;)</p>
+<p class="content-p">            return value</p>
+<p class="content-p">        except ValueError as e:</p>
+<p class="content-p">            print(f&quot;  Invalid: {e}. Try again.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># n = get_positive_integer(&quot;How many items? &quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 4 — Custom BankAccount Error</p>
+<p class="content-p">Full bank account with deposit, withdraw, transfer, and custom errors.</p>
+<div class="spacer"></div>
+<p class="content-p">class AccountError(Exception):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class InsufficientFundsError(AccountError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class InvalidTransactionError(AccountError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class BankAccount:</p>
+<p class="content-p">    def __init__(self, owner, account_number, balance=0):</p>
+<p class="content-p">        self.owner          = owner</p>
+<p class="content-p">        self.account_number = account_number</p>
+<p class="content-p">        self._balance       = balance</p>
+<p class="content-p">        self._transactions  = []</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def balance(self):</p>
+<p class="content-p">        return self._balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def deposit(self, amount):</p>
+<p class="content-p">        if not isinstance(amount, (int, float)) or amount &lt;= 0:</p>
+<p class="content-p">            raise InvalidTransactionError(</p>
+<p class="content-p">                f&quot;Deposit amount must be a positive number, got {amount!r}&quot;)</p>
+<p class="content-p">        self._balance += amount</p>
+<p class="content-p">        self._transactions.append(f&quot;DEPOSIT  +${amount:.2f}&quot;)</p>
+<p class="content-p">        return self._balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def withdraw(self, amount):</p>
+<p class="content-p">        if not isinstance(amount, (int, float)) or amount &lt;= 0:</p>
+<p class="content-p">            raise InvalidTransactionError(</p>
+<p class="content-p">                f&quot;Withdrawal amount must be a positive number, got {amount!r}&quot;)</p>
+<p class="content-p">        if amount &gt; self._balance:</p>
+<p class="content-p">            raise InsufficientFundsError(</p>
+<p class="content-p">                f&quot;Withdrawal of ${amount:.2f} exceeds balance of ${self._balance:.2f}&quot;)</p>
+<p class="content-p">        self._balance -= amount</p>
+<p class="content-p">        self._transactions.append(f&quot;WITHDRAW -${amount:.2f}&quot;)</p>
+<p class="content-p">        return self._balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def transfer_to(self, other, amount):</p>
+<p class="content-p">        self.withdraw(amount)   # raises if insufficient</p>
+<p class="content-p">        other.deposit(amount)</p>
+<p class="content-p">        self._transactions.append(f&quot;TRANSFER to {other.owner}&quot;)</p>
+<p class="content-p">        print(f&quot;Transferred ${amount:.2f} to {other.owner}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def statement(self):</p>
+<p class="content-p">        print(f&quot;\nAccount: {self.account_number} ({self.owner})&quot;)</p>
+<p class="content-p">        print(f&quot;Balance: ${self._balance:.2f}&quot;)</p>
+<p class="content-p">        print(&quot;Transactions:&quot;)</p>
+<p class="content-p">        for t in self._transactions:</p>
+<p class="content-p">            print(f&quot;  {t}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">alice = BankAccount(&quot;Alice&quot;, &quot;ACC-001&quot;, 500)</p>
+<p class="content-p">bob   = BankAccount(&quot;Bob&quot;,   &quot;ACC-002&quot;, 100)</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    alice.deposit(200)</p>
+<p class="content-p">    alice.withdraw(100)</p>
+<p class="content-p">    alice.transfer_to(bob, 300)</p>
+<p class="content-p">    alice.withdraw(1000)    # will fail</p>
+<p class="content-p">except InsufficientFundsError as e:</p>
+<p class="content-p">    print(f&quot;Transfer failed: {e}&quot;)</p>
+<p class="content-p">finally:</p>
+<p class="content-p">    alice.statement()</p>
+<p class="content-p">    bob.statement()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 5 — Robust Calculator</p>
+<p class="content-p">A calculator that handles all edge cases gracefully.</p>
+<div class="spacer"></div>
+<p class="content-p">def calculate(a_str, op, b_str):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        a = float(a_str)</p>
+<p class="content-p">        b = float(b_str)</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        return f&quot;Error: &#x27;{a_str}&#x27; and &#x27;{b_str}&#x27; must be numbers&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    operations = {</p>
+<p class="content-p">        &#x27;+&#x27;: lambda x, y: x + y,</p>
+<p class="content-p">        &#x27;-&#x27;: lambda x, y: x - y,</p>
+<p class="content-p">        &#x27;<em>&#x27;: lambda x, y: x </em> y,</p>
+<p class="content-p">        &#x27;/&#x27;: lambda x, y: x / y,</p>
+<p class="content-p">        &#x27;//&#x27;: lambda x, y: x // y,</p>
+<p class="content-p">        &#x27;%&#x27;: lambda x, y: x % y,</p>
+<p class="content-p">        &#x27;<strong>&#x27;: lambda x, y: x </strong> y,</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">    if op not in operations:</p>
+<p class="content-p">        return f&quot;Error: Unknown operator &#x27;{op}&#x27;. Use: {list(operations.keys())}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    try:</p>
+<p class="content-p">        result = operations[op](a, b)</p>
+<p class="content-p">        return round(result, 6) if isinstance(result, float) else result</p>
+<p class="content-p">    except ZeroDivisionError:</p>
+<p class="content-p">        return &quot;Error: Division by zero&quot;</p>
+<p class="content-p">    except OverflowError:</p>
+<p class="content-p">        return &quot;Error: Result is too large&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Test the calculator</p>
+<p class="content-p">tests = [</p>
+<p class="content-p">    (&quot;10&quot;, &quot;+&quot;, &quot;3&quot;),</p>
+<p class="content-p">    (&quot;10&quot;, &quot;/&quot;, &quot;0&quot;),</p>
+<p class="content-p">    (&quot;2&quot;, &quot;**&quot;, &quot;100&quot;),</p>
+<p class="content-p">    (&quot;abc&quot;, &quot;+&quot;, &quot;5&quot;),</p>
+<p class="content-p">    (&quot;10&quot;, &quot;?&quot;, &quot;5&quot;),</p>
+<p class="content-p">]</p>
+<p class="content-p">for a, op, b in tests:</p>
+<p class="content-p">    print(f&quot;{a} {op} {b} = {calculate(a, op, b)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 6 — Safe JSON Parser</p>
+<p class="content-p">Parse JSON string, handle all possible errors.</p>
+<div class="spacer"></div>
+<p class="content-p">import json</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_parse_json(json_str):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return json.loads(json_str)</p>
+<p class="content-p">    except json.JSONDecodeError as e:</p>
+<p class="content-p">        print(f&quot;JSON parse error at line {e.lineno}, col {e.colno}: {e.msg}&quot;)</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    except TypeError:</p>
+<p class="content-p">        print(f&quot;Expected a string, got {type(json_str).__name__}&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">print(safe_parse_json(&#x27;{&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30}&#x27;))</p>
+<p class="content-p"># {&#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;age&#x27;: 30}</p>
+<p class="content-p">print(safe_parse_json(&quot;not valid json&quot;))</p>
+<p class="content-p"># JSON parse error...</p>
+<p class="content-p">print(safe_parse_json(None))</p>
+<p class="content-p"># Expected a string, got NoneType</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 7 — Exception Logging</p>
+<p class="content-p">Log all exceptions to a file with timestamp and traceback.</p>
+<div class="spacer"></div>
+<p class="content-p">import traceback</p>
+<p class="content-p">import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">def log_exception(exc, context=&quot;&quot;, logfile=&quot;errors.log&quot;):</p>
+<p class="content-p">    ts = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)</p>
+<p class="content-p">    exc_type = type(exc).__name__</p>
+<p class="content-p">    tb = traceback.format_exc()</p>
+<p class="content-p">    with open(logfile, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(f&quot;\n[{ts}] {exc_type} in {context or &#x27;unknown&#x27;}\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;  Message: {exc}\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;  Traceback:\n{tb}\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_run(func, <em>args, </em>*kwargs):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return func(<em>args, </em>*kwargs)</p>
+<p class="content-p">    except Exception as e:</p>
+<p class="content-p">        log_exception(e, context=func.__name__)</p>
+<p class="content-p">        print(f&quot;Error in {func.__name__}: {type(e).__name__}: {e}&quot;)</p>
+<p class="content-p">        return None</p>
+<div class="spacer"></div>
+<p class="content-p">def divide(a, b):</p>
+<p class="content-p">    return a / b</p>
+<div class="spacer"></div>
+<p class="content-p">safe_run(divide, 10, 0)   # logs the error, prints message, returns None</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 8 — Multi-Level Exception Handling</p>
+<p class="content-p">Functions that call each other, each handling different errors.</p>
+<div class="spacer"></div>
+<p class="content-p">def parse_number(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Level 3: convert string to number.&quot;&quot;&quot;</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        return float(text)</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        raise ValueError(f&quot;Cannot parse &#x27;{text}&#x27; as a number&quot;) from None</p>
+<div class="spacer"></div>
+<p class="content-p">def compute_sqrt(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Level 2: parse and compute square root.&quot;&quot;&quot;</p>
+<p class="content-p">    number = parse_number(text)</p>
+<p class="content-p">    if number &lt; 0:</p>
+<p class="content-p">        raise ValueError(f&quot;Cannot take square root of negative number: {number}&quot;)</p>
+<p class="content-p">    return number ** 0.5</p>
+<div class="spacer"></div>
+<p class="content-p">def process_user_input(user_str):</p>
+<p class="content-p">    &quot;&quot;&quot;Level 1: top-level handler.&quot;&quot;&quot;</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        result = compute_sqrt(user_str)</p>
+<p class="content-p">        print(f&quot;sqrt({user_str}) = {result:.4f}&quot;)</p>
+<p class="content-p">    except ValueError as e:</p>
+<p class="content-p">        print(f&quot;Input error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">process_user_input(&quot;16&quot;)     # sqrt(16) = 4.0000</p>
+<p class="content-p">process_user_input(&quot;-4&quot;)     # Input error: Cannot take sqrt of negative...</p>
+<p class="content-p">process_user_input(&quot;hello&quot;)  # Input error: Cannot parse &#x27;hello&#x27; as a number</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 9 — Retry Decorator</p>
+<p class="content-p">Retry a function N times before giving up.</p>
+<div class="spacer"></div>
+<p class="content-p">import time</p>
+<div class="spacer"></div>
+<p class="content-p">def retry(max_attempts=3, delay=0.5, exceptions=(Exception,)):</p>
+<p class="content-p">    def decorator(func):</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            for attempt in range(1, max_attempts + 1):</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    return func(<em>args, </em>*kwargs)</p>
+<p class="content-p">                except exceptions as e:</p>
+<p class="content-p">                    print(f&quot;Attempt {attempt}/{max_attempts} failed: {e}&quot;)</p>
+<p class="content-p">                    if attempt &lt; max_attempts:</p>
+<p class="content-p">                        time.sleep(delay)</p>
+<p class="content-p">            raise RuntimeError(f&quot;{func.__name__} failed after {max_attempts} attempts&quot;)</p>
+<p class="content-p">        return wrapper</p>
+<p class="content-p">    return decorator</p>
+<div class="spacer"></div>
+<p class="content-p">import random</p>
+<div class="spacer"></div>
+<p class="content-p">@retry(max_attempts=3, delay=0.1)</p>
+<p class="content-p">def flaky_operation():</p>
+<p class="content-p">    if random.random() &lt; 0.7:</p>
+<p class="content-p">        raise ConnectionError(&quot;Connection refused&quot;)</p>
+<p class="content-p">    return &quot;Success!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    result = flaky_operation()</p>
+<p class="content-p">    print(result)</p>
+<p class="content-p">except RuntimeError as e:</p>
+<p class="content-p">    print(f&quot;Giving up: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 10 — Exception Chain</p>
+<p class="content-p">Demonstrate exception chaining for better error context.</p>
+<div class="spacer"></div>
+<p class="content-p">class ConfigError(Exception):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class ApplicationError(Exception):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">def read_config(filename):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename) as f:</p>
+<p class="content-p">            return f.read()</p>
+<p class="content-p">    except FileNotFoundError as e:</p>
+<p class="content-p">        raise ConfigError(f&quot;Missing config file: &#x27;{filename}&#x27;&quot;) from e</p>
+<div class="spacer"></div>
+<p class="content-p">def start_application():</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        config = read_config(&quot;app.config&quot;)</p>
+<p class="content-p">        return config</p>
+<p class="content-p">    except ConfigError as e:</p>
+<p class="content-p">        raise ApplicationError(&quot;Cannot start application&quot;) from e</p>
+<div class="spacer"></div>
+<p class="content-p">try:</p>
+<p class="content-p">    start_application()</p>
+<p class="content-p">except ApplicationError as e:</p>
+<p class="content-p">    print(f&quot;App error: {e}&quot;)</p>
+<p class="content-p">    print(f&quot;Caused by: {e.__cause__}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 11 — Context Manager with Exception Handling</p>
+<p class="content-p">Build a custom context manager that handles cleanup.</p>
+<div class="spacer"></div>
+<p class="content-p">class ManagedResource:</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        self.name = name</p>
+<div class="spacer"></div>
+<p class="content-p">    def __enter__(self):</p>
+<p class="content-p">        print(f&quot;Acquiring: {self.name}&quot;)</p>
+<p class="content-p">        return self</p>
+<div class="spacer"></div>
+<p class="content-p">    def __exit__(self, exc_type, exc_val, exc_tb):</p>
+<p class="content-p">        print(f&quot;Releasing: {self.name}&quot;)</p>
+<p class="content-p">        if exc_type is not None:</p>
+<p class="content-p">            print(f&quot;Exception during use: {exc_type.__name__}: {exc_val}&quot;)</p>
+<p class="content-p">        return False   # don&#x27;t suppress exception</p>
+<div class="spacer"></div>
+<p class="content-p">with ManagedResource(&quot;Database Connection&quot;) as resource:</p>
+<p class="content-p">    print(f&quot;Using: {resource.name}&quot;)</p>
+<p class="content-p">    # If exception here, __exit__ is still called</p>
+<p class="content-p">    # raise RuntimeError(&quot;Something failed&quot;)   # uncomment to test</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 12 — Input Sanitizer</p>
+<p class="content-p">Sanitize and validate multiple types of user input.</p>
+<div class="spacer"></div>
+<p class="content-p">class ValidationError(ValueError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">def sanitize_name(raw):</p>
+<p class="content-p">    name = raw.strip().title()</p>
+<p class="content-p">    if not name.replace(&quot; &quot;, &quot;&quot;).isalpha():</p>
+<p class="content-p">        raise ValidationError(f&quot;Name must contain only letters: &#x27;{raw}&#x27;&quot;)</p>
+<p class="content-p">    if len(name) &lt; 2:</p>
+<p class="content-p">        raise ValidationError(&quot;Name must be at least 2 characters&quot;)</p>
+<p class="content-p">    return name</p>
+<div class="spacer"></div>
+<p class="content-p">def sanitize_age(raw):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        age = int(raw.strip())</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        raise ValidationError(f&quot;Age must be a whole number: &#x27;{raw}&#x27;&quot;)</p>
+<p class="content-p">    if not (0 &lt;= age &lt;= 120):</p>
+<p class="content-p">        raise ValidationError(f&quot;Age must be 0-120, got {age}&quot;)</p>
+<p class="content-p">    return age</p>
+<div class="spacer"></div>
+<p class="content-p">def get_user_profile():</p>
+<p class="content-p">    print(&quot;Register a new user:&quot;)</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            name = sanitize_name(input(&quot;Name: &quot;))</p>
+<p class="content-p">            age  = sanitize_age(input(&quot;Age: &quot;))</p>
+<p class="content-p">            return {&quot;name&quot;: name, &quot;age&quot;: age}</p>
+<p class="content-p">        except ValidationError as e:</p>
+<p class="content-p">            print(f&quot;  Validation failed: {e}. Try again.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># profile = get_user_profile()   # uncomment to run interactively</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 13 — Exception Statistics</p>
+<p class="content-p">Track how many times each exception type occurs.</p>
+<div class="spacer"></div>
+<p class="content-p">from collections import Counter</p>
+<div class="spacer"></div>
+<p class="content-p">def process_batch(items):</p>
+<p class="content-p">    results = []</p>
+<p class="content-p">    error_counts = Counter()</p>
+<p class="content-p">    for item in items:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            if not isinstance(item, (int, float)):</p>
+<p class="content-p">                raise TypeError(f&quot;Expected number, got {type(item).__name__}&quot;)</p>
+<p class="content-p">            if item == 0:</p>
+<p class="content-p">                raise ZeroDivisionError(&quot;Item is zero&quot;)</p>
+<p class="content-p">            if item &lt; 0:</p>
+<p class="content-p">                raise ValueError(f&quot;Negative: {item}&quot;)</p>
+<p class="content-p">            results.append(100 / item)</p>
+<p class="content-p">        except (TypeError, ZeroDivisionError, ValueError) as e:</p>
+<p class="content-p">            error_counts[type(e).__name__] += 1</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;  Processed {len(results)} items successfully&quot;)</p>
+<p class="content-p">    print(f&quot;  Errors: {dict(error_counts)}&quot;)</p>
+<p class="content-p">    return results</p>
+<div class="spacer"></div>
+<p class="content-p">process_batch([5, 0, -3, &quot;x&quot;, 10, None, 2])</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 14 — Safe Arithmetic Evaluator</p>
+<p class="content-p">Evaluate a math expression string safely.</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_eval_math(expression):</p>
+<p class="content-p">    # Only allow safe operations</p>
+<p class="content-p">    allowed = set(&quot;0123456789+-*/()., &quot;)</p>
+<p class="content-p">    if not all(c in allowed for c in expression):</p>
+<p class="content-p">        raise ValueError(f&quot;Expression contains invalid characters: &#x27;{expression}&#x27;&quot;)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        # Restrict what builtins are available</p>
+<p class="content-p">        result = eval(expression, {&quot;__builtins__&quot;: {}})</p>
+<p class="content-p">        return result</p>
+<p class="content-p">    except ZeroDivisionError:</p>
+<p class="content-p">        raise ZeroDivisionError(&quot;Division by zero in expression&quot;)</p>
+<p class="content-p">    except SyntaxError:</p>
+<p class="content-p">        raise ValueError(f&quot;Invalid expression syntax: &#x27;{expression}&#x27;&quot;)</p>
+<p class="content-p">    except Exception as e:</p>
+<p class="content-p">        raise ValueError(f&quot;Could not evaluate &#x27;{expression}&#x27;: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">for expr in [&quot;2 + 3 <em> 4&quot;, &quot;10 / 0&quot;, &quot;2 </em>* 10&quot;, &quot;__import__(&#x27;os&#x27;)&quot;]:</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        print(f&quot;{expr!r} = {safe_eval_math(expr)}&quot;)</p>
+<p class="content-p">    except (ValueError, ZeroDivisionError) as e:</p>
+<p class="content-p">        print(f&quot;Error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 15 — Robust Number Processor (Preview)</p>
+<p class="content-p">This combines everything — see the Mini Project for the full version.</p>
+<div class="spacer"></div>
+<p class="content-p">def process_numbers_from_file(filename):</p>
+<p class="content-p">    valid = []</p>
+<p class="content-p">    errors = []</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            for line_num, line in enumerate(f, 1):</p>
+<p class="content-p">                line = line.strip()</p>
+<p class="content-p">                if not line:</p>
+<p class="content-p">                    continue</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    num = float(line)</p>
+<p class="content-p">                    if num &lt; 0:</p>
+<p class="content-p">                        raise ValueError(f&quot;Negative number: {num}&quot;)</p>
+<p class="content-p">                    valid.append(num)</p>
+<p class="content-p">                except ValueError as e:</p>
+<p class="content-p">                    errors.append(f&quot;Line {line_num}: {e}&quot;)</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        return None, [f&quot;File not found: &#x27;{filename}&#x27;&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p">    return valid, errors</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== ROBUST NUMBER PROCESSOR ===</p>
+<p class="content-p">Read numbers from file, handle all errors, log errors to separate file,</p>
+<p class="content-p">output statistics for valid results.</p>
+<div class="spacer"></div>
+<p class="content-p"># number_processor.py</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<p class="content-p">import datetime</p>
+<p class="content-p">import math</p>
+<div class="spacer"></div>
+<p class="content-p">INPUT_FILE  = &quot;numbers_input.txt&quot;</p>
+<p class="content-p">OUTPUT_FILE = &quot;numbers_output.txt&quot;</p>
+<p class="content-p">ERROR_FILE  = &quot;numbers_errors.log&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class NumberProcessingError(Exception):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class NumberOutOfRangeError(NumberProcessingError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">class EmptyFileError(NumberProcessingError):</p>
+<p class="content-p">    pass</p>
+<div class="spacer"></div>
+<p class="content-p">def log_error(line_num, raw_value, reason, error_file=ERROR_FILE):</p>
+<p class="content-p">    &quot;&quot;&quot;Log an error to the error file with timestamp.&quot;&quot;&quot;</p>
+<p class="content-p">    ts = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)</p>
+<p class="content-p">    with open(error_file, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(f&quot;[{ts}] Line {line_num}: Value={raw_value!r} | Error: {reason}\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def parse_number(raw, line_num):</p>
+<p class="content-p">    &quot;&quot;&quot;Parse and validate a number from a raw string.&quot;&quot;&quot;</p>
+<p class="content-p">    raw = raw.strip()</p>
+<p class="content-p">    if not raw:</p>
+<p class="content-p">        raise ValueError(&quot;Empty line&quot;)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        number = float(raw)</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        raise ValueError(f&quot;Cannot convert &#x27;{raw}&#x27; to a number&quot;)</p>
+<p class="content-p">    if math.isnan(number):</p>
+<p class="content-p">        raise NumberProcessingError(&quot;Value is NaN (not a number)&quot;)</p>
+<p class="content-p">    if math.isinf(number):</p>
+<p class="content-p">        raise NumberOutOfRangeError(&quot;Value is infinite&quot;)</p>
+<p class="content-p">    if number &lt; -1_000_000 or number &gt; 1_000_000:</p>
+<p class="content-p">        raise NumberOutOfRangeError(</p>
+<p class="content-p">            f&quot;Value {number} is outside allowed range [-1,000,000, 1,000,000]&quot;)</p>
+<p class="content-p">    return number</p>
+<div class="spacer"></div>
+<p class="content-p">def read_numbers(filename):</p>
+<p class="content-p">    &quot;&quot;&quot;Read and parse all numbers from input file.&quot;&quot;&quot;</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        if not os.path.exists(filename):</p>
+<p class="content-p">            raise FileNotFoundError(f&quot;Input file &#x27;{filename}&#x27; not found&quot;)</p>
+<p class="content-p">        if os.path.getsize(filename) == 0:</p>
+<p class="content-p">            raise EmptyFileError(f&quot;Input file &#x27;{filename}&#x27; is empty&quot;)</p>
+<p class="content-p">    except (FileNotFoundError, EmptyFileError) as e:</p>
+<p class="content-p">        print(f&quot;File error: {e}&quot;)</p>
+<p class="content-p">        log_error(0, filename, str(e))</p>
+<p class="content-p">        return [], 0, 0</p>
+<div class="spacer"></div>
+<p class="content-p">    valid_numbers = []</p>
+<p class="content-p">    total_lines   = 0</p>
+<p class="content-p">    error_count   = 0</p>
+<div class="spacer"></div>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for line_num, line in enumerate(f, start=1):</p>
+<p class="content-p">            total_lines += 1</p>
+<p class="content-p">            raw = line.strip()</p>
+<p class="content-p">            if not raw or raw.startswith(&quot;#&quot;):   # skip empty lines and comments</p>
+<p class="content-p">                continue</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                number = parse_number(raw, line_num)</p>
+<p class="content-p">                valid_numbers.append(number)</p>
+<p class="content-p">            except NumberOutOfRangeError as e:</p>
+<p class="content-p">                log_error(line_num, raw, f&quot;Out of range: {e}&quot;)</p>
+<p class="content-p">                error_count += 1</p>
+<p class="content-p">            except NumberProcessingError as e:</p>
+<p class="content-p">                log_error(line_num, raw, f&quot;Processing error: {e}&quot;)</p>
+<p class="content-p">                error_count += 1</p>
+<p class="content-p">            except ValueError as e:</p>
+<p class="content-p">                log_error(line_num, raw, f&quot;Parse error: {e}&quot;)</p>
+<p class="content-p">                error_count += 1</p>
+<div class="spacer"></div>
+<p class="content-p">    return valid_numbers, total_lines, error_count</p>
+<div class="spacer"></div>
+<p class="content-p">def compute_statistics(numbers):</p>
+<p class="content-p">    &quot;&quot;&quot;Compute statistics for a list of numbers.&quot;&quot;&quot;</p>
+<p class="content-p">    if not numbers:</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    n = len(numbers)</p>
+<p class="content-p">    total = sum(numbers)</p>
+<p class="content-p">    mean  = total / n</p>
+<p class="content-p">    sorted_nums = sorted(numbers)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Median</p>
+<p class="content-p">    mid = n // 2</p>
+<p class="content-p">    if n % 2 == 0:</p>
+<p class="content-p">        median = (sorted_nums[mid - 1] + sorted_nums[mid]) / 2</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        median = sorted_nums[mid]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Variance and std dev</p>
+<p class="content-p">    variance = sum((x - mean) ** 2 for x in numbers) / n</p>
+<p class="content-p">    std_dev  = math.sqrt(variance)</p>
+<div class="spacer"></div>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;count&quot;:    n,</p>
+<p class="content-p">        &quot;sum&quot;:      total,</p>
+<p class="content-p">        &quot;min&quot;:      min(numbers),</p>
+<p class="content-p">        &quot;max&quot;:      max(numbers),</p>
+<p class="content-p">        &quot;mean&quot;:     mean,</p>
+<p class="content-p">        &quot;median&quot;:   median,</p>
+<p class="content-p">        &quot;std_dev&quot;:  std_dev,</p>
+<p class="content-p">        &quot;positive&quot;: sum(1 for x in numbers if x &gt; 0),</p>
+<p class="content-p">        &quot;negative&quot;: sum(1 for x in numbers if x &lt; 0),</p>
+<p class="content-p">        &quot;zeros&quot;:    sum(1 for x in numbers if x == 0),</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">def write_output(numbers, stats, total_lines, error_count, output_file):</p>
+<p class="content-p">    &quot;&quot;&quot;Write results to output file.&quot;&quot;&quot;</p>
+<p class="content-p">    ts = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)</p>
+<p class="content-p">    with open(output_file, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(f&quot;NUMBER PROCESSOR RESULTS\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;Generated: {ts}\n&quot;)</p>
+<p class="content-p">        f.write(&quot;=&quot; * 50 + &quot;\n\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        f.write(f&quot;INPUT SUMMARY\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;  Total lines read: {total_lines}\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;  Valid numbers:    {len(numbers)}\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;  Errors:           {error_count}\n\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        if stats:</p>
+<p class="content-p">            f.write(&quot;STATISTICS\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Count:   {stats[&#x27;count&#x27;]}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Sum:     {stats[&#x27;sum&#x27;]:.4f}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Min:     {stats[&#x27;min&#x27;]:.4f}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Max:     {stats[&#x27;max&#x27;]:.4f}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Mean:    {stats[&#x27;mean&#x27;]:.4f}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Median:  {stats[&#x27;median&#x27;]:.4f}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Std Dev: {stats[&#x27;std_dev&#x27;]:.4f}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;  Positives: {stats[&#x27;positive&#x27;]}, &quot;</p>
+<p class="content-p">                    f&quot;Negatives: {stats[&#x27;negative&#x27;]}, &quot;</p>
+<p class="content-p">                    f&quot;Zeros: {stats[&#x27;zeros&#x27;]}\n\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            f.write(&quot;VALID NUMBERS\n&quot;)</p>
+<p class="content-p">            for i, num in enumerate(numbers, 1):</p>
+<p class="content-p">                f.write(f&quot;  {i:&gt;4}. {num}\n&quot;)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            f.write(&quot;No valid numbers found.\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def create_sample_input():</p>
+<p class="content-p">    &quot;&quot;&quot;Create a sample input file for testing.&quot;&quot;&quot;</p>
+<p class="content-p">    content = &quot;&quot;&quot;# Sample numbers file</p>
+<p class="content-p"># Lines starting with # are comments</p>
+<p class="content-p">42</p>
+<p class="content-p">3.14</p>
+<p class="content-p">-7.5</p>
+<p class="content-p">hello</p>
+<p class="content-p">0</p>
+<p class="content-p">999999</p>
+<p class="content-p">2000000</p>
+<p class="content-p">NaN</p>
+<p class="content-p">100.5</p>
+<div class="spacer"></div>
+<p class="content-p">-0.001</p>
+<p class="content-p">abc123</p>
+<p class="content-p">&quot;&quot;&quot;</p>
+<p class="content-p">    with open(INPUT_FILE, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(content)</p>
+<p class="content-p">    print(f&quot;Created sample input: &#x27;{INPUT_FILE}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def main():</p>
+<p class="content-p">    print(&quot;=&quot; * 50)</p>
+<p class="content-p">    print(&quot;      ROBUST NUMBER PROCESSOR&quot;)</p>
+<p class="content-p">    print(&quot;=&quot; * 50)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Clear old error log</p>
+<p class="content-p">    if os.path.exists(ERROR_FILE):</p>
+<p class="content-p">        os.remove(ERROR_FILE)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Create sample input for demo</p>
+<p class="content-p">    create_sample_input()</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;\nReading from: &#x27;{INPUT_FILE}&#x27;&quot;)</p>
+<p class="content-p">    numbers, total_lines, error_count = read_numbers(INPUT_FILE)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;  Lines read: {total_lines}&quot;)</p>
+<p class="content-p">    print(f&quot;  Valid numbers found: {len(numbers)}&quot;)</p>
+<p class="content-p">    print(f&quot;  Errors logged: {error_count}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    if numbers:</p>
+<p class="content-p">        stats = compute_statistics(numbers)</p>
+<p class="content-p">        write_output(numbers, stats, total_lines, error_count, OUTPUT_FILE)</p>
+<div class="spacer"></div>
+<p class="content-p">        print(f&quot;\nSTATISTICS:&quot;)</p>
+<p class="content-p">        print(f&quot;  Min: {stats[&#x27;min&#x27;]}, Max: {stats[&#x27;max&#x27;]}&quot;)</p>
+<p class="content-p">        print(f&quot;  Mean: {stats[&#x27;mean&#x27;]:.4f}, Median: {stats[&#x27;median&#x27;]:.4f}&quot;)</p>
+<p class="content-p">        print(f&quot;\nResults written to: &#x27;{OUTPUT_FILE}&#x27;&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(&quot;\nNo valid numbers to process.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    if error_count &gt; 0:</p>
+<p class="content-p">        print(f&quot;Errors logged to: &#x27;{ERROR_FILE}&#x27;&quot;)</p>
+<p class="content-p">        print(&quot;\nError log preview:&quot;)</p>
+<p class="content-p">        with open(ERROR_FILE) as f:</p>
+<p class="content-p">            for line in f:</p>
+<p class="content-p">                print(f&quot;  {line.strip()}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">    main()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== DAYS 1–8 QUICK RECAP ===</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1 — Basics: variables, types, operators, input/print</p>
+<p class="content-p">Day 2 — Conditionals: if/elif/else, comparison/logical operators</p>
+<p class="content-p">Day 3 — Loops: for, while, break, continue</p>
+<p class="content-p">Day 4 — Functions: def, parameters, return, scope</p>
+<p class="content-p">Day 5 — Lists &amp; Tuples: indexing, slicing, methods, comprehensions</p>
+<p class="content-p">Day 6 — Dicts &amp; Sets: key-value mapping, set operations</p>
+<p class="content-p">Day 7 — Strings: methods, slicing, f-strings</p>
+<p class="content-p">Day 8 — File Handling: read/write/append, CSV, os.path</p>
+<div class="spacer"></div>
+<p class="content-p">EXCEPTION HANDLING quick reference:</p>
+<p class="content-p">  try: ... except ValueError: ...        — catch specific error</p>
+<p class="content-p">  except (TypeError, ValueError): ...    — catch multiple types</p>
+<p class="content-p">  except Exception as e: ...             — catch with message access</p>
+<p class="content-p">  else: ...                              — runs ONLY if no exception</p>
+<p class="content-p">  finally: ...                           — ALWAYS runs (cleanup)</p>
+<p class="content-p">  raise ValueError(&quot;message&quot;)            — raise manually</p>
+<p class="content-p">  class MyError(Exception): pass         — custom exception</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== WATCH OUT! COMMON EXCEPTION HANDLING MISTAKES ===</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 1 — Catching too broadly (silent bugs)</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        process_data()</p>
+<p class="content-p">    except Exception:</p>
+<p class="content-p">        pass   # swallows ALL errors, even bugs!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        process_data()</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        print(&quot;Invalid data format&quot;)</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        print(&quot;Data file missing&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 2 — Catching BaseException</p>
+<p class="content-p">  WRONG:  except BaseException:   # catches Ctrl+C and sys.exit()!</p>
+<p class="content-p">  RIGHT:  except Exception:       # never catch BaseException</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 3 — Using bare except</p>
+<p class="content-p">  WRONG:  except:            # catches EVERYTHING, even SystemExit</p>
+<p class="content-p">  RIGHT:  except Exception:  # at minimum; prefer specific exceptions</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 4 — More general except before more specific</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    except Exception:    # catches ValueError before it reaches...</p>
+<p class="content-p">        pass</p>
+<p class="content-p">    except ValueError:   # this NEVER runs!</p>
+<p class="content-p">        handle_it()</p>
+<p class="content-p">  RIGHT: put specific exceptions FIRST</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 5 — Ignoring the exception object</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    except ValueError:</p>
+<p class="content-p">        print(&quot;Something went wrong&quot;)   # no info!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    except ValueError as e:</p>
+<p class="content-p">        print(f&quot;Value error: {e}&quot;)      # shows the actual message</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 6 — Using try/except for flow control</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        value = my_dict[key]</p>
+<p class="content-p">    except KeyError:</p>
+<p class="content-p">        value = default_value</p>
+<p class="content-p">  RIGHT (and clearer):</p>
+<p class="content-p">    value = my_dict.get(key, default_value)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 7 — Forgetting finally for cleanup</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    f = open(&quot;file.txt&quot;)</p>
+<p class="content-p">    data = f.read()</p>
+<p class="content-p">    f.close()   # not called if read() raises!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    with open(&quot;file.txt&quot;) as f:   # always closes</p>
+<p class="content-p">        data = f.read()</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 8 — Raising generic Exception instead of specific types</p>
+<p class="content-p">  WRONG:  raise Exception(&quot;Bad age&quot;)</p>
+<p class="content-p">  RIGHT:  raise ValueError(&quot;Age must be 0-120&quot;)  # or custom exception</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Official Documentation:</p>
+<p class="content-p">  - Python Exceptions: https://docs.python.org/3/tutorial/errors.html</p>
+<p class="content-p">  - Built-in Exceptions: https://docs.python.org/3/library/exceptions.html</p>
+<div class="spacer"></div>
+<p class="content-p">Practice Problems:</p>
+<p class="content-p">  - HackerRank: &quot;Exceptions&quot; section</p>
+<p class="content-p">    https://www.hackerrank.com/domains/python?filters%5Bsubdomains%5D%5B%5D=py-exceptions</p>
+<p class="content-p">  - LeetCode discussions on Python exception handling:</p>
+<p class="content-p">    https://leetcode.com/discuss/interview-question?currentPage=1&amp;orderBy=hot&amp;query=python+exception</p>
+<div class="spacer"></div>
+<p class="content-p">Video Resources:</p>
+<p class="content-p">  - Corey Schafer: Python Try/Except</p>
+<p class="content-p">    https://www.youtube.com/watch?v=NIWwJbo-9_8</p>
+<p class="content-p">  - Socratica: Python Exception Handling</p>
+<p class="content-p">    https://www.youtube.com/watch?v=7vbgD-3s-w4</p>
+<div class="spacer"></div>
+<p class="content-p">Reading:</p>
+<p class="content-p">  - Real Python: &quot;Python Exceptions: An Introduction&quot;</p>
+<p class="content-p">    https://realpython.com/python-exceptions/</p>
+<p class="content-p">  - Real Python: &quot;Python Custom Exceptions&quot;</p>
+<p class="content-p">    https://realpython.com/python-exceptions/#creating-custom-exceptions</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">After completing Day 9 you can:</p>
+<p class="content-p">  [x] Write try/except blocks for specific exception types</p>
+<p class="content-p">  [x] Use multiple except clauses to handle different errors differently</p>
+<p class="content-p">  [x] Use else (success path) and finally (cleanup) clauses correctly</p>
+<p class="content-p">  [x] Raise exceptions manually with raise</p>
+<p class="content-p">  [x] Create custom exception classes with meaningful messages</p>
+<p class="content-p">  [x] Handle all common exceptions: ValueError, TypeError, IndexError,</p>
+<p class="content-p">      KeyError, FileNotFoundError, ZeroDivisionError</p>
+<p class="content-p">  [x] Write input validation loops that never crash</p>
+<p class="content-p">  [x] Build a robust file processor with separate error logging</p>
+<p class="content-p">  [x] Explain the exception hierarchy and catch at the right level</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">================================================================================</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day8.html" class="nav-btn prev-btn">&#8592; Day 8</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day10.html" class="nav-btn next-btn">Day 10 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

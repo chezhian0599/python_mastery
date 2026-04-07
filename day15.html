@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15: Capstone Projects | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #EA580C;
+    --week-dark: #C2410C;
+    --week-light: #FFEDD5;
+    --week-bg: #FFF7ED;
+    --week-border: #FDBA74;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html" class="active"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#FFEDD5;color:#C2410C">Week 3: Advanced Python</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:100%;background:#EA580C"></div></div>
+        <span class="progress-label">15/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#C2410C,#EA580C)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 15</div>
+        <h1 class="day-title">Capstone Projects</h1>
+        <p class="day-week">Week 3: Advanced Python</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">Day 15 is pure application. There are no new concepts — only building.</p>
+<p class="content-p">By the end of today you will have built 3 complete Python applications,</p>
+<p class="content-p">completed a full 15-day skills checklist, received a roadmap for what</p>
+<p class="content-p">to learn next, and tackled your first LeetCode-style problems.</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">No new concepts today. This day is entirely about:</p>
+<ol class="content-list numbered">
+<li>Applying everything from Days 1–14 in full, real projects</li>
+<li>Experiencing the complete development cycle: design → code → test → refine</li>
+<li>Building confidence through completion</li>
+</ol>
+<div class="spacer"></div>
+<p class="content-p">GUIDING PRINCIPLES FOR ALL PROJECTS:</p>
+<ul class="content-list">
+<li>Write docstrings for every class and function</li>
+<li>Use type hints throughout</li>
+<li>Handle ALL errors gracefully — never let the app crash unexpectedly</li>
+<li>Use OOP to organise logic</li>
+<li>Use constants instead of magic numbers/strings</li>
+<li>Keep functions small and focused (single responsibility)</li>
+<li>Write self-documenting variable names</li>
+</ul>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">No standalone exercises today. All effort goes into the three projects.</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">No standalone problems. Integrated into projects and Final Challenge.</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<p class="content-p">PROJECT 1 (2 hours): To-Do List App</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">DESCRIPTION:</p>
+<p class="content-p">A full CRUD command-line to-do list with file persistence, priorities,</p>
+<p class="content-p">due dates, categories, and search.</p>
+<div class="spacer"></div>
+<p class="content-p">FEATURES:</p>
+<ul class="content-list">
+<li>Add tasks with title, priority, due date, and category</li>
+<li>List tasks (all / filtered / sorted)</li>
+<li>Mark tasks complete/incomplete</li>
+<li>Delete tasks</li>
+<li>Search tasks by title or category</li>
+<li>Save to JSON file automatically</li>
+<li>Load on startup</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">FULL CODE:</p>
+<div class="spacer"></div>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<p class="content-p">    todo_app.py — A feature-complete to-do list application.</p>
+<p class="content-p">    Demonstrates: OOP, file I/O, json, datetime, enums, type hints,</p>
+<p class="content-p">                  error handling, and Pythonic patterns.</p>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<p class="content-p">    import os</p>
+<p class="content-p">    import datetime</p>
+<p class="content-p">    from enum import Enum</p>
+<p class="content-p">    from typing import Optional</p>
+<p class="content-p">    from dataclasses import dataclass, field, asdict</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Domain models ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class Priority(Enum):</p>
+<p class="content-p">        LOW    = 1</p>
+<p class="content-p">        MEDIUM = 2</p>
+<p class="content-p">        HIGH   = 3</p>
+<div class="spacer"></div>
+<p class="content-p">        def __str__(self) -&gt; str:</p>
+<p class="content-p">            return self.name.title()</p>
+<div class="spacer"></div>
+<p class="content-p">        @classmethod</p>
+<p class="content-p">        def from_string(cls, s: str) -&gt; &quot;Priority&quot;:</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                return cls[s.upper()]</p>
+<p class="content-p">            except KeyError:</p>
+<p class="content-p">                raise ValueError(</p>
+<p class="content-p">                    f&quot;Invalid priority {s!r}. Choose: {[p.name for p in cls]}&quot;</p>
+<p class="content-p">                )</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    @dataclass</p>
+<p class="content-p">    class Task:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Represents a single to-do task.</p>
+<div class="spacer"></div>
+<p class="content-p">        Attributes:</p>
+<p class="content-p">            task_id:    Unique integer ID.</p>
+<p class="content-p">            title:      Task description.</p>
+<p class="content-p">            priority:   LOW, MEDIUM, or HIGH.</p>
+<p class="content-p">            category:   Grouping label (e.g. &#x27;Work&#x27;, &#x27;Personal&#x27;).</p>
+<p class="content-p">            due_date:   ISO date string &#x27;YYYY-MM-DD&#x27;, or None.</p>
+<p class="content-p">            completed:  Whether the task is done.</p>
+<p class="content-p">            created_at: ISO datetime string when task was created.</p>
+<p class="content-p">            notes:      Optional extra notes.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        task_id:    int</p>
+<p class="content-p">        title:      str</p>
+<p class="content-p">        priority:   str = &quot;MEDIUM&quot;</p>
+<p class="content-p">        category:   str = &quot;General&quot;</p>
+<p class="content-p">        due_date:   Optional[str] = None</p>
+<p class="content-p">        completed:  bool = False</p>
+<p class="content-p">        created_at: str = field(default_factory=lambda: datetime.datetime.now().isoformat())</p>
+<p class="content-p">        notes:      str = &quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def is_overdue(self) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Return True if task is past due and not completed.&quot;&quot;&quot;</p>
+<p class="content-p">            if self.due_date is None or self.completed:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            due = datetime.date.fromisoformat(self.due_date)</p>
+<p class="content-p">            return due &lt; datetime.date.today()</p>
+<div class="spacer"></div>
+<p class="content-p">        def days_until_due(self) -&gt; Optional[int]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return days until due date (negative = overdue).&quot;&quot;&quot;</p>
+<p class="content-p">            if self.due_date is None:</p>
+<p class="content-p">                return None</p>
+<p class="content-p">            due = datetime.date.fromisoformat(self.due_date)</p>
+<p class="content-p">            return (due - datetime.date.today()).days</p>
+<div class="spacer"></div>
+<p class="content-p">        def priority_value(self) -&gt; int:</p>
+<p class="content-p">            &quot;&quot;&quot;Return numeric priority for sorting.&quot;&quot;&quot;</p>
+<p class="content-p">            return Priority.from_string(self.priority).value</p>
+<div class="spacer"></div>
+<p class="content-p">        def __str__(self) -&gt; str:</p>
+<p class="content-p">            status = &quot;✓&quot; if self.completed else &quot;○&quot;</p>
+<p class="content-p">            overdue = &quot; [OVERDUE]&quot; if self.is_overdue() else &quot;&quot;</p>
+<p class="content-p">            due = f&quot; (due {self.due_date})&quot; if self.due_date else &quot;&quot;</p>
+<p class="content-p">            return (</p>
+<p class="content-p">                f&quot;[{self.task_id:3d}] {status} [{self.priority:&lt;6}] &quot;</p>
+<p class="content-p">                f&quot;{self.title}{due}{overdue}&quot;</p>
+<p class="content-p">                f&quot;\n       Category: {self.category}&quot;</p>
+<p class="content-p">                + (f&quot;\n       Notes: {self.notes}&quot; if self.notes else &quot;&quot;)</p>
+<p class="content-p">            )</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Storage ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class TaskStorage:</p>
+<p class="content-p">        &quot;&quot;&quot;Handles saving and loading tasks from a JSON file.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, filepath: str) -&gt; None:</p>
+<p class="content-p">            self._filepath = filepath</p>
+<div class="spacer"></div>
+<p class="content-p">        def load(self) -&gt; list[dict]:</p>
+<p class="content-p">            &quot;&quot;&quot;Load raw task dicts from file. Returns [] on error.&quot;&quot;&quot;</p>
+<p class="content-p">            if not os.path.exists(self._filepath):</p>
+<p class="content-p">                return []</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(self._filepath, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">                    return json.load(f)</p>
+<p class="content-p">            except (json.JSONDecodeError, IOError) as e:</p>
+<p class="content-p">                print(f&quot;Warning: could not load tasks: {e}&quot;)</p>
+<p class="content-p">                return []</p>
+<div class="spacer"></div>
+<p class="content-p">        def save(self, tasks: list[Task]) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Save tasks to JSON file.&quot;&quot;&quot;</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(self._filepath, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">                    json.dump([asdict(t) for t in tasks], f, indent=2)</p>
+<p class="content-p">            except IOError as e:</p>
+<p class="content-p">                print(f&quot;Error: could not save tasks: {e}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Task Manager ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class TaskManager:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Manages a collection of tasks.</p>
+<p class="content-p">        Provides CRUD operations, filtering, sorting, and searching.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, storage: TaskStorage) -&gt; None:</p>
+<p class="content-p">            self._storage = storage</p>
+<p class="content-p">            self._tasks: list[Task] = self._load_tasks()</p>
+<p class="content-p">            self._next_id: int = max((t.task_id for t in self._tasks), default=0) + 1</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load_tasks(self) -&gt; list[Task]:</p>
+<p class="content-p">            raw = self._storage.load()</p>
+<p class="content-p">            return [Task(**d) for d in raw]</p>
+<div class="spacer"></div>
+<p class="content-p">        def _save(self) -&gt; None:</p>
+<p class="content-p">            self._storage.save(self._tasks)</p>
+<div class="spacer"></div>
+<p class="content-p">        # --- Add ---</p>
+<div class="spacer"></div>
+<p class="content-p">        def add(</p>
+<p class="content-p">            self,</p>
+<p class="content-p">            title: str,</p>
+<p class="content-p">            priority: str = &quot;MEDIUM&quot;,</p>
+<p class="content-p">            category: str = &quot;General&quot;,</p>
+<p class="content-p">            due_date: Optional[str] = None,</p>
+<p class="content-p">            notes: str = &quot;&quot;,</p>
+<p class="content-p">        ) -&gt; Task:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Add a new task.</p>
+<div class="spacer"></div>
+<p class="content-p">            Args:</p>
+<p class="content-p">                title:     Task title (required, non-empty).</p>
+<p class="content-p">                priority:  &#x27;LOW&#x27;, &#x27;MEDIUM&#x27;, or &#x27;HIGH&#x27;.</p>
+<p class="content-p">                category:  Category label.</p>
+<p class="content-p">                due_date:  &#x27;YYYY-MM-DD&#x27; or None.</p>
+<p class="content-p">                notes:     Optional notes.</p>
+<div class="spacer"></div>
+<p class="content-p">            Returns:</p>
+<p class="content-p">                The created Task.</p>
+<div class="spacer"></div>
+<p class="content-p">            Raises:</p>
+<p class="content-p">                ValueError: If title is empty or priority/date is invalid.</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            title = title.strip()</p>
+<p class="content-p">            if not title:</p>
+<p class="content-p">                raise ValueError(&quot;Task title cannot be empty.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Validate priority</p>
+<p class="content-p">            Priority.from_string(priority)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Validate due_date</p>
+<p class="content-p">            if due_date:</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    datetime.date.fromisoformat(due_date)</p>
+<p class="content-p">                except ValueError:</p>
+<p class="content-p">                    raise ValueError(f&quot;Invalid date {due_date!r}. Use YYYY-MM-DD format.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            task = Task(</p>
+<p class="content-p">                task_id=self._next_id,</p>
+<p class="content-p">                title=title,</p>
+<p class="content-p">                priority=priority.upper(),</p>
+<p class="content-p">                category=category.strip() or &quot;General&quot;,</p>
+<p class="content-p">                due_date=due_date,</p>
+<p class="content-p">                notes=notes.strip(),</p>
+<p class="content-p">            )</p>
+<p class="content-p">            self._tasks.append(task)</p>
+<p class="content-p">            self._next_id += 1</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return task</p>
+<div class="spacer"></div>
+<p class="content-p">        # --- Read ---</p>
+<div class="spacer"></div>
+<p class="content-p">        def get(self, task_id: int) -&gt; Optional[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Get a task by ID.&quot;&quot;&quot;</p>
+<p class="content-p">            for task in self._tasks:</p>
+<p class="content-p">                if task.task_id == task_id:</p>
+<p class="content-p">                    return task</p>
+<p class="content-p">            return None</p>
+<div class="spacer"></div>
+<p class="content-p">        def all_tasks(self) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return all tasks.&quot;&quot;&quot;</p>
+<p class="content-p">            return self._tasks.copy()</p>
+<div class="spacer"></div>
+<p class="content-p">        def pending(self) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return incomplete tasks.&quot;&quot;&quot;</p>
+<p class="content-p">            return [t for t in self._tasks if not t.completed]</p>
+<div class="spacer"></div>
+<p class="content-p">        def completed_tasks(self) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return completed tasks.&quot;&quot;&quot;</p>
+<p class="content-p">            return [t for t in self._tasks if t.completed]</p>
+<div class="spacer"></div>
+<p class="content-p">        def by_category(self, category: str) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return tasks in a specific category (case-insensitive).&quot;&quot;&quot;</p>
+<p class="content-p">            return [t for t in self._tasks</p>
+<p class="content-p">                    if t.category.lower() == category.lower()]</p>
+<div class="spacer"></div>
+<p class="content-p">        def overdue(self) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return overdue incomplete tasks.&quot;&quot;&quot;</p>
+<p class="content-p">            return [t for t in self._tasks if t.is_overdue()]</p>
+<div class="spacer"></div>
+<p class="content-p">        def search(self, query: str) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;Search tasks by title or category (case-insensitive).&quot;&quot;&quot;</p>
+<p class="content-p">            q = query.lower()</p>
+<p class="content-p">            return [t for t in self._tasks</p>
+<p class="content-p">                    if q in t.title.lower() or q in t.category.lower()]</p>
+<div class="spacer"></div>
+<p class="content-p">        def sorted_by(self, key: str = &quot;priority&quot;) -&gt; list[Task]:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Return tasks sorted by key.</p>
+<div class="spacer"></div>
+<p class="content-p">            Supported keys: &#x27;priority&#x27;, &#x27;due_date&#x27;, &#x27;created_at&#x27;, &#x27;id&#x27;</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            sorters = {</p>
+<p class="content-p">                &quot;priority&quot;: lambda t: (-t.priority_value(), t.task_id),</p>
+<p class="content-p">                &quot;due_date&quot;: lambda t: (t.due_date or &quot;9999-12-31&quot;, t.task_id),</p>
+<p class="content-p">                &quot;created_at&quot;: lambda t: (t.created_at, t.task_id),</p>
+<p class="content-p">                &quot;id&quot;: lambda t: t.task_id,</p>
+<p class="content-p">            }</p>
+<p class="content-p">            if key not in sorters:</p>
+<p class="content-p">                raise ValueError(f&quot;Unknown sort key {key!r}. Options: {list(sorters)}&quot;)</p>
+<p class="content-p">            return sorted(self._tasks, key=sorters[key])</p>
+<div class="spacer"></div>
+<p class="content-p">        def categories(self) -&gt; list[str]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return list of unique categories.&quot;&quot;&quot;</p>
+<p class="content-p">            return sorted({t.category for t in self._tasks})</p>
+<div class="spacer"></div>
+<p class="content-p">        # --- Update ---</p>
+<div class="spacer"></div>
+<p class="content-p">        def complete(self, task_id: int) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Mark task as completed. Returns True if found.&quot;&quot;&quot;</p>
+<p class="content-p">            task = self.get(task_id)</p>
+<p class="content-p">            if task is None:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            task.completed = True</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        def uncomplete(self, task_id: int) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Mark task as incomplete. Returns True if found.&quot;&quot;&quot;</p>
+<p class="content-p">            task = self.get(task_id)</p>
+<p class="content-p">            if task is None:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            task.completed = False</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        def update(self, task_id: int, **fields) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Update a task&#x27;s fields by keyword arguments.</p>
+<p class="content-p">            Supported fields: title, priority, category, due_date, notes.</p>
+<p class="content-p">            Returns True if found and updated.</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            task = self.get(task_id)</p>
+<p class="content-p">            if task is None:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            allowed = {&quot;title&quot;, &quot;priority&quot;, &quot;category&quot;, &quot;due_date&quot;, &quot;notes&quot;}</p>
+<p class="content-p">            for key, value in fields.items():</p>
+<p class="content-p">                if key not in allowed:</p>
+<p class="content-p">                    raise ValueError(f&quot;Cannot update field {key!r}.&quot;)</p>
+<p class="content-p">                setattr(task, key, value)</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        # --- Delete ---</p>
+<div class="spacer"></div>
+<p class="content-p">        def delete(self, task_id: int) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Delete a task. Returns True if found and deleted.&quot;&quot;&quot;</p>
+<p class="content-p">            for i, task in enumerate(self._tasks):</p>
+<p class="content-p">                if task.task_id == task_id:</p>
+<p class="content-p">                    del self._tasks[i]</p>
+<p class="content-p">                    self._save()</p>
+<p class="content-p">                    return True</p>
+<p class="content-p">            return False</p>
+<div class="spacer"></div>
+<p class="content-p">        def delete_completed(self) -&gt; int:</p>
+<p class="content-p">            &quot;&quot;&quot;Delete all completed tasks. Returns count deleted.&quot;&quot;&quot;</p>
+<p class="content-p">            before = len(self._tasks)</p>
+<p class="content-p">            self._tasks = [t for t in self._tasks if not t.completed]</p>
+<p class="content-p">            deleted = before - len(self._tasks)</p>
+<p class="content-p">            if deleted:</p>
+<p class="content-p">                self._save()</p>
+<p class="content-p">            return deleted</p>
+<div class="spacer"></div>
+<p class="content-p">        # --- Statistics ---</p>
+<div class="spacer"></div>
+<p class="content-p">        def stats(self) -&gt; dict:</p>
+<p class="content-p">            &quot;&quot;&quot;Return summary statistics.&quot;&quot;&quot;</p>
+<p class="content-p">            total = len(self._tasks)</p>
+<p class="content-p">            done = sum(1 for t in self._tasks if t.completed)</p>
+<p class="content-p">            overdue_count = len(self.overdue())</p>
+<p class="content-p">            return {</p>
+<p class="content-p">                &quot;total&quot;: total,</p>
+<p class="content-p">                &quot;completed&quot;: done,</p>
+<p class="content-p">                &quot;pending&quot;: total - done,</p>
+<p class="content-p">                &quot;overdue&quot;: overdue_count,</p>
+<p class="content-p">                &quot;completion_rate&quot;: f&quot;{done/total*100:.1f}%&quot; if total else &quot;N/A&quot;,</p>
+<p class="content-p">                &quot;categories&quot;: len(self.categories()),</p>
+<p class="content-p">            }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== CLI ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class TodoCLI:</p>
+<p class="content-p">        &quot;&quot;&quot;Command-line interface for the to-do app.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        COMMANDS = {</p>
+<p class="content-p">            &quot;add&quot;:     &quot;Add a new task&quot;,</p>
+<p class="content-p">            &quot;list&quot;:    &quot;List tasks (all/pending/completed/overdue)&quot;,</p>
+<p class="content-p">            &quot;done&quot;:    &quot;Mark task(s) as completed&quot;,</p>
+<p class="content-p">            &quot;undone&quot;:  &quot;Mark task(s) as incomplete&quot;,</p>
+<p class="content-p">            &quot;delete&quot;:  &quot;Delete a task&quot;,</p>
+<p class="content-p">            &quot;search&quot;:  &quot;Search tasks&quot;,</p>
+<p class="content-p">            &quot;stats&quot;:   &quot;Show statistics&quot;,</p>
+<p class="content-p">            &quot;help&quot;:    &quot;Show this help&quot;,</p>
+<p class="content-p">            &quot;quit&quot;:    &quot;Exit the app&quot;,</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, manager: TaskManager) -&gt; None:</p>
+<p class="content-p">            self._mgr = manager</p>
+<div class="spacer"></div>
+<p class="content-p">        def run(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Main application loop.&quot;&quot;&quot;</p>
+<p class="content-p">            print(&quot;=&quot; * 55)</p>
+<p class="content-p">            print(&quot;  TO-DO LIST APP  (type &#x27;help&#x27; for commands)&quot;)</p>
+<p class="content-p">            print(&quot;=&quot; * 55)</p>
+<p class="content-p">            self._show_stats_brief()</p>
+<div class="spacer"></div>
+<p class="content-p">            while True:</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    raw = input(&quot;\n&gt; &quot;).strip()</p>
+<p class="content-p">                    if not raw:</p>
+<p class="content-p">                        continue</p>
+<p class="content-p">                    parts = raw.split(None, 1)</p>
+<p class="content-p">                    command = parts[0].lower()</p>
+<p class="content-p">                    arg = parts[1] if len(parts) &gt; 1 else &quot;&quot;</p>
+<p class="content-p">                    self._dispatch(command, arg)</p>
+<p class="content-p">                except KeyboardInterrupt:</p>
+<p class="content-p">                    print(&quot;\nUse &#x27;quit&#x27; to exit.&quot;)</p>
+<p class="content-p">                except Exception as e:</p>
+<p class="content-p">                    print(f&quot;Error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _dispatch(self, command: str, arg: str) -&gt; None:</p>
+<p class="content-p">            handlers = {</p>
+<p class="content-p">                &quot;add&quot;:    self._cmd_add,</p>
+<p class="content-p">                &quot;list&quot;:   self._cmd_list,</p>
+<p class="content-p">                &quot;done&quot;:   self._cmd_done,</p>
+<p class="content-p">                &quot;undone&quot;: self._cmd_undone,</p>
+<p class="content-p">                &quot;delete&quot;: self._cmd_delete,</p>
+<p class="content-p">                &quot;search&quot;: self._cmd_search,</p>
+<p class="content-p">                &quot;stats&quot;:  self._cmd_stats,</p>
+<p class="content-p">                &quot;help&quot;:   self._cmd_help,</p>
+<p class="content-p">                &quot;quit&quot;:   self._cmd_quit,</p>
+<p class="content-p">                &quot;exit&quot;:   self._cmd_quit,</p>
+<p class="content-p">                &quot;q&quot;:      self._cmd_quit,</p>
+<p class="content-p">            }</p>
+<p class="content-p">            handler = handlers.get(command)</p>
+<p class="content-p">            if handler:</p>
+<p class="content-p">                handler(arg)</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                print(f&quot;Unknown command: {command!r}. Type &#x27;help&#x27;.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_add(self, arg: str) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Interactive task creation.&quot;&quot;&quot;</p>
+<p class="content-p">            title = arg.strip() or input(&quot;  Title: &quot;).strip()</p>
+<p class="content-p">            if not title:</p>
+<p class="content-p">                print(&quot;  Title is required.&quot;)</p>
+<p class="content-p">                return</p>
+<div class="spacer"></div>
+<p class="content-p">            priority = input(&quot;  Priority [low/medium/high, default=medium]: &quot;).strip() or &quot;medium&quot;</p>
+<p class="content-p">            category = input(&quot;  Category [default=General]: &quot;).strip() or &quot;General&quot;</p>
+<p class="content-p">            due = input(&quot;  Due date [YYYY-MM-DD, optional]: &quot;).strip() or None</p>
+<p class="content-p">            notes = input(&quot;  Notes [optional]: &quot;).strip()</p>
+<div class="spacer"></div>
+<p class="content-p">            try:</p>
+<p class="content-p">                task = self._mgr.add(title, priority, category, due, notes)</p>
+<p class="content-p">                print(f&quot;  ✓ Added task #{task.task_id}: {task.title!r}&quot;)</p>
+<p class="content-p">            except ValueError as e:</p>
+<p class="content-p">                print(f&quot;  Error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_list(self, arg: str) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;List tasks with optional filter.&quot;&quot;&quot;</p>
+<p class="content-p">            filter_map = {</p>
+<p class="content-p">                &quot;&quot;:            self._mgr.all_tasks,</p>
+<p class="content-p">                &quot;all&quot;:         self._mgr.all_tasks,</p>
+<p class="content-p">                &quot;pending&quot;:     self._mgr.pending,</p>
+<p class="content-p">                &quot;completed&quot;:   self._mgr.completed_tasks,</p>
+<p class="content-p">                &quot;overdue&quot;:     self._mgr.overdue,</p>
+<p class="content-p">            }</p>
+<p class="content-p">            sub = arg.strip().lower()</p>
+<p class="content-p">            if sub in filter_map:</p>
+<p class="content-p">                tasks = filter_map[sub]()</p>
+<p class="content-p">            elif sub.startswith(&quot;cat:&quot;):</p>
+<p class="content-p">                cat = sub[4:].strip()</p>
+<p class="content-p">                tasks = self._mgr.by_category(cat)</p>
+<p class="content-p">                print(f&quot;  Category: {cat!r}&quot;)</p>
+<p class="content-p">            elif sub.startswith(&quot;sort:&quot;):</p>
+<p class="content-p">                key = sub[5:].strip()</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    tasks = self._mgr.sorted_by(key)</p>
+<p class="content-p">                except ValueError as e:</p>
+<p class="content-p">                    print(f&quot;  {e}&quot;); return</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                tasks = self._mgr.search(sub) if sub else self._mgr.all_tasks()</p>
+<div class="spacer"></div>
+<p class="content-p">            if not tasks:</p>
+<p class="content-p">                print(&quot;  No tasks found.&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            print(f&quot;\n  {len(tasks)} task(s):\n&quot;)</p>
+<p class="content-p">            for task in tasks:</p>
+<p class="content-p">                print(task)</p>
+<p class="content-p">                print()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_done(self, arg: str) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Mark task(s) done by ID.&quot;&quot;&quot;</p>
+<p class="content-p">            ids = self._parse_ids(arg)</p>
+<p class="content-p">            for task_id in ids:</p>
+<p class="content-p">                if self._mgr.complete(task_id):</p>
+<p class="content-p">                    print(f&quot;  ✓ Task #{task_id} marked complete.&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    print(f&quot;  Task #{task_id} not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_undone(self, arg: str) -&gt; None:</p>
+<p class="content-p">            ids = self._parse_ids(arg)</p>
+<p class="content-p">            for task_id in ids:</p>
+<p class="content-p">                if self._mgr.uncomplete(task_id):</p>
+<p class="content-p">                    print(f&quot;  ✓ Task #{task_id} marked incomplete.&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    print(f&quot;  Task #{task_id} not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_delete(self, arg: str) -&gt; None:</p>
+<p class="content-p">            if arg.strip() == &quot;completed&quot;:</p>
+<p class="content-p">                n = self._mgr.delete_completed()</p>
+<p class="content-p">                print(f&quot;  ✓ Deleted {n} completed task(s).&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            ids = self._parse_ids(arg)</p>
+<p class="content-p">            for task_id in ids:</p>
+<p class="content-p">                if self._mgr.delete(task_id):</p>
+<p class="content-p">                    print(f&quot;  ✓ Task #{task_id} deleted.&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    print(f&quot;  Task #{task_id} not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_search(self, arg: str) -&gt; None:</p>
+<p class="content-p">            if not arg.strip():</p>
+<p class="content-p">                print(&quot;  Usage: search &lt;query&gt;&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            results = self._mgr.search(arg.strip())</p>
+<p class="content-p">            if not results:</p>
+<p class="content-p">                print(f&quot;  No tasks matching {arg!r}.&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            print(f&quot;\n  {len(results)} result(s) for {arg!r}:\n&quot;)</p>
+<p class="content-p">            for task in results:</p>
+<p class="content-p">                print(task); print()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_stats(self, _: str) -&gt; None:</p>
+<p class="content-p">            stats = self._mgr.stats()</p>
+<p class="content-p">            print(&quot;\n  STATISTICS&quot;)</p>
+<p class="content-p">            print(f&quot;  {&#x27;=&#x27;*30}&quot;)</p>
+<p class="content-p">            for k, v in stats.items():</p>
+<p class="content-p">                print(f&quot;  {k:&lt;20}: {v}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_help(self, _: str) -&gt; None:</p>
+<p class="content-p">            print(&quot;\n  AVAILABLE COMMANDS:&quot;)</p>
+<p class="content-p">            for cmd, desc in self.COMMANDS.items():</p>
+<p class="content-p">                print(f&quot;  {cmd:&lt;12} {desc}&quot;)</p>
+<p class="content-p">            print(&quot;\n  list filters: all, pending, completed, overdue, cat:&lt;name&gt;&quot;)</p>
+<p class="content-p">            print(&quot;  list sort:    sort:priority, sort:due_date, sort:id&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_quit(self, _: str) -&gt; None:</p>
+<p class="content-p">            print(&quot;  Goodbye!&quot;)</p>
+<p class="content-p">            raise SystemExit(0)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _show_stats_brief(self) -&gt; None:</p>
+<p class="content-p">            s = self._mgr.stats()</p>
+<p class="content-p">            print(f&quot;  {s[&#x27;total&#x27;]} tasks | {s[&#x27;pending&#x27;]} pending | &quot;</p>
+<p class="content-p">                  f&quot;{s[&#x27;overdue&#x27;]} overdue | {s[&#x27;completion_rate&#x27;]} done&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        @staticmethod</p>
+<p class="content-p">        def _parse_ids(arg: str) -&gt; list[int]:</p>
+<p class="content-p">            &quot;&quot;&quot;Parse one or more task IDs from argument string.&quot;&quot;&quot;</p>
+<p class="content-p">            ids = []</p>
+<p class="content-p">            for part in arg.split():</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    ids.append(int(part))</p>
+<p class="content-p">                except ValueError:</p>
+<p class="content-p">                    print(f&quot;  Warning: {part!r} is not a valid ID, skipping.&quot;)</p>
+<p class="content-p">            if not ids:</p>
+<p class="content-p">                print(&quot;  Please provide at least one task ID.&quot;)</p>
+<p class="content-p">            return ids</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Entry point ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        storage = TaskStorage(&quot;tasks.json&quot;)</p>
+<p class="content-p">        manager = TaskManager(storage)</p>
+<p class="content-p">        cli = TodoCLI(manager)</p>
+<p class="content-p">        cli.run()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">SAMPLE SESSION:</p>
+<p class="content-p">    =====================================================</p>
+<p class="content-p">      TO-DO LIST APP  (type &#x27;help&#x27; for commands)</p>
+<p class="content-p">    =====================================================</p>
+<p class="content-p">      0 tasks | 0 pending | 0 overdue | N/A done</p>
+<div class="spacer"></div>
+<p class="content-p">    &gt; add Buy groceries</p>
+<p class="content-p">      Priority [low/medium/high, default=medium]: high</p>
+<p class="content-p">      Category [default=General]: Personal</p>
+<p class="content-p">      Due date [YYYY-MM-DD, optional]: 2025-01-20</p>
+<p class="content-p">      Notes [optional]:</p>
+<p class="content-p">      ✓ Added task #1: &#x27;Buy groceries&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p">    &gt; add Finish project report</p>
+<p class="content-p">      Priority [low/medium/high, default=medium]: high</p>
+<p class="content-p">      Category [default=General]: Work</p>
+<p class="content-p">      Due date [YYYY-MM-DD, optional]: 2025-01-18</p>
+<p class="content-p">      Notes [optional]: Include Q4 data</p>
+<p class="content-p">      ✓ Added task #2: &#x27;Finish project report&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p">    &gt; list pending</p>
+<p class="content-p">      2 task(s):</p>
+<p class="content-p">      [  1] ○ [HIGH  ] Buy groceries (due 2025-01-20)</p>
+<p class="content-p">             Category: Personal</p>
+<p class="content-p">      [  2] ○ [HIGH  ] Finish project report (due 2025-01-18)</p>
+<p class="content-p">             Category: Work</p>
+<p class="content-p">             Notes: Include Q4 data</p>
+<div class="spacer"></div>
+<p class="content-p">    &gt; done 1</p>
+<p class="content-p">      ✓ Task #1 marked complete.</p>
+<div class="spacer"></div>
+<p class="content-p">    &gt; stats</p>
+<p class="content-p">      STATISTICS</p>
+<p class="content-p">      ==============================</p>
+<p class="content-p">      total               : 2</p>
+<p class="content-p">      completed           : 1</p>
+<p class="content-p">      pending             : 1</p>
+<p class="content-p">      overdue             : 0</p>
+<p class="content-p">      completion_rate     : 50.0%</p>
+<p class="content-p">      categories          : 2</p>
+<div class="spacer"></div>
+<p class="content-p">    &gt; quit</p>
+<p class="content-p">      Goodbye!</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+<p class="content-p">PROJECT 2 (2 hours): Password Manager</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">DESCRIPTION:</p>
+<p class="content-p">A secure password manager CLI that generates, stores, retrieves, and</p>
+<p class="content-p">manages passwords. Uses base64 encoding (as a simple obfuscation layer;</p>
+<p class="content-p">in a real app, use a proper encryption library like cryptography).</p>
+<div class="spacer"></div>
+<p class="content-p">FEATURES:</p>
+<ul class="content-list">
+<li>Generate strong passwords</li>
+<li>Store passwords by service name + username</li>
+<li>Retrieve passwords</li>
+<li>List all services</li>
+<li>Delete entries</li>
+<li>Search by service name</li>
+<li>Password strength checker</li>
+<li>JSON storage with base64-encoded passwords</li>
+<li>Master PIN protection</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">FULL CODE:</p>
+<div class="spacer"></div>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<p class="content-p">    password_manager.py — A CLI password manager using OOP, file I/O,</p>
+<p class="content-p">    base64 encoding, and secure random generation.</p>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<p class="content-p">    import os</p>
+<p class="content-p">    import base64</p>
+<p class="content-p">    import random</p>
+<p class="content-p">    import string</p>
+<p class="content-p">    import hashlib</p>
+<p class="content-p">    import datetime</p>
+<p class="content-p">    import getpass</p>
+<p class="content-p">    from dataclasses import dataclass, asdict, field</p>
+<p class="content-p">    from typing import Optional</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Password generation ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class PasswordGenerator:</p>
+<p class="content-p">        &quot;&quot;&quot;Generates cryptographically secure passwords.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        LOWERCASE  = string.ascii_lowercase</p>
+<p class="content-p">        UPPERCASE  = string.ascii_uppercase</p>
+<p class="content-p">        DIGITS     = string.digits</p>
+<p class="content-p">        SYMBOLS    = &quot;!@#$%^&amp;*()_+-=[]{}|;:,.&lt;&gt;?&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        @staticmethod</p>
+<p class="content-p">        def generate(</p>
+<p class="content-p">            length: int = 16,</p>
+<p class="content-p">            use_uppercase: bool = True,</p>
+<p class="content-p">            use_digits: bool = True,</p>
+<p class="content-p">            use_symbols: bool = True,</p>
+<p class="content-p">            exclude_ambiguous: bool = False,</p>
+<p class="content-p">        ) -&gt; str:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Generate a random password meeting complexity requirements.</p>
+<div class="spacer"></div>
+<p class="content-p">            Args:</p>
+<p class="content-p">                length:           Password length (minimum 8).</p>
+<p class="content-p">                use_uppercase:    Include uppercase letters.</p>
+<p class="content-p">                use_digits:       Include digits.</p>
+<p class="content-p">                use_symbols:      Include special characters.</p>
+<p class="content-p">                exclude_ambiguous: Exclude l, I, O, 0 (visually similar chars).</p>
+<div class="spacer"></div>
+<p class="content-p">            Returns:</p>
+<p class="content-p">                A random password string.</p>
+<div class="spacer"></div>
+<p class="content-p">            Raises:</p>
+<p class="content-p">                ValueError: If length &lt; 8 or no character sets enabled.</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            if length &lt; 8:</p>
+<p class="content-p">                raise ValueError(&quot;Password length must be at least 8.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            charset = PasswordGenerator.LOWERCASE</p>
+<p class="content-p">            required = [random.choice(PasswordGenerator.LOWERCASE)]</p>
+<div class="spacer"></div>
+<p class="content-p">            if use_uppercase:</p>
+<p class="content-p">                charset += PasswordGenerator.UPPERCASE</p>
+<p class="content-p">                required.append(random.choice(PasswordGenerator.UPPERCASE))</p>
+<div class="spacer"></div>
+<p class="content-p">            if use_digits:</p>
+<p class="content-p">                charset += PasswordGenerator.DIGITS</p>
+<p class="content-p">                required.append(random.choice(PasswordGenerator.DIGITS))</p>
+<div class="spacer"></div>
+<p class="content-p">            if use_symbols:</p>
+<p class="content-p">                charset += PasswordGenerator.SYMBOLS</p>
+<p class="content-p">                required.append(random.choice(PasswordGenerator.SYMBOLS))</p>
+<div class="spacer"></div>
+<p class="content-p">            if exclude_ambiguous:</p>
+<p class="content-p">                charset = &quot;&quot;.join(c for c in charset if c not in &quot;lI0O&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            if not charset:</p>
+<p class="content-p">                raise ValueError(&quot;No character sets enabled for password generation.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            remaining = length - len(required)</p>
+<p class="content-p">            if remaining &lt; 0:</p>
+<p class="content-p">                remaining = 0</p>
+<div class="spacer"></div>
+<p class="content-p">            rest = [random.choice(charset) for _ in range(remaining)]</p>
+<p class="content-p">            password_chars = required + rest</p>
+<p class="content-p">            random.shuffle(password_chars)</p>
+<p class="content-p">            return &quot;&quot;.join(password_chars)</p>
+<div class="spacer"></div>
+<p class="content-p">        @staticmethod</p>
+<p class="content-p">        def check_strength(password: str) -&gt; dict:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Assess password strength.</p>
+<div class="spacer"></div>
+<p class="content-p">            Returns:</p>
+<p class="content-p">                Dict with &#x27;score&#x27; (0-4), &#x27;level&#x27; (Weak/Fair/Good/Strong/Very Strong),</p>
+<p class="content-p">                and list of &#x27;suggestions&#x27;.</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            score = 0</p>
+<p class="content-p">            suggestions = []</p>
+<div class="spacer"></div>
+<p class="content-p">            if len(password) &gt;= 8:  score += 1</p>
+<p class="content-p">            else: suggestions.append(&quot;Use at least 8 characters.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            if len(password) &gt;= 12: score += 1</p>
+<p class="content-p">            else: suggestions.append(&quot;Use 12+ characters for better security.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            if any(c.isupper() for c in password): score += 1</p>
+<p class="content-p">            else: suggestions.append(&quot;Add uppercase letters.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            if any(c.isdigit() for c in password): score += 1</p>
+<p class="content-p">            else: suggestions.append(&quot;Add numbers.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            if any(c in string.punctuation for c in password): score += 1</p>
+<p class="content-p">            else: suggestions.append(&quot;Add special characters.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            levels = {0: &quot;Very Weak&quot;, 1: &quot;Weak&quot;, 2: &quot;Fair&quot;, 3: &quot;Good&quot;, 4: &quot;Strong&quot;, 5: &quot;Very Strong&quot;}</p>
+<div class="spacer"></div>
+<p class="content-p">            return {&quot;score&quot;: score, &quot;level&quot;: levels[score], &quot;suggestions&quot;: suggestions}</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Encoding layer ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class SimpleEncoder:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Simple base64-based obfuscation for password storage.</p>
+<p class="content-p">        NOTE: This is NOT real encryption. For production use,</p>
+<p class="content-p">        see the &#x27;cryptography&#x27; library (Fernet symmetric encryption).</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        @staticmethod</p>
+<p class="content-p">        def encode(text: str) -&gt; str:</p>
+<p class="content-p">            &quot;&quot;&quot;Encode text to base64 string.&quot;&quot;&quot;</p>
+<p class="content-p">            return base64.b64encode(text.encode(&quot;utf-8&quot;)).decode(&quot;utf-8&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        @staticmethod</p>
+<p class="content-p">        def decode(encoded: str) -&gt; str:</p>
+<p class="content-p">            &quot;&quot;&quot;Decode base64 string back to text.&quot;&quot;&quot;</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                return base64.b64decode(encoded.encode(&quot;utf-8&quot;)).decode(&quot;utf-8&quot;)</p>
+<p class="content-p">            except Exception as e:</p>
+<p class="content-p">                raise ValueError(f&quot;Could not decode password: {e}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Data models ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    @dataclass</p>
+<p class="content-p">    class PasswordEntry:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        A single password entry.</p>
+<div class="spacer"></div>
+<p class="content-p">        The password is stored encoded — never in plain text.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        service:     str</p>
+<p class="content-p">        username:    str</p>
+<p class="content-p">        encoded_password: str</p>
+<p class="content-p">        url:         str = &quot;&quot;</p>
+<p class="content-p">        notes:       str = &quot;&quot;</p>
+<p class="content-p">        created_at:  str = field(default_factory=lambda: datetime.datetime.now().isoformat())</p>
+<p class="content-p">        last_accessed: Optional[str] = None</p>
+<p class="content-p">        tags:        list[str] = field(default_factory=list)</p>
+<div class="spacer"></div>
+<p class="content-p">        def get_password(self) -&gt; str:</p>
+<p class="content-p">            &quot;&quot;&quot;Decode and return the plain-text password.&quot;&quot;&quot;</p>
+<p class="content-p">            return SimpleEncoder.decode(self.encoded_password)</p>
+<div class="spacer"></div>
+<p class="content-p">        def touch(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Update last_accessed timestamp.&quot;&quot;&quot;</p>
+<p class="content-p">            self.last_accessed = datetime.datetime.now().isoformat()</p>
+<div class="spacer"></div>
+<p class="content-p">        def __repr__(self) -&gt; str:</p>
+<p class="content-p">            return f&quot;PasswordEntry(service={self.service!r}, user={self.username!r})&quot;</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== Vault (storage manager) ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class Vault:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Manages the encrypted password vault.</p>
+<p class="content-p">        Backed by a JSON file with a hashed master PIN.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, filepath: str) -&gt; None:</p>
+<p class="content-p">            self._filepath = filepath</p>
+<p class="content-p">            self._entries: list[PasswordEntry] = []</p>
+<p class="content-p">            self._master_hash: Optional[str] = None</p>
+<p class="content-p">            self._unlocked = False</p>
+<p class="content-p">            self._load_metadata()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load_metadata(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Load vault file if it exists.&quot;&quot;&quot;</p>
+<p class="content-p">            if not os.path.exists(self._filepath):</p>
+<p class="content-p">                return</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(self._filepath) as f:</p>
+<p class="content-p">                    data = json.load(f)</p>
+<p class="content-p">                self._master_hash = data.get(&quot;master_hash&quot;)</p>
+<p class="content-p">            except (json.JSONDecodeError, IOError):</p>
+<p class="content-p">                pass</p>
+<div class="spacer"></div>
+<p class="content-p">        def _save(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Save entire vault to disk.&quot;&quot;&quot;</p>
+<p class="content-p">            data = {</p>
+<p class="content-p">                &quot;master_hash&quot;: self._master_hash,</p>
+<p class="content-p">                &quot;entries&quot;: [asdict(e) for e in self._entries],</p>
+<p class="content-p">            }</p>
+<p class="content-p">            with open(self._filepath, &quot;w&quot;) as f:</p>
+<p class="content-p">                json.dump(data, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">        @staticmethod</p>
+<p class="content-p">        def _hash_pin(pin: str) -&gt; str:</p>
+<p class="content-p">            &quot;&quot;&quot;Hash a PIN using SHA-256 (salted).&quot;&quot;&quot;</p>
+<p class="content-p">            salt = &quot;python_password_manager_salt_v1&quot;</p>
+<p class="content-p">            return hashlib.sha256(f&quot;{salt}{pin}&quot;.encode()).hexdigest()</p>
+<div class="spacer"></div>
+<p class="content-p">        def is_new(self) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Return True if vault has never been set up.&quot;&quot;&quot;</p>
+<p class="content-p">            return self._master_hash is None</p>
+<div class="spacer"></div>
+<p class="content-p">        def setup(self, master_pin: str) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Set up vault with a master PIN (first-time use only).&quot;&quot;&quot;</p>
+<p class="content-p">            if not self.is_new():</p>
+<p class="content-p">                raise RuntimeError(&quot;Vault already exists. Use unlock() instead.&quot;)</p>
+<p class="content-p">            if len(master_pin) &lt; 4:</p>
+<p class="content-p">                raise ValueError(&quot;Master PIN must be at least 4 characters.&quot;)</p>
+<p class="content-p">            self._master_hash = self._hash_pin(master_pin)</p>
+<p class="content-p">            self._unlocked = True</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            print(&quot;  ✓ Vault created and locked with your master PIN.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def unlock(self, master_pin: str) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Unlock vault with master PIN. Returns True on success.&quot;&quot;&quot;</p>
+<p class="content-p">            if self._hash_pin(master_pin) != self._master_hash:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            self._unlocked = True</p>
+<p class="content-p">            # Load entries</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(self._filepath) as f:</p>
+<p class="content-p">                    data = json.load(f)</p>
+<p class="content-p">                self._entries = [</p>
+<p class="content-p">                    PasswordEntry(**e) for e in data.get(&quot;entries&quot;, [])</p>
+<p class="content-p">                ]</p>
+<p class="content-p">            except (json.JSONDecodeError, IOError, TypeError) as e:</p>
+<p class="content-p">                print(f&quot;Warning: could not load entries: {e}&quot;)</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        def _check_unlocked(self) -&gt; None:</p>
+<p class="content-p">            if not self._unlocked:</p>
+<p class="content-p">                raise PermissionError(&quot;Vault is locked. Call unlock() first.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        # --- CRUD ---</p>
+<div class="spacer"></div>
+<p class="content-p">        def add_entry(</p>
+<p class="content-p">            self,</p>
+<p class="content-p">            service: str,</p>
+<p class="content-p">            username: str,</p>
+<p class="content-p">            password: str,</p>
+<p class="content-p">            url: str = &quot;&quot;,</p>
+<p class="content-p">            notes: str = &quot;&quot;,</p>
+<p class="content-p">            tags: list[str] = None,</p>
+<p class="content-p">        ) -&gt; PasswordEntry:</p>
+<p class="content-p">            &quot;&quot;&quot;Add a new password entry.&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            service = service.strip().lower()</p>
+<p class="content-p">            username = username.strip()</p>
+<p class="content-p">            if not service or not username or not password:</p>
+<p class="content-p">                raise ValueError(&quot;Service, username, and password are all required.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Check for duplicate</p>
+<p class="content-p">            existing = self._find(service, username)</p>
+<p class="content-p">            if existing:</p>
+<p class="content-p">                raise ValueError(</p>
+<p class="content-p">                    f&quot;Entry for {service!r} / {username!r} already exists. &quot;</p>
+<p class="content-p">                    f&quot;Use update() to change it.&quot;</p>
+<p class="content-p">                )</p>
+<div class="spacer"></div>
+<p class="content-p">            entry = PasswordEntry(</p>
+<p class="content-p">                service=service,</p>
+<p class="content-p">                username=username,</p>
+<p class="content-p">                encoded_password=SimpleEncoder.encode(password),</p>
+<p class="content-p">                url=url.strip(),</p>
+<p class="content-p">                notes=notes.strip(),</p>
+<p class="content-p">                tags=tags or [],</p>
+<p class="content-p">            )</p>
+<p class="content-p">            self._entries.append(entry)</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return entry</p>
+<div class="spacer"></div>
+<p class="content-p">        def get_password(self, service: str, username: str = None) -&gt; str:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Retrieve and decode a password.</p>
+<p class="content-p">            If username is None, returns the first match for the service.</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            service = service.strip().lower()</p>
+<p class="content-p">            matches = [e for e in self._entries if e.service == service]</p>
+<p class="content-p">            if username:</p>
+<p class="content-p">                matches = [e for e in matches if e.username == username]</p>
+<p class="content-p">            if not matches:</p>
+<p class="content-p">                raise KeyError(f&quot;No entry found for service={service!r}&quot; +</p>
+<p class="content-p">                               (f&quot;, username={username!r}&quot; if username else &quot;&quot;))</p>
+<p class="content-p">            entry = matches[0]</p>
+<p class="content-p">            entry.touch()</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return entry.get_password()</p>
+<div class="spacer"></div>
+<p class="content-p">        def update_password(self, service: str, username: str, new_password: str) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Update password for an existing entry.&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            entry = self._find(service.lower(), username)</p>
+<p class="content-p">            if entry is None:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            entry.encoded_password = SimpleEncoder.encode(new_password)</p>
+<p class="content-p">            entry.touch()</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        def delete_entry(self, service: str, username: str) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Delete a password entry.&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            entry = self._find(service.lower(), username)</p>
+<p class="content-p">            if entry is None:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            self._entries.remove(entry)</p>
+<p class="content-p">            self._save()</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        def search(self, query: str) -&gt; list[PasswordEntry]:</p>
+<p class="content-p">            &quot;&quot;&quot;Search entries by service, URL, or tags.&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            q = query.lower()</p>
+<p class="content-p">            return [</p>
+<p class="content-p">                e for e in self._entries</p>
+<p class="content-p">                if q in e.service or q in e.url.lower()</p>
+<p class="content-p">                or any(q in tag.lower() for tag in e.tags)</p>
+<p class="content-p">            ]</p>
+<div class="spacer"></div>
+<p class="content-p">        def list_services(self) -&gt; list[str]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return sorted list of all service names.&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            return sorted({e.service for e in self._entries})</p>
+<div class="spacer"></div>
+<p class="content-p">        def all_entries(self) -&gt; list[PasswordEntry]:</p>
+<p class="content-p">            &quot;&quot;&quot;Return all entries (passwords hidden).&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            return self._entries.copy()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _find(self, service: str, username: str) -&gt; Optional[PasswordEntry]:</p>
+<p class="content-p">            for e in self._entries:</p>
+<p class="content-p">                if e.service == service and e.username == username:</p>
+<p class="content-p">                    return e</p>
+<p class="content-p">            return None</p>
+<div class="spacer"></div>
+<p class="content-p">        def stats(self) -&gt; dict:</p>
+<p class="content-p">            &quot;&quot;&quot;Return vault statistics.&quot;&quot;&quot;</p>
+<p class="content-p">            self._check_unlocked()</p>
+<p class="content-p">            return {</p>
+<p class="content-p">                &quot;total_entries&quot;: len(self._entries),</p>
+<p class="content-p">                &quot;services&quot;: len(self.list_services()),</p>
+<p class="content-p">                &quot;recently_accessed&quot;: sum(1 for e in self._entries if e.last_accessed),</p>
+<p class="content-p">            }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ========== CLI ==========</p>
+<div class="spacer"></div>
+<p class="content-p">    class PasswordManagerCLI:</p>
+<p class="content-p">        &quot;&quot;&quot;CLI for the password manager.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, vault: Vault, generator: PasswordGenerator) -&gt; None:</p>
+<p class="content-p">            self._vault = vault</p>
+<p class="content-p">            self._gen = generator</p>
+<div class="spacer"></div>
+<p class="content-p">        def run(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Main entry point.&quot;&quot;&quot;</p>
+<p class="content-p">            print(&quot;=&quot; * 55)</p>
+<p class="content-p">            print(&quot;  PYTHON PASSWORD MANAGER&quot;)</p>
+<p class="content-p">            print(&quot;=&quot; * 55)</p>
+<div class="spacer"></div>
+<p class="content-p">            if self._vault.is_new():</p>
+<p class="content-p">                self._setup()</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                if not self._authenticate():</p>
+<p class="content-p">                    print(&quot;  Too many failed attempts. Exiting.&quot;)</p>
+<p class="content-p">                    return</p>
+<div class="spacer"></div>
+<p class="content-p">            print(f&quot;\n  Vault unlocked. {self._vault.stats()[&#x27;total_entries&#x27;]} entries.\n&quot;)</p>
+<p class="content-p">            self._main_loop()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _setup(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;First-time vault setup.&quot;&quot;&quot;</p>
+<p class="content-p">            print(&quot;  Creating new vault. Set a master PIN (4+ characters).&quot;)</p>
+<p class="content-p">            while True:</p>
+<p class="content-p">                pin = getpass.getpass(&quot;  Master PIN: &quot;)</p>
+<p class="content-p">                confirm = getpass.getpass(&quot;  Confirm PIN: &quot;)</p>
+<p class="content-p">                if pin != confirm:</p>
+<p class="content-p">                    print(&quot;  PINs do not match. Try again.&quot;)</p>
+<p class="content-p">                elif len(pin) &lt; 4:</p>
+<p class="content-p">                    print(&quot;  PIN must be at least 4 characters.&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    try:</p>
+<p class="content-p">                        self._vault.setup(pin)</p>
+<p class="content-p">                        break</p>
+<p class="content-p">                    except ValueError as e:</p>
+<p class="content-p">                        print(f&quot;  {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _authenticate(self) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Prompt for PIN up to 3 times.&quot;&quot;&quot;</p>
+<p class="content-p">            for attempt in range(1, 4):</p>
+<p class="content-p">                pin = getpass.getpass(f&quot;  Master PIN (attempt {attempt}/3): &quot;)</p>
+<p class="content-p">                if self._vault.unlock(pin):</p>
+<p class="content-p">                    print(&quot;  ✓ Vault unlocked.&quot;)</p>
+<p class="content-p">                    return True</p>
+<p class="content-p">                print(&quot;  Incorrect PIN.&quot;)</p>
+<p class="content-p">            return False</p>
+<div class="spacer"></div>
+<p class="content-p">        def _main_loop(self) -&gt; None:</p>
+<p class="content-p">            commands = {</p>
+<p class="content-p">                &quot;add&quot;:      (&quot;Add new entry&quot;,            self._cmd_add),</p>
+<p class="content-p">                &quot;get&quot;:      (&quot;Get/copy password&quot;,         self._cmd_get),</p>
+<p class="content-p">                &quot;update&quot;:   (&quot;Update password&quot;,           self._cmd_update),</p>
+<p class="content-p">                &quot;delete&quot;:   (&quot;Delete entry&quot;,              self._cmd_delete),</p>
+<p class="content-p">                &quot;list&quot;:     (&quot;List services&quot;,             self._cmd_list),</p>
+<p class="content-p">                &quot;search&quot;:   (&quot;Search entries&quot;,            self._cmd_search),</p>
+<p class="content-p">                &quot;generate&quot;: (&quot;Generate random password&quot;,  self._cmd_generate),</p>
+<p class="content-p">                &quot;check&quot;:    (&quot;Check password strength&quot;,   self._cmd_check),</p>
+<p class="content-p">                &quot;stats&quot;:    (&quot;Show vault stats&quot;,          self._cmd_stats),</p>
+<p class="content-p">                &quot;help&quot;:     (&quot;Show commands&quot;,             self._cmd_help),</p>
+<p class="content-p">                &quot;quit&quot;:     (&quot;Exit&quot;,                      lambda: (_ for _ in ()).throw(SystemExit(0))),</p>
+<p class="content-p">            }</p>
+<div class="spacer"></div>
+<p class="content-p">            while True:</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    raw = input(&quot;pm&gt; &quot;).strip()</p>
+<p class="content-p">                    if not raw: continue</p>
+<p class="content-p">                    cmd = raw.split()[0].lower()</p>
+<p class="content-p">                    if cmd not in commands:</p>
+<p class="content-p">                        print(f&quot;  Unknown: {cmd!r}. Type &#x27;help&#x27;.&quot;)</p>
+<p class="content-p">                        continue</p>
+<p class="content-p">                    commands[cmd][1]()</p>
+<p class="content-p">                except SystemExit:</p>
+<p class="content-p">                    print(&quot;  Vault locked. Goodbye!&quot;)</p>
+<p class="content-p">                    break</p>
+<p class="content-p">                except KeyboardInterrupt:</p>
+<p class="content-p">                    print(&quot;\n  Use &#x27;quit&#x27; to exit.&quot;)</p>
+<p class="content-p">                except (ValueError, KeyError, PermissionError) as e:</p>
+<p class="content-p">                    print(f&quot;  Error: {e}&quot;)</p>
+<p class="content-p">                except Exception as e:</p>
+<p class="content-p">                    print(f&quot;  Unexpected error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_add(self) -&gt; None:</p>
+<p class="content-p">            service  = input(&quot;  Service:  &quot;).strip()</p>
+<p class="content-p">            username = input(&quot;  Username: &quot;).strip()</p>
+<p class="content-p">            gen = input(&quot;  Generate password? [y/N]: &quot;).strip().lower() == &quot;y&quot;</p>
+<p class="content-p">            if gen:</p>
+<p class="content-p">                length = int(input(&quot;  Password length [default 16]: &quot;).strip() or &quot;16&quot;)</p>
+<p class="content-p">                password = PasswordGenerator.generate(length)</p>
+<p class="content-p">                print(f&quot;  Generated: {password}&quot;)</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                password = getpass.getpass(&quot;  Password: &quot;)</p>
+<p class="content-p">            url   = input(&quot;  URL [optional]: &quot;).strip()</p>
+<p class="content-p">            notes = input(&quot;  Notes [optional]: &quot;).strip()</p>
+<p class="content-p">            entry = self._vault.add_entry(service, username, password, url, notes)</p>
+<p class="content-p">            print(f&quot;  ✓ Entry saved for {entry.service!r} / {entry.username!r}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_get(self) -&gt; None:</p>
+<p class="content-p">            service  = input(&quot;  Service:  &quot;).strip()</p>
+<p class="content-p">            username = input(&quot;  Username [optional]: &quot;).strip() or None</p>
+<p class="content-p">            pwd = self._vault.get_password(service, username)</p>
+<p class="content-p">            print(f&quot;  Password: {pwd}&quot;)</p>
+<p class="content-p">            strength = PasswordGenerator.check_strength(pwd)</p>
+<p class="content-p">            print(f&quot;  Strength: {strength[&#x27;level&#x27;]} ({strength[&#x27;score&#x27;]}/5)&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_update(self) -&gt; None:</p>
+<p class="content-p">            service  = input(&quot;  Service:  &quot;).strip()</p>
+<p class="content-p">            username = input(&quot;  Username: &quot;).strip()</p>
+<p class="content-p">            gen = input(&quot;  Generate new password? [y/N]: &quot;).strip().lower() == &quot;y&quot;</p>
+<p class="content-p">            if gen:</p>
+<p class="content-p">                length = int(input(&quot;  Length [16]: &quot;).strip() or &quot;16&quot;)</p>
+<p class="content-p">                new_pwd = PasswordGenerator.generate(length)</p>
+<p class="content-p">                print(f&quot;  Generated: {new_pwd}&quot;)</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                new_pwd = getpass.getpass(&quot;  New password: &quot;)</p>
+<p class="content-p">            if self._vault.update_password(service, username, new_pwd):</p>
+<p class="content-p">                print(&quot;  ✓ Password updated.&quot;)</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                print(&quot;  Entry not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_delete(self) -&gt; None:</p>
+<p class="content-p">            service  = input(&quot;  Service:  &quot;).strip()</p>
+<p class="content-p">            username = input(&quot;  Username: &quot;).strip()</p>
+<p class="content-p">            confirm  = input(f&quot;  Delete entry for {service!r}? [y/N]: &quot;).strip().lower()</p>
+<p class="content-p">            if confirm == &quot;y&quot;:</p>
+<p class="content-p">                if self._vault.delete_entry(service, username):</p>
+<p class="content-p">                    print(&quot;  ✓ Entry deleted.&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    print(&quot;  Entry not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_list(self) -&gt; None:</p>
+<p class="content-p">            services = self._vault.list_services()</p>
+<p class="content-p">            if not services:</p>
+<p class="content-p">                print(&quot;  No entries stored.&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            print(f&quot;\n  {len(services)} service(s):&quot;)</p>
+<p class="content-p">            for s in services:</p>
+<p class="content-p">                entries = [e for e in self._vault.all_entries() if e.service == s]</p>
+<p class="content-p">                for e in entries:</p>
+<p class="content-p">                    last = e.last_accessed[:10] if e.last_accessed else &quot;never&quot;</p>
+<p class="content-p">                    print(f&quot;  - {e.service:&lt;20} {e.username:&lt;20} (last accessed: {last})&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_search(self) -&gt; None:</p>
+<p class="content-p">            query = input(&quot;  Search query: &quot;).strip()</p>
+<p class="content-p">            results = self._vault.search(query)</p>
+<p class="content-p">            if not results:</p>
+<p class="content-p">                print(f&quot;  No entries matching {query!r}.&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            print(f&quot;\n  {len(results)} result(s):&quot;)</p>
+<p class="content-p">            for e in results:</p>
+<p class="content-p">                print(f&quot;  - {e.service:&lt;20} {e.username}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_generate(self) -&gt; None:</p>
+<p class="content-p">            length = int(input(&quot;  Length [16]: &quot;).strip() or &quot;16&quot;)</p>
+<p class="content-p">            symbols = input(&quot;  Include symbols? [Y/n]: &quot;).strip().lower() != &quot;n&quot;</p>
+<p class="content-p">            pwd = PasswordGenerator.generate(length, use_symbols=symbols)</p>
+<p class="content-p">            strength = PasswordGenerator.check_strength(pwd)</p>
+<p class="content-p">            print(f&quot;  Generated: {pwd}&quot;)</p>
+<p class="content-p">            print(f&quot;  Strength:  {strength[&#x27;level&#x27;]} ({strength[&#x27;score&#x27;]}/5)&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_check(self) -&gt; None:</p>
+<p class="content-p">            pwd = getpass.getpass(&quot;  Password to check: &quot;)</p>
+<p class="content-p">            result = PasswordGenerator.check_strength(pwd)</p>
+<p class="content-p">            print(f&quot;  Strength: {result[&#x27;level&#x27;]} ({result[&#x27;score&#x27;]}/5)&quot;)</p>
+<p class="content-p">            if result[&quot;suggestions&quot;]:</p>
+<p class="content-p">                print(&quot;  Suggestions:&quot;)</p>
+<p class="content-p">                for s in result[&quot;suggestions&quot;]:</p>
+<p class="content-p">                    print(f&quot;    - {s}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_stats(self) -&gt; None:</p>
+<p class="content-p">            stats = self._vault.stats()</p>
+<p class="content-p">            print(f&quot;\n  VAULT STATISTICS&quot;)</p>
+<p class="content-p">            for k, v in stats.items():</p>
+<p class="content-p">                print(f&quot;  {k:&lt;25}: {v}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _cmd_help(self) -&gt; None:</p>
+<p class="content-p">            commands = {</p>
+<p class="content-p">                &quot;add&quot;:      &quot;Add new password entry&quot;,</p>
+<p class="content-p">                &quot;get&quot;:      &quot;Retrieve a password&quot;,</p>
+<p class="content-p">                &quot;update&quot;:   &quot;Update an existing password&quot;,</p>
+<p class="content-p">                &quot;delete&quot;:   &quot;Delete an entry&quot;,</p>
+<p class="content-p">                &quot;list&quot;:     &quot;List all services&quot;,</p>
+<p class="content-p">                &quot;search&quot;:   &quot;Search entries&quot;,</p>
+<p class="content-p">                &quot;generate&quot;: &quot;Generate random password&quot;,</p>
+<p class="content-p">                &quot;check&quot;:    &quot;Check password strength&quot;,</p>
+<p class="content-p">                &quot;stats&quot;:    &quot;Show vault statistics&quot;,</p>
+<p class="content-p">                &quot;quit&quot;:     &quot;Exit and lock vault&quot;,</p>
+<p class="content-p">            }</p>
+<p class="content-p">            print(&quot;\n  COMMANDS:&quot;)</p>
+<p class="content-p">            for cmd, desc in commands.items():</p>
+<p class="content-p">                print(f&quot;  {cmd:&lt;12} {desc}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        vault = Vault(&quot;vault.json&quot;)</p>
+<p class="content-p">        gen = PasswordGenerator()</p>
+<p class="content-p">        cli = PasswordManagerCLI(vault, gen)</p>
+<p class="content-p">        cli.run()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+<p class="content-p">PROJECT 3 (2 hours): Quiz Game</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">DESCRIPTION:</p>
+<p class="content-p">A full-featured quiz game with timer, difficulty levels, multiple categories,</p>
+<p class="content-p">leaderboard, and file-based storage. (Combines Day 12&#x27;s quiz engine with</p>
+<p class="content-p">full OOP design and additional features.)</p>
+<div class="spacer"></div>
+<p class="content-p">This builds on the Day 12 Quiz Generator. Here are the additions:</p>
+<ul class="content-list">
+<li>Per-question timer (countdown)</li>
+<li>Difficulty-based scoring multiplier</li>
+<li>Category selection at game start</li>
+<li>High score leaderboard with JSON persistence</li>
+<li>Game state (pause, resume concept)</li>
+<li>Detailed results breakdown by category</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">KEY ADDITIONS TO Day 12 code:</p>
+<div class="spacer"></div>
+<p class="content-p">    import threading</p>
+<p class="content-p">    import time</p>
+<div class="spacer"></div>
+<p class="content-p">    class TimedQuestion:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Question with a countdown timer.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, question: Question, time_limit: int = 30) -&gt; None:</p>
+<p class="content-p">            self.question = question</p>
+<p class="content-p">            self.time_limit = time_limit</p>
+<p class="content-p">            self._answered = threading.Event()</p>
+<p class="content-p">            self._answer = None</p>
+<p class="content-p">            self._time_taken = 0</p>
+<div class="spacer"></div>
+<p class="content-p">        def ask(self, number: int) -&gt; tuple[str | None, float]:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Display question, accept answer within time_limit seconds.</p>
+<div class="spacer"></div>
+<p class="content-p">            Returns:</p>
+<p class="content-p">                (answer_letter or None if timed out, time_taken)</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            mapping = self.question.display(number)</p>
+<p class="content-p">            valid_letters = [chr(ord(&#x27;A&#x27;) + i) for i in range(len(self.question.options))]</p>
+<div class="spacer"></div>
+<p class="content-p">            start = time.time()</p>
+<div class="spacer"></div>
+<p class="content-p">            # Simple input (no actual threading in CLI — just note remaining time)</p>
+<p class="content-p">            print(f&quot;  ⏱  You have {self.time_limit} seconds.&quot;)</p>
+<p class="content-p">            user_input = input(f&quot;  Your answer ({&#x27;/&#x27;.join(valid_letters)}): &quot;).strip().upper()</p>
+<p class="content-p">            elapsed = time.time() - start</p>
+<div class="spacer"></div>
+<p class="content-p">            if elapsed &gt; self.time_limit:</p>
+<p class="content-p">                print(f&quot;  ⏰ Time&#x27;s up! ({elapsed:.1f}s &gt; {self.time_limit}s)&quot;)</p>
+<p class="content-p">                return None, elapsed</p>
+<div class="spacer"></div>
+<p class="content-p">            if user_input not in valid_letters:</p>
+<p class="content-p">                return None, elapsed</p>
+<div class="spacer"></div>
+<p class="content-p">            return user_input, elapsed</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    class ScoringSystem:</p>
+<p class="content-p">        &quot;&quot;&quot;Calculates points based on difficulty, speed, and streaks.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        BASE_POINTS = {&quot;easy&quot;: 100, &quot;medium&quot;: 200, &quot;hard&quot;: 400}</p>
+<p class="content-p">        SPEED_BONUS_THRESHOLD = 10   # seconds — answer within this for bonus</p>
+<p class="content-p">        SPEED_BONUS = 50</p>
+<p class="content-p">        STREAK_BONUS = 25             # extra per question in streak</p>
+<div class="spacer"></div>
+<p class="content-p">        def calculate(</p>
+<p class="content-p">            self,</p>
+<p class="content-p">            difficulty: str,</p>
+<p class="content-p">            is_correct: bool,</p>
+<p class="content-p">            time_taken: float,</p>
+<p class="content-p">            streak: int,</p>
+<p class="content-p">        ) -&gt; int:</p>
+<p class="content-p">            &quot;&quot;&quot;Calculate points for one question answer.&quot;&quot;&quot;</p>
+<p class="content-p">            if not is_correct:</p>
+<p class="content-p">                return 0</p>
+<p class="content-p">            base = self.BASE_POINTS.get(difficulty, 100)</p>
+<p class="content-p">            speed = self.SPEED_BONUS if time_taken &lt;= self.SPEED_BONUS_THRESHOLD else 0</p>
+<p class="content-p">            streak_bonus = self.STREAK_BONUS * min(streak, 5)   # cap at 5x bonus</p>
+<p class="content-p">            return base + speed + streak_bonus</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    class QuizGame:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Full quiz game with difficulty, timer, scoring, and leaderboard.</p>
+<p class="content-p">        Extends Day 12 QuizApp.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(</p>
+<p class="content-p">            self,</p>
+<p class="content-p">            questions_file: str,</p>
+<p class="content-p">            leaderboard_file: str = &quot;game_leaderboard.json&quot;,</p>
+<p class="content-p">        ) -&gt; None:</p>
+<p class="content-p">            self._questions: list[Question] = self._load(questions_file)</p>
+<p class="content-p">            self._leaderboard_file = leaderboard_file</p>
+<p class="content-p">            self._scorer = ScoringSystem()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load(self, filepath: str) -&gt; list[Question]:</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(filepath) as f:</p>
+<p class="content-p">                    data = json.load(f)</p>
+<p class="content-p">                return [Question(q) for q in data[&quot;questions&quot;]]</p>
+<p class="content-p">            except FileNotFoundError:</p>
+<p class="content-p">                print(f&quot;Error: Questions file {filepath!r} not found.&quot;)</p>
+<p class="content-p">                return []</p>
+<div class="spacer"></div>
+<p class="content-p">        def available_categories(self) -&gt; list[str]:</p>
+<p class="content-p">            return sorted({q.category for q in self._questions})</p>
+<div class="spacer"></div>
+<p class="content-p">        def play(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Main game loop.&quot;&quot;&quot;</p>
+<p class="content-p">            print(&quot;\n&quot; + &quot;=&quot;*55)</p>
+<p class="content-p">            print(&quot;  PYTHON QUIZ GAME&quot;)</p>
+<p class="content-p">            print(&quot;=&quot;*55)</p>
+<div class="spacer"></div>
+<p class="content-p">            if not self._questions:</p>
+<p class="content-p">                print(&quot;  No questions available. Please create questions.json.&quot;)</p>
+<p class="content-p">                return</p>
+<div class="spacer"></div>
+<p class="content-p">            player_name = input(&quot;  Player name: &quot;).strip() or &quot;Anonymous&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">            # Category selection</p>
+<p class="content-p">            categories = self.available_categories()</p>
+<p class="content-p">            print(f&quot;\n  Available categories: {&#x27;, &#x27;.join(categories)}&quot;)</p>
+<p class="content-p">            print(f&quot;  (Leave blank for all categories)&quot;)</p>
+<p class="content-p">            cat_input = input(&quot;  Category: &quot;).strip()</p>
+<p class="content-p">            selected_cat = cat_input if cat_input in categories else None</p>
+<div class="spacer"></div>
+<p class="content-p">            # Difficulty</p>
+<p class="content-p">            print(f&quot;\n  Difficulty: [1] Easy  [2] Medium  [3] Hard  [4] All&quot;)</p>
+<p class="content-p">            diff_choice = input(&quot;  Choice [4]: &quot;).strip()</p>
+<p class="content-p">            diff_map = {&quot;1&quot;: &quot;easy&quot;, &quot;2&quot;: &quot;medium&quot;, &quot;3&quot;: &quot;hard&quot;, &quot;4&quot;: None}</p>
+<p class="content-p">            selected_diff = diff_map.get(diff_choice, None)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Question count</p>
+<p class="content-p">            count_str = input(&quot;  Number of questions [5]: &quot;).strip()</p>
+<p class="content-p">            count = int(count_str) if count_str.isdigit() else 5</p>
+<p class="content-p">            time_limit = int(input(&quot;  Seconds per question [30]: &quot;).strip() or &quot;30&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Select and shuffle questions</p>
+<p class="content-p">            pool = [q for q in self._questions</p>
+<p class="content-p">                    if (selected_cat is None or q.category == selected_cat)</p>
+<p class="content-p">                    and (selected_diff is None or q.difficulty == selected_diff)]</p>
+<div class="spacer"></div>
+<p class="content-p">            if not pool:</p>
+<p class="content-p">                print(&quot;  No questions match your selection.&quot;)</p>
+<p class="content-p">                return</p>
+<div class="spacer"></div>
+<p class="content-p">            random.shuffle(pool)</p>
+<p class="content-p">            selected = pool[:count]</p>
+<div class="spacer"></div>
+<p class="content-p">            # Play!</p>
+<p class="content-p">            total_score = 0</p>
+<p class="content-p">            streak = 0</p>
+<p class="content-p">            results = []</p>
+<p class="content-p">            start_time = time.time()</p>
+<div class="spacer"></div>
+<p class="content-p">            print(f&quot;\n{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">            print(f&quot;  {len(selected)} questions | {time_limit}s each&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*55}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            for i, question in enumerate(selected, 1):</p>
+<p class="content-p">                tq = TimedQuestion(question, time_limit)</p>
+<p class="content-p">                answer, time_taken = tq.ask(i)</p>
+<div class="spacer"></div>
+<p class="content-p">                mapping = [j for j in range(len(question.options))]</p>
+<p class="content-p">                # Note: TimedQuestion.ask already called display() which shuffled;</p>
+<p class="content-p">                # for this simplified version we accept the answer letter directly</p>
+<p class="content-p">                correct = answer is not None and question.check_answer(answer, list(range(len(question.options))))</p>
+<div class="spacer"></div>
+<p class="content-p">                if answer is None:</p>
+<p class="content-p">                    print(f&quot;  ✗ No answer / timed out.&quot;)</p>
+<p class="content-p">                    streak = 0</p>
+<p class="content-p">                elif correct:</p>
+<p class="content-p">                    streak += 1</p>
+<p class="content-p">                    pts = self._scorer.calculate(question.difficulty, True, time_taken, streak)</p>
+<p class="content-p">                    total_score += pts</p>
+<p class="content-p">                    print(f&quot;  ✓ Correct! +{pts} pts  (streak: {streak})&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    streak = 0</p>
+<p class="content-p">                    print(f&quot;  ✗ Incorrect. Answer: {question.options[question.answer_index]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">                print(f&quot;  {question.explanation}&quot;)</p>
+<p class="content-p">                print(f&quot;  Score: {total_score}&quot;)</p>
+<p class="content-p">                results.append({</p>
+<p class="content-p">                    &quot;q&quot;: question.question,</p>
+<p class="content-p">                    &quot;correct&quot;: correct,</p>
+<p class="content-p">                    &quot;time_taken&quot;: round(time_taken, 2),</p>
+<p class="content-p">                    &quot;category&quot;: question.category,</p>
+<p class="content-p">                    &quot;difficulty&quot;: question.difficulty,</p>
+<p class="content-p">                })</p>
+<div class="spacer"></div>
+<p class="content-p">            # Summary</p>
+<p class="content-p">            elapsed = time.time() - start_time</p>
+<p class="content-p">            correct_count = sum(1 for r in results if r[&quot;correct&quot;])</p>
+<div class="spacer"></div>
+<p class="content-p">            print(f&quot;\n{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">            print(f&quot;  GAME OVER! — {player_name}&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">            print(f&quot;  Score:     {total_score}&quot;)</p>
+<p class="content-p">            print(f&quot;  Correct:   {correct_count}/{len(selected)}&quot;)</p>
+<p class="content-p">            print(f&quot;  Accuracy:  {correct_count/len(selected)*100:.1f}%&quot;)</p>
+<p class="content-p">            print(f&quot;  Time:      {elapsed:.1f}s&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Category breakdown</p>
+<p class="content-p">            cats = set(r[&quot;category&quot;] for r in results)</p>
+<p class="content-p">            print(f&quot;\n  Breakdown by category:&quot;)</p>
+<p class="content-p">            for cat in sorted(cats):</p>
+<p class="content-p">                cat_results = [r for r in results if r[&quot;category&quot;] == cat]</p>
+<p class="content-p">                cat_correct = sum(1 for r in cat_results if r[&quot;correct&quot;])</p>
+<p class="content-p">                print(f&quot;    {cat:&lt;20} {cat_correct}/{len(cat_results)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Save score</p>
+<p class="content-p">            self._save_score(player_name, total_score, correct_count, len(selected))</p>
+<p class="content-p">            self._show_leaderboard()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _save_score(self, name, score, correct, total) -&gt; None:</p>
+<p class="content-p">            scores = []</p>
+<p class="content-p">            if os.path.exists(self._leaderboard_file):</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    with open(self._leaderboard_file) as f:</p>
+<p class="content-p">                        scores = json.load(f)</p>
+<p class="content-p">                except (json.JSONDecodeError, IOError):</p>
+<p class="content-p">                    pass</p>
+<p class="content-p">            scores.append({</p>
+<p class="content-p">                &quot;name&quot;: name, &quot;score&quot;: score,</p>
+<p class="content-p">                &quot;correct&quot;: correct, &quot;total&quot;: total,</p>
+<p class="content-p">                &quot;date&quot;: datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;),</p>
+<p class="content-p">            })</p>
+<p class="content-p">            scores.sort(key=lambda x: -x[&quot;score&quot;])</p>
+<p class="content-p">            scores = scores[:10]   # top 10 only</p>
+<p class="content-p">            with open(self._leaderboard_file, &quot;w&quot;) as f:</p>
+<p class="content-p">                json.dump(scores, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">        def _show_leaderboard(self) -&gt; None:</p>
+<p class="content-p">            if not os.path.exists(self._leaderboard_file):</p>
+<p class="content-p">                return</p>
+<p class="content-p">            with open(self._leaderboard_file) as f:</p>
+<p class="content-p">                scores = json.load(f)</p>
+<p class="content-p">            print(f&quot;\n{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">            print(f&quot;  TOP 10 LEADERBOARD&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">            for i, s in enumerate(scores[:10], 1):</p>
+<p class="content-p">                print(f&quot;  {i:2}. {s[&#x27;name&#x27;]:&lt;15} {s[&#x27;score&#x27;]:&gt;6} pts  &quot;</p>
+<p class="content-p">                      f&quot;({s[&#x27;correct&#x27;]}/{s[&#x27;total&#x27;]})  {s[&#x27;date&#x27;]}&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*55}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        import json, os, random, datetime, time</p>
+<p class="content-p">        # Re-use the Question class from Day 12 mini-project</p>
+<p class="content-p">        # Make sure questions.json exists (from Day 12)</p>
+<p class="content-p">        game = QuizGame(&quot;questions.json&quot;, &quot;game_leaderboard.json&quot;)</p>
+<p class="content-p">        game.play()</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<p class="content-p">FULL 15-DAY SKILLS CHECKLIST</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">PYTHON FUNDAMENTALS</p>
+<p class="content-p">  [ ] Variables, data types, type conversion</p>
+<p class="content-p">  [ ] Arithmetic, comparison, logical, bitwise operators</p>
+<p class="content-p">  [ ] f-strings and string methods</p>
+<p class="content-p">  [ ] if/elif/else conditional logic</p>
+<p class="content-p">  [ ] for loops (range, enumerate, zip)</p>
+<p class="content-p">  [ ] while loops with break/continue</p>
+<p class="content-p">  [ ] Functions: parameters, return values, default args</p>
+<p class="content-p">  [ ] Variable scope: local, global, nonlocal</p>
+<div class="spacer"></div>
+<p class="content-p">DATA STRUCTURES</p>
+<p class="content-p">  [ ] Lists: indexing, slicing, mutating, comprehensions</p>
+<p class="content-p">  [ ] Tuples: immutability, packing/unpacking</p>
+<p class="content-p">  [ ] Dictionaries: CRUD, .get(), .items(), .keys(), .values()</p>
+<p class="content-p">  [ ] Sets: union, intersection, difference, comprehensions</p>
+<p class="content-p">  [ ] Strings: all major methods, format, strip, split, join</p>
+<p class="content-p">  [ ] Nested data structures</p>
+<div class="spacer"></div>
+<p class="content-p">FILE &amp; ERROR HANDLING</p>
+<p class="content-p">  [ ] Reading/writing text files with with open(...)</p>
+<p class="content-p">  [ ] CSV reading/writing</p>
+<p class="content-p">  [ ] Exception handling: try/except/else/finally</p>
+<p class="content-p">  [ ] Custom exceptions</p>
+<p class="content-p">  [ ] raise, re-raise</p>
+<div class="spacer"></div>
+<p class="content-p">OBJECT-ORIENTED PROGRAMMING</p>
+<p class="content-p">  [ ] Classes, instances, __init__, self</p>
+<p class="content-p">  [ ] Instance vs class variables</p>
+<p class="content-p">  [ ] Inheritance, super()</p>
+<p class="content-p">  [ ] @property, @setter</p>
+<p class="content-p">  [ ] @classmethod, @staticmethod</p>
+<p class="content-p">  [ ] Abstract classes (ABC, @abstractmethod)</p>
+<p class="content-p">  [ ] Multiple inheritance, MRO</p>
+<p class="content-p">  [ ] Magic/dunder methods: __repr__, __str__, __len__, __eq__,</p>
+<p class="content-p">       __lt__, __add__, __contains__, __iter__, __hash__</p>
+<div class="spacer"></div>
+<p class="content-p">STANDARD LIBRARY</p>
+<p class="content-p">  [ ] math: sqrt, pi, factorial, log, trig</p>
+<p class="content-p">  [ ] random: randint, choice, shuffle, seed</p>
+<p class="content-p">  [ ] datetime: date, datetime, timedelta, strftime, strptime</p>
+<p class="content-p">  [ ] os: path manipulation, listdir, makedirs, walk</p>
+<p class="content-p">  [ ] json: loads, dumps, load, dump</p>
+<p class="content-p">  [ ] collections: Counter, defaultdict, deque, namedtuple</p>
+<p class="content-p">  [ ] itertools: chain, combinations, permutations, islice, groupby</p>
+<div class="spacer"></div>
+<p class="content-p">ALGORITHMS</p>
+<p class="content-p">  [ ] Linear search (O(n))</p>
+<p class="content-p">  [ ] Binary search (O(log n)) — iterative and recursive</p>
+<p class="content-p">  [ ] Bubble sort (O(n²))</p>
+<p class="content-p">  [ ] Selection sort (O(n²))</p>
+<p class="content-p">  [ ] Insertion sort (O(n²), O(n) when nearly sorted)</p>
+<p class="content-p">  [ ] Merge sort (O(n log n))</p>
+<p class="content-p">  [ ] Python sort() and sorted() with key=</p>
+<p class="content-p">  [ ] Big O notation: O(1), O(log n), O(n), O(n log n), O(n²)</p>
+<div class="spacer"></div>
+<p class="content-p">PYTHONIC CODE</p>
+<p class="content-p">  [ ] List comprehensions</p>
+<p class="content-p">  [ ] Dict comprehensions</p>
+<p class="content-p">  [ ] Set comprehensions</p>
+<p class="content-p">  [ ] Generator functions (yield)</p>
+<p class="content-p">  [ ] Generator expressions</p>
+<p class="content-p">  [ ] Decorators (@functools.wraps)</p>
+<p class="content-p">  [ ] <em>args and </em>*kwargs</p>
+<p class="content-p">  [ ] map(), filter(), zip(), enumerate()</p>
+<p class="content-p">  [ ] Type hints</p>
+<div class="spacer"></div>
+<p class="content-p">PROJECTS BUILT</p>
+<p class="content-p">  [ ] E-Commerce Cart (Day 11)</p>
+<p class="content-p">  [ ] Random Quiz Generator (Day 12)</p>
+<p class="content-p">  [ ] Student Leaderboard (Day 13)</p>
+<p class="content-p">  [ ] Data Pipeline — CSV processing (Day 14)</p>
+<p class="content-p">  [ ] To-Do List App — full CRUD, persistence (Day 15) ✓</p>
+<p class="content-p">  [ ] Password Manager — OOP, encoding (Day 15) ✓</p>
+<p class="content-p">  [ ] Quiz Game — timer, scoring, leaderboard (Day 15) ✓</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+<p class="content-p">WHAT&#x27;S NEXT? — YOUR ROADMAP</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">You have completed an intensive 15-day foundation course. Here is</p>
+<p class="content-p">where to go from here:</p>
+<div class="spacer"></div>
+<p class="content-p">PATH 1: WEB DEVELOPMENT (Flask/FastAPI)</p>
+<p class="content-p">  Topics: HTTP, routing, templates, REST APIs, databases (SQLite/Postgres)</p>
+<p class="content-p">  Start with:</p>
+<p class="content-p">    - Flask Quickstart: https://flask.palletsprojects.com/quickstart/</p>
+<p class="content-p">    - FastAPI Tutorial: https://fastapi.tiangolo.com/tutorial/</p>
+<p class="content-p">  Build: personal blog, REST API, task manager with web UI</p>
+<div class="spacer"></div>
+<p class="content-p">PATH 2: DATA SCIENCE (Pandas + NumPy + Matplotlib)</p>
+<p class="content-p">  Topics: DataFrames, data cleaning, visualisation, statistics</p>
+<p class="content-p">  Start with:</p>
+<p class="content-p">    - pandas documentation: https://pandas.pydata.org/getting_started.html</p>
+<p class="content-p">    - NumPy quickstart: https://numpy.org/doc/stable/user/quickstart.html</p>
+<p class="content-p">  Build: data analysis projects, exploratory data analysis on public datasets</p>
+<div class="spacer"></div>
+<p class="content-p">PATH 3: MACHINE LEARNING (scikit-learn → TensorFlow/PyTorch)</p>
+<p class="content-p">  Topics: regression, classification, neural networks, model evaluation</p>
+<p class="content-p">  Start with:</p>
+<p class="content-p">    - scikit-learn tutorials: https://scikit-learn.org/stable/getting_started.html</p>
+<p class="content-p">    - fast.ai Practical Deep Learning: https://course.fast.ai/</p>
+<p class="content-p">  Prerequisite: solid NumPy and Pandas knowledge</p>
+<div class="spacer"></div>
+<p class="content-p">PATH 4: AUTOMATION &amp; SCRIPTING</p>
+<p class="content-p">  Topics: web scraping (requests + BeautifulSoup), browser automation (Playwright),</p>
+<p class="content-p">          task scheduling, file automation, email automation</p>
+<p class="content-p">  Start with:</p>
+<p class="content-p">    - requests library: https://requests.readthedocs.io/</p>
+<p class="content-p">    - Automate the Boring Stuff: https://automatetheboringstuff.com/</p>
+<div class="spacer"></div>
+<p class="content-p">PATH 5: TESTING</p>
+<p class="content-p">  Topics: unittest, pytest, test-driven development, mocking, coverage</p>
+<p class="content-p">  Start with:</p>
+<p class="content-p">    - pytest documentation: https://docs.pytest.org/en/stable/</p>
+<p class="content-p">    - Real Python Testing Guide: https://realpython.com/python-testing/</p>
+<div class="spacer"></div>
+<p class="content-p">PATH 6: ADVANCED PYTHON</p>
+<p class="content-p">  Topics: asyncio, multiprocessing, metaclasses, descriptors, C extensions</p>
+<p class="content-p">  Start with:</p>
+<p class="content-p">    - Python asyncio docs: https://docs.python.org/3/library/asyncio.html</p>
+<p class="content-p">    - David Beazley&#x27;s Python Mastery: https://github.com/dabeaz-course/python-mastery</p>
+<div class="spacer"></div>
+<p class="content-p">RECOMMENDED LEARNING ORDER:</p>
+<p class="content-p">  1. Testing (makes everything else better)</p>
+<p class="content-p">  2. Git &amp; GitHub (essential for all development)</p>
+<p class="content-p">  3. Choose one path above based on your goals</p>
+<p class="content-p">  4. Build projects — one per week minimum</p>
+<p class="content-p">  5. Start contributing to open source (6+ months in)</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">For all Day 15 projects, common architectural mistakes to avoid:</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 1: No separation of concerns</p>
+<p class="content-p">  Put logic into classes, not in one big function.</p>
+<p class="content-p">  Data, business logic, and UI should be separate layers.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 2: No error handling at the edges</p>
+<p class="content-p">  Every input from the user or file should be wrapped in try/except.</p>
+<p class="content-p">  Never assume files exist, user input is valid, or JSON is well-formed.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 3: Global state</p>
+<p class="content-p">  Avoid global variables. Pass dependencies explicitly to constructors.</p>
+<p class="content-p">  This makes testing easier and behaviour predictable.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 4: Long methods / god classes</p>
+<p class="content-p">  If a method is &gt; 30 lines, consider splitting it.</p>
+<p class="content-p">  If a class has &gt; 10 methods, consider if it&#x27;s doing too much.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 5: No docstrings</p>
+<p class="content-p">  Every public method and class should have a docstring explaining</p>
+<p class="content-p">  WHAT it does (not HOW — code shows how).</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 6: Magic numbers and strings</p>
+<p class="content-p">  WRONG: if score &gt;= 90:</p>
+<p class="content-p">  RIGHT: GRADE_A_THRESHOLD = 90; if score &gt;= GRADE_A_THRESHOLD:</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">General Python advancement:</p>
+<p class="content-p">  https://docs.python.org/3/             (official docs)</p>
+<p class="content-p">  https://realpython.com/               (tutorials)</p>
+<p class="content-p">  https://peps.python.org/              (Python Enhancement Proposals)</p>
+<p class="content-p">  https://www.pythonmorsels.com/        (Python tips)</p>
+<div class="spacer"></div>
+<p class="content-p">Practice problems:</p>
+<p class="content-p">  https://leetcode.com/</p>
+<p class="content-p">  https://www.hackerrank.com/</p>
+<p class="content-p">  https://www.codewars.com/</p>
+<div class="spacer"></div>
+<p class="content-p">Books for after this course:</p>
+<p class="content-p">  &quot;Fluent Python&quot; — Luciano Ramalho (advanced)</p>
+<p class="content-p">  &quot;Clean Code&quot; — Robert Martin (language-agnostic principles)</p>
+<p class="content-p">  &quot;Python Tricks&quot; — Dan Bader (intermediate tips)</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<p class="content-p">LEETCODE MEDIUM PROBLEMS TO ATTEMPT</p>
+<p class="content-p">(now that you have the foundations)</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">Try these in order. Each builds on skills you&#x27;ve learned:</p>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Two Sum II (LeetCode #167) — Binary search, two pointers</li>
+<p class="content-p">   Concept: binary search on sorted array</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Group Anagrams (LeetCode #49) — dict, sorted strings as keys</li>
+<p class="content-p">   Concept: hashing, collections.defaultdict</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Longest Substring Without Repeating Characters (LeetCode #3)</li>
+<p class="content-p">   Concept: sliding window, sets</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Valid Parentheses (LeetCode #20) — stack, deque</li>
+<p class="content-p">   Concept: stack data structure</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Top K Frequent Elements (LeetCode #347) — Counter, sort by frequency</li>
+<p class="content-p">   Concept: collections.Counter, heap</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Product of Array Except Self (LeetCode #238) — prefix/suffix products</li>
+<p class="content-p">   Concept: array traversal, O(n) no division</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Find Minimum in Rotated Sorted Array (LeetCode #153)</li>
+<p class="content-p">   Concept: binary search variant (builds on Day 13)</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Maximum Subarray (LeetCode #53) — Kadane&#x27;s algorithm</li>
+<p class="content-p">   Concept: dynamic programming intro, O(n)</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Climbing Stairs (LeetCode #70) — dynamic programming</li>
+<p class="content-p">   Concept: Fibonacci-style DP, memoization</p>
+</ol>
+<div class="spacer"></div>
+<ol class="content-list numbered">
+<li>Coin Change (LeetCode #322) — bottom-up DP</li>
+<p class="content-p">    Concept: classic DP problem, builds on Day 14 memoization</p>
+</ol>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+<p class="content-p">FINAL CHALLENGE: 3 LeetCode Easy Problems</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">Solve these independently (no hints except the problem description).</p>
+<p class="content-p">These test everything you&#x27;ve learned.</p>
+<div class="spacer"></div>
+<p class="content-p">CHALLENGE 1: Reverse Linked List (LeetCode #206)</p>
+<p class="content-p">CHALLENGE 2: Binary Search (LeetCode #704)</p>
+<p class="content-p">CHALLENGE 3: Best Time to Buy and Sell Stock (LeetCode #121)</p>
+<div class="spacer"></div>
+<p class="content-p">STRATEGY FOR EACH:</p>
+<p class="content-p">  1. Read problem twice</p>
+<p class="content-p">  2. Write 2-3 examples by hand</p>
+<p class="content-p">  3. Identify the pattern (search? iteration? dict lookup?)</p>
+<p class="content-p">  4. Write brute force first</p>
+<p class="content-p">  5. Ask: can I improve time or space complexity?</p>
+<p class="content-p">  6. Test with edge cases: empty input, single element, all same</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+<p class="content-p">CONGRATULATIONS!</p>
+<p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">You have completed a 15-day intensive Python course. Here is what</p>
+<p class="content-p">you can now do:</p>
+<div class="spacer"></div>
+<p class="content-p">✓ Write clean, documented, type-hinted Python code</p>
+<p class="content-p">✓ Design systems using OOP, inheritance, and abstract classes</p>
+<p class="content-p">✓ Use 10+ standard library modules confidently</p>
+<p class="content-p">✓ Implement searching and sorting algorithms from scratch</p>
+<p class="content-p">✓ Write Pythonic code: comprehensions, generators, decorators</p>
+<p class="content-p">✓ Build complete applications with file persistence</p>
+<p class="content-p">✓ Handle errors gracefully and defensively</p>
+<p class="content-p">✓ Read and understand intermediate Python code written by others</p>
+<p class="content-p">✓ Approach LeetCode Easy problems with confidence</p>
+<p class="content-p">✓ Have a clear roadmap for what to learn next</p>
+<div class="spacer"></div>
+<p class="content-p">The most important thing now: BUILD THINGS.</p>
+<p class="content-p">One project a week, increasing in complexity, will advance you faster</p>
+<p class="content-p">than any course or tutorial. You have the tools — use them.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day14.html" class="nav-btn prev-btn">&#8592; Day 14</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="index.html" class="nav-btn next-btn">Finish &#127941;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

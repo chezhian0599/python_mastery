@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10: OOP Part I | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #7C3AED;
+    --week-dark: #6D28D9;
+    --week-light: #EDE9FE;
+    --week-bg: #F5F3FF;
+    --week-border: #C4B5FD;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html" class="active"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#EDE9FE;color:#6D28D9">Week 2: Data Structures & OOP</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:67%;background:#7C3AED"></div></div>
+        <span class="progress-label">10/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#6D28D9,#7C3AED)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 10</div>
+        <h1 class="day-title">OOP Part I</h1>
+        <p class="day-week">Week 2: Data Structures & OOP</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<p class="content-p">By the end of Day 10 you will be able to:</p>
+<p class="content-p">  1. Understand what a class is and why OOP exists.</p>
+<p class="content-p">  2. Define a class with __init__, instance variables, and methods.</p>
+<p class="content-p">  3. Understand the role of self in instance methods.</p>
+<p class="content-p">  4. Distinguish instance variables from class variables.</p>
+<p class="content-p">  5. Implement __str__ and __repr__ for readable objects.</p>
+<p class="content-p">  6. Create subclasses using inheritance and super().</p>
+<p class="content-p">  7. Override methods in a subclass.</p>
+<p class="content-p">  8. Understand basic encapsulation with _ and __ prefixes.</p>
+<p class="content-p">  9. Build a Library Book Manager using OOP principles.</p>
+<p class="content-p">  10. Review and consolidate everything covered in Days 1–9.</p>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== PART 1: INTRODUCTION TO OOP ===</p>
+<div class="spacer"></div>
+<p class="content-p">Object-Oriented Programming (OOP) models your code around &quot;objects&quot; —</p>
+<p class="content-p">bundles of data (attributes) and behavior (methods). It makes code:</p>
+<p class="content-p">  - More organized (related data and functions live together)</p>
+<p class="content-p">  - More reusable (define once, use many times)</p>
+<p class="content-p">  - Easier to maintain (changes are localized)</p>
+<div class="spacer"></div>
+<p class="content-p">Before OOP, you might write:</p>
+<p class="content-p">    name = &quot;Alice&quot;</p>
+<p class="content-p">    age  = 30</p>
+<p class="content-p">    def birthday(age): return age + 1</p>
+<div class="spacer"></div>
+<p class="content-p">With OOP:</p>
+<p class="content-p">    alice = Person(&quot;Alice&quot;, 30)</p>
+<p class="content-p">    alice.birthday()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.1 Defining a Class</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># SYNTAX:</p>
+<p class="content-p"># class ClassName:</p>
+<p class="content-p">#     def __init__(self, parameters):</p>
+<p class="content-p">#         self.attribute = value</p>
+<p class="content-p">#     def method(self):</p>
+<p class="content-p">#         ...</p>
+<div class="spacer"></div>
+<p class="content-p">class Dog:</p>
+<p class="content-p">    # __init__ is called automatically when you create a new Dog</p>
+<p class="content-p">    def __init__(self, name, breed, age):</p>
+<p class="content-p">        # self refers to the specific instance being created</p>
+<p class="content-p">        self.name  = name    # instance variable: unique to each dog</p>
+<p class="content-p">        self.breed = breed</p>
+<p class="content-p">        self.age   = age</p>
+<div class="spacer"></div>
+<p class="content-p">    def bark(self):</p>
+<p class="content-p">        print(f&quot;{self.name} says: Woof!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def description(self):</p>
+<p class="content-p">        return f&quot;{self.name} is a {self.age}-year-old {self.breed}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Creating instances (objects)</p>
+<p class="content-p">dog1 = Dog(&quot;Buddy&quot;, &quot;Golden Retriever&quot;, 3)</p>
+<p class="content-p">dog2 = Dog(&quot;Max&quot;,   &quot;German Shepherd&quot;,  5)</p>
+<div class="spacer"></div>
+<p class="content-p">dog1.bark()               # Buddy says: Woof!</p>
+<p class="content-p">dog2.bark()               # Max says: Woof!</p>
+<p class="content-p">print(dog1.description()) # Buddy is a 3-year-old Golden Retriever</p>
+<p class="content-p">print(dog1.name)          # Buddy  — access attributes directly</p>
+<p class="content-p">dog1.age = 4              # update an attribute</p>
+<p class="content-p">print(dog2.age)           # 5 — dog2 is unaffected</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.2 Understanding self</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># &#x27;self&#x27; is a reference to the CURRENT instance.</p>
+<p class="content-p"># Python passes it automatically — you write self as the FIRST parameter</p>
+<p class="content-p"># but never pass it when calling.</p>
+<div class="spacer"></div>
+<p class="content-p">class Counter:</p>
+<p class="content-p">    def __init__(self, start=0):</p>
+<p class="content-p">        self.count = start</p>
+<div class="spacer"></div>
+<p class="content-p">    def increment(self):</p>
+<p class="content-p">        self.count += 1   # &#x27;self.count&#x27; means &quot;this instance&#x27;s count&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def reset(self):</p>
+<p class="content-p">        self.count = 0</p>
+<div class="spacer"></div>
+<p class="content-p">    def value(self):</p>
+<p class="content-p">        return self.count</p>
+<div class="spacer"></div>
+<p class="content-p">c1 = Counter(0)</p>
+<p class="content-p">c2 = Counter(10)</p>
+<div class="spacer"></div>
+<p class="content-p">c1.increment()   # internally: Counter.increment(c1)</p>
+<p class="content-p">c1.increment()</p>
+<p class="content-p">print(c1.value())   # 2</p>
+<p class="content-p">print(c2.value())   # 10 — completely separate from c1</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.3 Instance Variables vs Class Variables</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">class Student:</p>
+<p class="content-p">    # Class variable: SHARED across ALL instances</p>
+<p class="content-p">    school_name = &quot;Python Academy&quot;</p>
+<p class="content-p">    total_students = 0</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, name, grade):</p>
+<p class="content-p">        # Instance variables: UNIQUE to each object</p>
+<p class="content-p">        self.name  = name</p>
+<p class="content-p">        self.grade = grade</p>
+<p class="content-p">        Student.total_students += 1   # update class variable</p>
+<div class="spacer"></div>
+<p class="content-p">    def info(self):</p>
+<p class="content-p">        # Can access both instance and class variables via self</p>
+<p class="content-p">        return f&quot;{self.name} at {Student.school_name}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">s1 = Student(&quot;Alice&quot;, &quot;A&quot;)</p>
+<p class="content-p">s2 = Student(&quot;Bob&quot;,   &quot;B&quot;)</p>
+<p class="content-p">s3 = Student(&quot;Carol&quot;, &quot;A&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(s1.info())               # Alice at Python Academy</p>
+<p class="content-p">print(Student.school_name)     # Python Academy (via class)</p>
+<p class="content-p">print(Student.total_students)  # 3</p>
+<div class="spacer"></div>
+<p class="content-p"># Changing a class variable via instance creates an INSTANCE variable instead</p>
+<p class="content-p">s1.school_name = &quot;Coding School&quot;   # now s1 has its own school_name!</p>
+<p class="content-p">print(s1.school_name)              # Coding School</p>
+<p class="content-p">print(s2.school_name)              # Python Academy (unchanged)</p>
+<div class="spacer"></div>
+<p class="content-p"># Best practice: access class variables through the CLASS name, not self</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.4 __str__ and __repr__</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># __str__: user-friendly string representation (used by print() and str())</p>
+<p class="content-p"># __repr__: developer string representation (used in REPL, debugging)</p>
+<p class="content-p"># Rule: __repr__ should ideally produce code that recreates the object</p>
+<div class="spacer"></div>
+<p class="content-p">class Point:</p>
+<p class="content-p">    def __init__(self, x, y):</p>
+<p class="content-p">        self.x = x</p>
+<p class="content-p">        self.y = y</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        # For end users</p>
+<p class="content-p">        return f&quot;Point({self.x}, {self.y})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __repr__(self):</p>
+<p class="content-p">        # For developers — should look like constructor call</p>
+<p class="content-p">        return f&quot;Point(x={self.x!r}, y={self.y!r})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def distance_from_origin(self):</p>
+<p class="content-p">        return (self.x<strong>2 + self.y</strong>2) ** 0.5</p>
+<div class="spacer"></div>
+<p class="content-p">p = Point(3, 4)</p>
+<p class="content-p">print(p)          # Point(3, 4)  ← calls __str__</p>
+<p class="content-p">print(repr(p))    # Point(x=3, y=4)  ← calls __repr__</p>
+<p class="content-p">print(p.distance_from_origin())   # 5.0</p>
+<div class="spacer"></div>
+<p class="content-p"># Without __str__, print(p) would show: &lt;__main__.Point object at 0x...&gt;</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.5 More Special (Dunder) Methods</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">class Temperature:</p>
+<p class="content-p">    def __init__(self, celsius):</p>
+<p class="content-p">        self.celsius = celsius</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def fahrenheit(self):</p>
+<p class="content-p">        return self.celsius * 9/5 + 32</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;{self.celsius}°C ({self.fahrenheit:.1f}°F)&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __repr__(self):</p>
+<p class="content-p">        return f&quot;Temperature({self.celsius!r})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    # Comparison methods</p>
+<p class="content-p">    def __eq__(self, other):</p>
+<p class="content-p">        return self.celsius == other.celsius</p>
+<div class="spacer"></div>
+<p class="content-p">    def __lt__(self, other):</p>
+<p class="content-p">        return self.celsius &lt; other.celsius</p>
+<div class="spacer"></div>
+<p class="content-p">    def __add__(self, other):</p>
+<p class="content-p">        return Temperature(self.celsius + other.celsius)</p>
+<div class="spacer"></div>
+<p class="content-p">t1 = Temperature(100)</p>
+<p class="content-p">t2 = Temperature(0)</p>
+<p class="content-p">t3 = Temperature(100)</p>
+<div class="spacer"></div>
+<p class="content-p">print(t1)           # 100°C (212.0°F)</p>
+<p class="content-p">print(t1 == t3)     # True</p>
+<p class="content-p">print(t2 &lt; t1)      # True</p>
+<p class="content-p">print(t1 + t2)      # 100°C (212.0°F)</p>
+<div class="spacer"></div>
+<p class="content-p">temps = [Temperature(30), Temperature(15), Temperature(25)]</p>
+<p class="content-p">print(min(temps))   # 15°C — works because of __lt__</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.6 Inheritance</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Inheritance lets a new class (child/subclass) get all attributes and</p>
+<p class="content-p"># methods of an existing class (parent/superclass), and add or modify them.</p>
+<div class="spacer"></div>
+<p class="content-p"># Parent class</p>
+<p class="content-p">class Animal:</p>
+<p class="content-p">    def __init__(self, name, sound):</p>
+<p class="content-p">        self.name  = name</p>
+<p class="content-p">        self.sound = sound</p>
+<p class="content-p">        self.alive = True</p>
+<div class="spacer"></div>
+<p class="content-p">    def speak(self):</p>
+<p class="content-p">        return f&quot;{self.name} says: {self.sound}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;{type(self).__name__}(&#x27;{self.name}&#x27;)&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Child class — inherits from Animal</p>
+<p class="content-p">class Dog(Animal):</p>
+<p class="content-p">    def __init__(self, name, breed):</p>
+<p class="content-p">        super().__init__(name, &quot;Woof&quot;)   # call parent&#x27;s __init__</p>
+<p class="content-p">        self.breed = breed               # add new attribute</p>
+<div class="spacer"></div>
+<p class="content-p">    def fetch(self, item):               # new method (not in Animal)</p>
+<p class="content-p">        return f&quot;{self.name} fetches the {item}!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def speak(self):                     # OVERRIDE parent method</p>
+<p class="content-p">        return f&quot;{self.name} barks: {self.sound}! {self.sound}!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class Cat(Animal):</p>
+<p class="content-p">    def __init__(self, name, indoor=True):</p>
+<p class="content-p">        super().__init__(name, &quot;Meow&quot;)</p>
+<p class="content-p">        self.indoor = indoor</p>
+<div class="spacer"></div>
+<p class="content-p">    def purr(self):</p>
+<p class="content-p">        return f&quot;{self.name} purrs contentedly...&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Using the classes</p>
+<p class="content-p">fido = Dog(&quot;Fido&quot;, &quot;Labrador&quot;)</p>
+<p class="content-p">whiskers = Cat(&quot;Whiskers&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(fido.speak())           # Fido barks: Woof! Woof!  ← overridden</p>
+<p class="content-p">print(whiskers.speak())       # Whiskers says: Meow  ← inherited</p>
+<p class="content-p">print(fido.fetch(&quot;ball&quot;))     # Fido fetches the ball!</p>
+<p class="content-p">print(whiskers.purr())        # Whiskers purrs contentedly...</p>
+<div class="spacer"></div>
+<p class="content-p"># isinstance() checks — very useful</p>
+<p class="content-p">print(isinstance(fido, Dog))      # True</p>
+<p class="content-p">print(isinstance(fido, Animal))   # True — Dog IS an Animal</p>
+<p class="content-p">print(isinstance(fido, Cat))      # False</p>
+<p class="content-p">print(issubclass(Dog, Animal))    # True</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.7 super()</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># super() refers to the parent class. Use it to:</p>
+<p class="content-p"># 1. Call parent&#x27;s __init__ when adding new attributes in child</p>
+<p class="content-p"># 2. Extend (not replace) parent methods</p>
+<div class="spacer"></div>
+<p class="content-p">class Vehicle:</p>
+<p class="content-p">    def __init__(self, make, model, year):</p>
+<p class="content-p">        self.make  = make</p>
+<p class="content-p">        self.model = model</p>
+<p class="content-p">        self.year  = year</p>
+<p class="content-p">        self.speed = 0</p>
+<div class="spacer"></div>
+<p class="content-p">    def accelerate(self, amount):</p>
+<p class="content-p">        self.speed += amount</p>
+<p class="content-p">        return self.speed</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;{self.year} {self.make} {self.model}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class ElectricVehicle(Vehicle):</p>
+<p class="content-p">    def __init__(self, make, model, year, battery_kwh):</p>
+<p class="content-p">        super().__init__(make, model, year)   # inherit vehicle setup</p>
+<p class="content-p">        self.battery_kwh  = battery_kwh       # add EV-specific attribute</p>
+<p class="content-p">        self.charge_level = 100               # percent</p>
+<div class="spacer"></div>
+<p class="content-p">    def accelerate(self, amount):</p>
+<p class="content-p">        # Extend parent method: also drain battery</p>
+<p class="content-p">        speed = super().accelerate(amount)    # call parent&#x27;s accelerate</p>
+<p class="content-p">        self.charge_level -= amount * 0.1     # EV battery drain</p>
+<p class="content-p">        return speed</p>
+<div class="spacer"></div>
+<p class="content-p">    def charge(self):</p>
+<p class="content-p">        self.charge_level = 100</p>
+<p class="content-p">        print(f&quot;{self.make} {self.model} fully charged!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        base = super().__str__()</p>
+<p class="content-p">        return f&quot;{base} (EV, {self.battery_kwh}kWh)&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">tesla = ElectricVehicle(&quot;Tesla&quot;, &quot;Model 3&quot;, 2023, 75)</p>
+<p class="content-p">print(tesla)                    # 2023 Tesla Model 3 (EV, 75kWh)</p>
+<p class="content-p">print(tesla.accelerate(30))     # 30  (speed)</p>
+<p class="content-p">print(tesla.charge_level)       # 97.0 (drained a bit)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.8 Encapsulation</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Encapsulation: hide internal details, expose only what&#x27;s needed.</p>
+<p class="content-p"># Python uses naming conventions rather than true access control:</p>
+<p class="content-p">#</p>
+<p class="content-p"># name        — public: anyone can access</p>
+<p class="content-p"># _name       — protected: &quot;please don&#x27;t touch from outside&quot; (convention)</p>
+<p class="content-p"># __name      — private: name-mangled, harder to access accidentally</p>
+<div class="spacer"></div>
+<p class="content-p">class BankAccount:</p>
+<p class="content-p">    def __init__(self, owner, initial_balance=0):</p>
+<p class="content-p">        self.owner      = owner          # public</p>
+<p class="content-p">        self._balance   = initial_balance  # protected (internal use)</p>
+<p class="content-p">        self.__pin      = &quot;1234&quot;           # private (name-mangled)</p>
+<p class="content-p">        self._history   = []</p>
+<div class="spacer"></div>
+<p class="content-p">    # Property: get balance safely (read-only from outside)</p>
+<p class="content-p">    @property</p>
+<p class="content-p">    def balance(self):</p>
+<p class="content-p">        return self._balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def deposit(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Amount must be positive&quot;)</p>
+<p class="content-p">        self._balance += amount</p>
+<p class="content-p">        self._history.append(f&quot;Deposit: +${amount:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def withdraw(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Amount must be positive&quot;)</p>
+<p class="content-p">        if amount &gt; self._balance:</p>
+<p class="content-p">            raise ValueError(&quot;Insufficient funds&quot;)</p>
+<p class="content-p">        self._balance -= amount</p>
+<p class="content-p">        self._history.append(f&quot;Withdrawal: -${amount:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def verify_pin(self, pin):</p>
+<p class="content-p">        return pin == self.__pin   # can only check via method</p>
+<div class="spacer"></div>
+<p class="content-p">    def get_history(self):</p>
+<p class="content-p">        return list(self._history)   # return a COPY, not the real list</p>
+<div class="spacer"></div>
+<p class="content-p">acc = BankAccount(&quot;Alice&quot;, 500)</p>
+<p class="content-p">acc.deposit(100)</p>
+<p class="content-p">print(acc.balance)           # 600  — OK via property</p>
+<p class="content-p"># acc._balance = 9999999     # BAD PRACTICE but technically works</p>
+<p class="content-p"># acc.__pin = &quot;0000&quot;         # This creates a NEW attribute, doesn&#x27;t change real one</p>
+<p class="content-p"># Real private: acc._BankAccount__pin   (name mangling)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.9 Class Methods and Static Methods</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">class Circle:</p>
+<p class="content-p">    PI = 3.14159265358979</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, radius):</p>
+<p class="content-p">        self.radius = radius</p>
+<div class="spacer"></div>
+<p class="content-p">    # Instance method: needs &#x27;self&#x27;, accesses instance data</p>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        return Circle.PI <em> self.radius </em>* 2</p>
+<div class="spacer"></div>
+<p class="content-p">    def circumference(self):</p>
+<p class="content-p">        return 2 <em> Circle.PI </em> self.radius</p>
+<div class="spacer"></div>
+<p class="content-p">    # Class method: operates on the CLASS, not the instance</p>
+<p class="content-p">    # Receives &#x27;cls&#x27; (the class itself)</p>
+<p class="content-p">    @classmethod</p>
+<p class="content-p">    def from_diameter(cls, diameter):</p>
+<p class="content-p">        return cls(diameter / 2)   # alternative constructor</p>
+<div class="spacer"></div>
+<p class="content-p">    # Static method: no access to self or cls — just a utility function</p>
+<p class="content-p">    @staticmethod</p>
+<p class="content-p">    def is_valid_radius(value):</p>
+<p class="content-p">        return isinstance(value, (int, float)) and value &gt; 0</p>
+<div class="spacer"></div>
+<p class="content-p"># Regular constructor</p>
+<p class="content-p">c1 = Circle(5)</p>
+<p class="content-p">print(f&quot;Area: {c1.area():.2f}&quot;)          # Area: 78.54</p>
+<div class="spacer"></div>
+<p class="content-p"># Class method (alternative constructor)</p>
+<p class="content-p">c2 = Circle.from_diameter(10)</p>
+<p class="content-p">print(f&quot;Radius: {c2.radius}&quot;)            # Radius: 5.0</p>
+<div class="spacer"></div>
+<p class="content-p"># Static method</p>
+<p class="content-p">print(Circle.is_valid_radius(5))          # True</p>
+<p class="content-p">print(Circle.is_valid_radius(-3))         # False</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Simple Person Class</p>
+<p class="content-p">Create a Person class with name, age, and a greet() method.</p>
+<div class="spacer"></div>
+<p class="content-p">class Person:</p>
+<p class="content-p">    def __init__(self, name, age):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self.age  = age</p>
+<div class="spacer"></div>
+<p class="content-p">    def greet(self):</p>
+<p class="content-p">        return f&quot;Hi, I&#x27;m {self.name} and I&#x27;m {self.age} years old.&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def have_birthday(self):</p>
+<p class="content-p">        self.age += 1</p>
+<p class="content-p">        return f&quot;Happy birthday, {self.name}! Now {self.age}.&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;Person(name={self.name!r}, age={self.age})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">alice = Person(&quot;Alice&quot;, 30)</p>
+<p class="content-p">print(alice.greet())</p>
+<p class="content-p">print(alice.have_birthday())</p>
+<p class="content-p">print(alice)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 2 — Rectangle Class</p>
+<p class="content-p">Area, perimeter, and comparison.</p>
+<div class="spacer"></div>
+<p class="content-p">class Rectangle:</p>
+<p class="content-p">    def __init__(self, width, height):</p>
+<p class="content-p">        if width &lt;= 0 or height &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Width and height must be positive&quot;)</p>
+<p class="content-p">        self.width  = width</p>
+<p class="content-p">        self.height = height</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        return self.width * self.height</p>
+<div class="spacer"></div>
+<p class="content-p">    def perimeter(self):</p>
+<p class="content-p">        return 2 * (self.width + self.height)</p>
+<div class="spacer"></div>
+<p class="content-p">    def is_square(self):</p>
+<p class="content-p">        return self.width == self.height</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;Rectangle({self.width}x{self.height})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __repr__(self):</p>
+<p class="content-p">        return f&quot;Rectangle(width={self.width!r}, height={self.height!r})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">r1 = Rectangle(4, 6)</p>
+<p class="content-p">r2 = Rectangle(5, 5)</p>
+<p class="content-p">print(r1.area())         # 24</p>
+<p class="content-p">print(r1.perimeter())    # 20</p>
+<p class="content-p">print(r2.is_square())    # True</p>
+<p class="content-p">print(r1)                # Rectangle(4x6)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 3 — Circle Class with Class Variable</p>
+<p class="content-p">Use PI as a class variable.</p>
+<div class="spacer"></div>
+<p class="content-p">import math</p>
+<div class="spacer"></div>
+<p class="content-p">class Circle:</p>
+<p class="content-p">    PI = math.pi</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, radius):</p>
+<p class="content-p">        if radius &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Radius must be positive&quot;)</p>
+<p class="content-p">        self.radius = radius</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        return Circle.PI <em> self.radius </em>* 2</p>
+<div class="spacer"></div>
+<p class="content-p">    def circumference(self):</p>
+<p class="content-p">        return 2 <em> Circle.PI </em> self.radius</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;Circle(r={self.radius})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">c = Circle(7)</p>
+<p class="content-p">print(f&quot;Area: {c.area():.2f}&quot;)</p>
+<p class="content-p">print(f&quot;Circumference: {c.circumference():.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 4 — Stack Data Structure</p>
+<p class="content-p">Implement a stack (LIFO) using a class.</p>
+<div class="spacer"></div>
+<p class="content-p">class Stack:</p>
+<p class="content-p">    def __init__(self):</p>
+<p class="content-p">        self._items = []</p>
+<div class="spacer"></div>
+<p class="content-p">    def push(self, item):</p>
+<p class="content-p">        self._items.append(item)</p>
+<div class="spacer"></div>
+<p class="content-p">    def pop(self):</p>
+<p class="content-p">        if self.is_empty():</p>
+<p class="content-p">            raise IndexError(&quot;Pop from empty stack&quot;)</p>
+<p class="content-p">        return self._items.pop()</p>
+<div class="spacer"></div>
+<p class="content-p">    def peek(self):</p>
+<p class="content-p">        if self.is_empty():</p>
+<p class="content-p">            raise IndexError(&quot;Peek at empty stack&quot;)</p>
+<p class="content-p">        return self._items[-1]</p>
+<div class="spacer"></div>
+<p class="content-p">    def is_empty(self):</p>
+<p class="content-p">        return len(self._items) == 0</p>
+<div class="spacer"></div>
+<p class="content-p">    def size(self):</p>
+<p class="content-p">        return len(self._items)</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;Stack({self._items})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">s = Stack()</p>
+<p class="content-p">s.push(1); s.push(2); s.push(3)</p>
+<p class="content-p">print(s)            # Stack([1, 2, 3])</p>
+<p class="content-p">print(s.pop())      # 3</p>
+<p class="content-p">print(s.peek())     # 2</p>
+<p class="content-p">print(s.size())     # 2</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 5 — Basic Inheritance</p>
+<p class="content-p">Animal → Dog → GuardDog</p>
+<div class="spacer"></div>
+<p class="content-p">class Animal:</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        self.name = name</p>
+<div class="spacer"></div>
+<p class="content-p">    def speak(self):</p>
+<p class="content-p">        return &quot;...&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;{type(self).__name__}(&#x27;{self.name}&#x27;)&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class Dog(Animal):</p>
+<p class="content-p">    def speak(self):</p>
+<p class="content-p">        return f&quot;{self.name}: Woof!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class GuardDog(Dog):</p>
+<p class="content-p">    def __init__(self, name, owner):</p>
+<p class="content-p">        super().__init__(name)</p>
+<p class="content-p">        self.owner = owner</p>
+<div class="spacer"></div>
+<p class="content-p">    def speak(self):</p>
+<p class="content-p">        return f&quot;{self.name}: WOOF WOOF! (protecting {self.owner})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def guard(self):</p>
+<p class="content-p">        return f&quot;{self.name} is guarding the property.&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">gd = GuardDog(&quot;Rex&quot;, &quot;Alice&quot;)</p>
+<p class="content-p">print(gd.speak())   # Rex: WOOF WOOF! (protecting Alice)</p>
+<p class="content-p">print(gd.guard())   # Rex is guarding the property.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 6 — Class Variables vs Instance Variables</p>
+<div class="spacer"></div>
+<p class="content-p">class Counter:</p>
+<p class="content-p">    count = 0           # class variable — shared by all instances</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, label):</p>
+<p class="content-p">        self.label = label          # instance variable</p>
+<p class="content-p">        Counter.count += 1</p>
+<p class="content-p">        self.id = Counter.count     # each instance gets a unique id</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;Counter #{self.id} &#x27;{self.label}&#x27; (total: {Counter.count})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">a = Counter(&quot;alpha&quot;)</p>
+<p class="content-p">b = Counter(&quot;beta&quot;)</p>
+<p class="content-p">c = Counter(&quot;gamma&quot;)</p>
+<p class="content-p">print(a)    # Counter #1 &#x27;alpha&#x27; (total: 3)</p>
+<p class="content-p">print(b)    # Counter #2 &#x27;beta&#x27;  (total: 3)</p>
+<p class="content-p">print(c)    # Counter #3 &#x27;gamma&#x27; (total: 3)</p>
+<p class="content-p">print(Counter.count)   # 3</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 7 — __str__ and __repr__</p>
+<div class="spacer"></div>
+<p class="content-p">class Temperature:</p>
+<p class="content-p">    def __init__(self, celsius):</p>
+<p class="content-p">        self.celsius = celsius</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def fahrenheit(self):</p>
+<p class="content-p">        return self.celsius * 9 / 5 + 32</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def kelvin(self):</p>
+<p class="content-p">        return self.celsius + 273.15</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;{self.celsius}°C&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __repr__(self):</p>
+<p class="content-p">        return f&quot;Temperature(celsius={self.celsius})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __eq__(self, other):</p>
+<p class="content-p">        return isinstance(other, Temperature) and self.celsius == other.celsius</p>
+<div class="spacer"></div>
+<p class="content-p">    def __lt__(self, other):</p>
+<p class="content-p">        return self.celsius &lt; other.celsius</p>
+<div class="spacer"></div>
+<p class="content-p">t = Temperature(100)</p>
+<p class="content-p">print(str(t))       # 100°C</p>
+<p class="content-p">print(repr(t))      # Temperature(celsius=100)</p>
+<p class="content-p">print(t.fahrenheit) # 212.0</p>
+<p class="content-p">print(t.kelvin)     # 373.15</p>
+<div class="spacer"></div>
+<p class="content-p">t1 = Temperature(20)</p>
+<p class="content-p">t2 = Temperature(30)</p>
+<p class="content-p">print(t1 &lt; t2)      # True</p>
+<p class="content-p">temps = [Temperature(35), Temperature(10), Temperature(22)]</p>
+<p class="content-p">print(sorted(temps))  # [Temperature(celsius=10), ...]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 8 — Encapsulation with Private Attributes</p>
+<div class="spacer"></div>
+<p class="content-p">class BankAccount:</p>
+<p class="content-p">    def __init__(self, owner, initial_balance=0):</p>
+<p class="content-p">        self.owner = owner</p>
+<p class="content-p">        self.__balance = initial_balance   # private</p>
+<p class="content-p">        self.__transaction_log = []</p>
+<div class="spacer"></div>
+<p class="content-p">    def deposit(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Deposit amount must be positive.&quot;)</p>
+<p class="content-p">        self.__balance += amount</p>
+<p class="content-p">        self.__transaction_log.append(f&quot;+{amount:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def withdraw(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Withdrawal must be positive.&quot;)</p>
+<p class="content-p">        if amount &gt; self.__balance:</p>
+<p class="content-p">            raise ValueError(&quot;Insufficient funds.&quot;)</p>
+<p class="content-p">        self.__balance -= amount</p>
+<p class="content-p">        self.__transaction_log.append(f&quot;-{amount:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def get_balance(self):</p>
+<p class="content-p">        return self.__balance</p>
+<div class="spacer"></div>
+<p class="content-p">    def statement(self):</p>
+<p class="content-p">        print(f&quot;Account owner : {self.owner}&quot;)</p>
+<p class="content-p">        print(f&quot;Balance       : ${self.__balance:.2f}&quot;)</p>
+<p class="content-p">        print(f&quot;Transactions  : {&#x27;, &#x27;.join(self.__transaction_log)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">acc = BankAccount(&quot;Alice&quot;, 500)</p>
+<p class="content-p">acc.deposit(200)</p>
+<p class="content-p">acc.withdraw(100)</p>
+<p class="content-p">acc.statement()</p>
+<p class="content-p"># Account owner : Alice</p>
+<p class="content-p"># Balance       : $600.00</p>
+<p class="content-p"># Transactions  : +200.00, -100.00</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 9 — Inheritance and super()</p>
+<div class="spacer"></div>
+<p class="content-p">class Shape:</p>
+<p class="content-p">    def __init__(self, color=&quot;black&quot;):</p>
+<p class="content-p">        self.color = color</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        return 0</p>
+<div class="spacer"></div>
+<p class="content-p">    def describe(self):</p>
+<p class="content-p">        return f&quot;{self.color} {type(self).__name__} with area {self.area():.2f}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class Circle(Shape):</p>
+<p class="content-p">    import math</p>
+<p class="content-p">    def __init__(self, radius, color=&quot;black&quot;):</p>
+<p class="content-p">        super().__init__(color)</p>
+<p class="content-p">        self.radius = radius</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        import math</p>
+<p class="content-p">        return math.pi <em> self.radius </em>* 2</p>
+<div class="spacer"></div>
+<p class="content-p">class Rectangle(Shape):</p>
+<p class="content-p">    def __init__(self, width, height, color=&quot;black&quot;):</p>
+<p class="content-p">        super().__init__(color)</p>
+<p class="content-p">        self.width = width</p>
+<p class="content-p">        self.height = height</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        return self.width * self.height</p>
+<div class="spacer"></div>
+<p class="content-p">class Triangle(Shape):</p>
+<p class="content-p">    def __init__(self, base, height, color=&quot;black&quot;):</p>
+<p class="content-p">        super().__init__(color)</p>
+<p class="content-p">        self.base = base</p>
+<p class="content-p">        self.height = height</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        return 0.5 <em> self.base </em> self.height</p>
+<div class="spacer"></div>
+<p class="content-p">shapes = [Circle(5, &quot;red&quot;), Rectangle(4, 6, &quot;blue&quot;), Triangle(3, 8)]</p>
+<p class="content-p">for s in shapes:</p>
+<p class="content-p">    print(s.describe())</p>
+<p class="content-p"># red Circle with area 78.54</p>
+<p class="content-p"># blue Rectangle with area 24.00</p>
+<p class="content-p"># black Triangle with area 12.00</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 10 — Method Overriding Demonstration</p>
+<div class="spacer"></div>
+<p class="content-p">class Vehicle:</p>
+<p class="content-p">    def __init__(self, make, model, year):</p>
+<p class="content-p">        self.make = make</p>
+<p class="content-p">        self.model = model</p>
+<p class="content-p">        self.year = year</p>
+<div class="spacer"></div>
+<p class="content-p">    def start(self):</p>
+<p class="content-p">        return f&quot;{self.make} {self.model} engine starts: Vroom!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def info(self):</p>
+<p class="content-p">        return f&quot;{self.year} {self.make} {self.model}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class ElectricVehicle(Vehicle):</p>
+<p class="content-p">    def __init__(self, make, model, year, battery_kwh):</p>
+<p class="content-p">        super().__init__(make, model, year)</p>
+<p class="content-p">        self.battery_kwh = battery_kwh</p>
+<div class="spacer"></div>
+<p class="content-p">    def start(self):   # overrides Vehicle.start</p>
+<p class="content-p">        return f&quot;{self.make} {self.model} silently powers on. 🔋&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def range_estimate(self):</p>
+<p class="content-p">        return f&quot;Estimated range: {self.battery_kwh * 4} km&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class HybridVehicle(Vehicle):</p>
+<p class="content-p">    def start(self):</p>
+<p class="content-p">        return super().start() + &quot; (+ electric assist)&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">car = Vehicle(&quot;Toyota&quot;, &quot;Corolla&quot;, 2020)</p>
+<p class="content-p">ev  = ElectricVehicle(&quot;Tesla&quot;, &quot;Model 3&quot;, 2023, 75)</p>
+<p class="content-p">hyb = HybridVehicle(&quot;Toyota&quot;, &quot;Prius&quot;, 2022)</p>
+<div class="spacer"></div>
+<p class="content-p">for v in [car, ev, hyb]:</p>
+<p class="content-p">    print(v.start())</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 11 — Student Grade Book</p>
+<div class="spacer"></div>
+<p class="content-p">class Student:</p>
+<p class="content-p">    def __init__(self, name, student_id):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self.student_id = student_id</p>
+<p class="content-p">        self._grades = {}    # subject: list of scores</p>
+<div class="spacer"></div>
+<p class="content-p">    def add_grade(self, subject, score):</p>
+<p class="content-p">        if subject not in self._grades:</p>
+<p class="content-p">            self._grades[subject] = []</p>
+<p class="content-p">        self._grades[subject].append(score)</p>
+<div class="spacer"></div>
+<p class="content-p">    def average(self, subject=None):</p>
+<p class="content-p">        if subject:</p>
+<p class="content-p">            scores = self._grades.get(subject, [])</p>
+<p class="content-p">            return sum(scores) / len(scores) if scores else 0</p>
+<p class="content-p">        all_scores = [s for scores in self._grades.values() for s in scores]</p>
+<p class="content-p">        return sum(all_scores) / len(all_scores) if all_scores else 0</p>
+<div class="spacer"></div>
+<p class="content-p">    def letter_grade(self, subject=None):</p>
+<p class="content-p">        avg = self.average(subject)</p>
+<p class="content-p">        if avg &gt;= 90: return &quot;A&quot;</p>
+<p class="content-p">        elif avg &gt;= 80: return &quot;B&quot;</p>
+<p class="content-p">        elif avg &gt;= 70: return &quot;C&quot;</p>
+<p class="content-p">        elif avg &gt;= 60: return &quot;D&quot;</p>
+<p class="content-p">        return &quot;F&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def report_card(self):</p>
+<p class="content-p">        print(f&quot;=== Report Card: {self.name} (ID: {self.student_id}) ===&quot;)</p>
+<p class="content-p">        for subject, scores in self._grades.items():</p>
+<p class="content-p">            avg = sum(scores) / len(scores)</p>
+<p class="content-p">            print(f&quot;  {subject:15s}: {avg:.1f}  ({self.letter_grade(subject)})&quot;)</p>
+<p class="content-p">        print(f&quot;  {&#x27;Overall&#x27;:15s}: {self.average():.1f}  ({self.letter_grade()})&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">alice = Student(&quot;Alice&quot;, &quot;S001&quot;)</p>
+<p class="content-p">alice.add_grade(&quot;Math&quot;, 92)</p>
+<p class="content-p">alice.add_grade(&quot;Math&quot;, 88)</p>
+<p class="content-p">alice.add_grade(&quot;English&quot;, 75)</p>
+<p class="content-p">alice.add_grade(&quot;Science&quot;, 95)</p>
+<p class="content-p">alice.report_card()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 12 — Simple Inventory System</p>
+<div class="spacer"></div>
+<p class="content-p">class Product:</p>
+<p class="content-p">    def __init__(self, name, price, quantity=0):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self._price = price</p>
+<p class="content-p">        self._quantity = quantity</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def price(self):</p>
+<p class="content-p">        return self._price</p>
+<div class="spacer"></div>
+<p class="content-p">    @price.setter</p>
+<p class="content-p">    def price(self, value):</p>
+<p class="content-p">        if value &lt; 0:</p>
+<p class="content-p">            raise ValueError(&quot;Price cannot be negative.&quot;)</p>
+<p class="content-p">        self._price = value</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def quantity(self):</p>
+<p class="content-p">        return self._quantity</p>
+<div class="spacer"></div>
+<p class="content-p">    def restock(self, amount):</p>
+<p class="content-p">        if amount &lt;= 0:</p>
+<p class="content-p">            raise ValueError(&quot;Restock amount must be positive.&quot;)</p>
+<p class="content-p">        self._quantity += amount</p>
+<div class="spacer"></div>
+<p class="content-p">    def sell(self, amount):</p>
+<p class="content-p">        if amount &gt; self._quantity:</p>
+<p class="content-p">            raise ValueError(f&quot;Only {self._quantity} units available.&quot;)</p>
+<p class="content-p">        self._quantity -= amount</p>
+<div class="spacer"></div>
+<p class="content-p">    def total_value(self):</p>
+<p class="content-p">        return self._price * self._quantity</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;{self.name}: ${self._price:.2f} x {self._quantity} = ${self.total_value():.2f}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class Inventory:</p>
+<p class="content-p">    def __init__(self):</p>
+<p class="content-p">        self._products = {}</p>
+<div class="spacer"></div>
+<p class="content-p">    def add_product(self, product):</p>
+<p class="content-p">        self._products[product.name] = product</p>
+<div class="spacer"></div>
+<p class="content-p">    def total_value(self):</p>
+<p class="content-p">        return sum(p.total_value() for p in self._products.values())</p>
+<div class="spacer"></div>
+<p class="content-p">    def low_stock(self, threshold=5):</p>
+<p class="content-p">        return [p for p in self._products.values() if p.quantity &lt;= threshold]</p>
+<div class="spacer"></div>
+<p class="content-p">    def display(self):</p>
+<p class="content-p">        print(&quot;=== Inventory ===&quot;)</p>
+<p class="content-p">        for p in self._products.values():</p>
+<p class="content-p">            print(f&quot;  {p}&quot;)</p>
+<p class="content-p">        print(f&quot;  Total value: ${self.total_value():.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">inv = Inventory()</p>
+<p class="content-p">apple = Product(&quot;Apple&quot;, 0.50, 100)</p>
+<p class="content-p">milk  = Product(&quot;Milk&quot;, 2.99, 3)</p>
+<p class="content-p">inv.add_product(apple)</p>
+<p class="content-p">inv.add_product(milk)</p>
+<p class="content-p">inv.display()</p>
+<p class="content-p">print(&quot;Low stock:&quot;, [p.name for p in inv.low_stock()])</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 13 — Polymorphism Demonstration</p>
+<div class="spacer"></div>
+<p class="content-p">class Notification:</p>
+<p class="content-p">    def send(self, message):</p>
+<p class="content-p">        raise NotImplementedError(&quot;Subclasses must implement send()&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">class EmailNotification(Notification):</p>
+<p class="content-p">    def __init__(self, email):</p>
+<p class="content-p">        self.email = email</p>
+<div class="spacer"></div>
+<p class="content-p">    def send(self, message):</p>
+<p class="content-p">        print(f&quot;[EMAIL] To: {self.email} | {message}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">class SMSNotification(Notification):</p>
+<p class="content-p">    def __init__(self, phone):</p>
+<p class="content-p">        self.phone = phone</p>
+<div class="spacer"></div>
+<p class="content-p">    def send(self, message):</p>
+<p class="content-p">        print(f&quot;[SMS] To: {self.phone} | {message}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">class PushNotification(Notification):</p>
+<p class="content-p">    def __init__(self, device_id):</p>
+<p class="content-p">        self.device_id = device_id</p>
+<div class="spacer"></div>
+<p class="content-p">    def send(self, message):</p>
+<p class="content-p">        print(f&quot;[PUSH] Device: {self.device_id} | {message}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def notify_all(notifiers, message):</p>
+<p class="content-p">    for n in notifiers:</p>
+<p class="content-p">        n.send(message)</p>
+<div class="spacer"></div>
+<p class="content-p">notifiers = [</p>
+<p class="content-p">    EmailNotification(&quot;alice@example.com&quot;),</p>
+<p class="content-p">    SMSNotification(&quot;+1-555-0123&quot;),</p>
+<p class="content-p">    PushNotification(&quot;device-abc-123&quot;),</p>
+<p class="content-p">]</p>
+<p class="content-p">notify_all(notifiers, &quot;Your order has shipped!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 14 — Name Mangling and Protected vs Private</p>
+<div class="spacer"></div>
+<p class="content-p">class Config:</p>
+<p class="content-p">    default_timeout = 30          # public class variable</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, host, port):</p>
+<p class="content-p">        self.host = host           # public</p>
+<p class="content-p">        self._port = port          # protected (convention: &quot;internal use&quot;)</p>
+<p class="content-p">        self.__secret_key = &quot;xyz&quot;  # private (name-mangled)</p>
+<div class="spacer"></div>
+<p class="content-p">    def connection_string(self):</p>
+<p class="content-p">        return f&quot;{self.host}:{self._port}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __hash_key(self):          # private method</p>
+<p class="content-p">        return hash(self.__secret_key)</p>
+<div class="spacer"></div>
+<p class="content-p">    def authenticate(self):</p>
+<p class="content-p">        return self.__hash_key() != 0</p>
+<div class="spacer"></div>
+<p class="content-p">cfg = Config(&quot;localhost&quot;, 5432)</p>
+<p class="content-p">print(cfg.host)                    # localhost  (public - fine)</p>
+<p class="content-p">print(cfg._port)                   # 5432       (works but discouraged)</p>
+<p class="content-p"># print(cfg.__secret_key)          # AttributeError!</p>
+<p class="content-p">print(cfg._Config__secret_key)     # xyz (name mangling — avoid in practice)</p>
+<p class="content-p">print(cfg.authenticate())          # True</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 15 — Putting It All Together: RPG Character</p>
+<div class="spacer"></div>
+<p class="content-p">class Character:</p>
+<p class="content-p">    def __init__(self, name, char_class, hp, attack):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self.char_class = char_class</p>
+<p class="content-p">        self._max_hp = hp</p>
+<p class="content-p">        self._hp = hp</p>
+<p class="content-p">        self._attack = attack</p>
+<p class="content-p">        self._alive = True</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def hp(self):</p>
+<p class="content-p">        return self._hp</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def is_alive(self):</p>
+<p class="content-p">        return self._alive</p>
+<div class="spacer"></div>
+<p class="content-p">    def take_damage(self, damage):</p>
+<p class="content-p">        self._hp = max(0, self._hp - damage)</p>
+<p class="content-p">        if self._hp == 0:</p>
+<p class="content-p">            self._alive = False</p>
+<div class="spacer"></div>
+<p class="content-p">    def heal(self, amount):</p>
+<p class="content-p">        if not self._alive:</p>
+<p class="content-p">            return</p>
+<p class="content-p">        self._hp = min(self._max_hp, self._hp + amount)</p>
+<div class="spacer"></div>
+<p class="content-p">    def attack_target(self, target):</p>
+<p class="content-p">        dmg = self._attack</p>
+<p class="content-p">        target.take_damage(dmg)</p>
+<p class="content-p">        status = &quot;defeated!&quot; if not target.is_alive else f&quot;has {target.hp} HP left.&quot;</p>
+<p class="content-p">        print(f&quot;{self.name} attacks {target.name} for {dmg} damage. {target.name} {status}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        status = &quot;ALIVE&quot; if self._alive else &quot;DEAD&quot;</p>
+<p class="content-p">        return f&quot;{self.name} ({self.char_class}) — HP: {self._hp}/{self._max_hp} [{status}]&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">class Warrior(Character):</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        super().__init__(name, &quot;Warrior&quot;, hp=120, attack=15)</p>
+<div class="spacer"></div>
+<p class="content-p">    def shield_bash(self, target):</p>
+<p class="content-p">        target.take_damage(self._attack * 2)</p>
+<p class="content-p">        print(f&quot;{self.name} SHIELD BASHES {target.name} for {self._attack * 2} damage!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">class Mage(Character):</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        super().__init__(name, &quot;Mage&quot;, hp=70, attack=30)</p>
+<p class="content-p">        self.__mana = 100</p>
+<div class="spacer"></div>
+<p class="content-p">    def cast_spell(self, target):</p>
+<p class="content-p">        if self.__mana &lt; 20:</p>
+<p class="content-p">            print(f&quot;{self.name} has no mana!&quot;)</p>
+<p class="content-p">            return</p>
+<p class="content-p">        self.__mana -= 20</p>
+<p class="content-p">        dmg = self._attack * 2</p>
+<p class="content-p">        target.take_damage(dmg)</p>
+<p class="content-p">        print(f&quot;{self.name} casts FIREBALL on {target.name} for {dmg} damage! (Mana: {self.__mana})&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">hero   = Warrior(&quot;Thorin&quot;)</p>
+<p class="content-p">villain = Mage(&quot;Zara&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">hero.attack_target(villain)</p>
+<p class="content-p">villain.cast_spell(hero)</p>
+<p class="content-p">hero.shield_bash(villain)</p>
+<p class="content-p">print(hero)</p>
+<p class="content-p">print(villain)</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">Below are 15 coding problems for Day 10. Each builds OOP skills</p>
+<p class="content-p">progressively. Platform links are given where appropriate.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 1 — Basic Class Definition</p>
+<p class="content-p">Create a class Rectangle with width and height. Add:</p>
+<p class="content-p">  • area()     → width * height</p>
+<p class="content-p">  • perimeter()→ 2 * (width + height)</p>
+<p class="content-p">  • is_square()→ True if width == height</p>
+<p class="content-p">  • __str__    → &quot;Rectangle(4x6)&quot;</p>
+<p class="content-p">Test with several instances.</p>
+<p class="content-p">[HackerRank: Classes and Objects]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 2 — Person Class</p>
+<p class="content-p">Create a Person class with name, age, email. Add:</p>
+<p class="content-p">  • greet() → &quot;Hi, I&#x27;m Alice and I&#x27;m 30 years old.&quot;</p>
+<p class="content-p">  • is_adult() → True if age &gt;= 18</p>
+<p class="content-p">  • birthday() → increments age by 1, prints congratulations</p>
+<p class="content-p">  • __str__ and __repr__</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 3 — Circle Class with Class Variable</p>
+<p class="content-p">Create a Circle class. Use math.pi.</p>
+<p class="content-p">  • Class variable: all_circles = [] — track every instance created</p>
+<p class="content-p">  • area() and circumference()</p>
+<p class="content-p">  • Class method: total_area() — sum of areas of all circles</p>
+<p class="content-p">  • __str__ → &quot;Circle(r=5.0)&quot;</p>
+<p class="content-p">[LeetCode: Design-related easy problems]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 4 — BankAccount Revisited</p>
+<p class="content-p">Extend the BankAccount class:</p>
+<p class="content-p">  • Minimum balance of $100 (raise ValueError if withdrawal would go below)</p>
+<p class="content-p">  • Interest calculation: apply_interest(rate) adds rate% to balance</p>
+<p class="content-p">  • Transfer method: transfer(amount, target_account)</p>
+<p class="content-p">  • Full transaction history with timestamps (use datetime.now())</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 5 — Animal Hierarchy</p>
+<p class="content-p">Create this hierarchy:</p>
+<p class="content-p">    Animal (name, sound)</p>
+<p class="content-p">    ├── Dog  (breed)</p>
+<p class="content-p">    ├── Cat  (indoor=True)</p>
+<p class="content-p">    └── Bird (can_fly=True)</p>
+<div class="spacer"></div>
+<p class="content-p">Each subclass overrides speak() appropriately.</p>
+<p class="content-p">Add a make_sounds(animals) function that calls speak() on each.</p>
+<p class="content-p">Demonstrate polymorphism with a mixed list.</p>
+<p class="content-p">[HackerRank: Inheritance]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 6 — Stack Class</p>
+<p class="content-p">Implement a Stack using a list internally:</p>
+<p class="content-p">  • push(item), pop(), peek(), is_empty(), size()</p>
+<p class="content-p">  • __str__ shows items from bottom to top</p>
+<p class="content-p">  • Raise IndexError with helpful messages on pop/peek of empty stack</p>
+<p class="content-p">  • Add a method: to_list() returns copy of internal list</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 7 — Queue Class</p>
+<p class="content-p">Implement a Queue:</p>
+<p class="content-p">  • enqueue(item) — add to back</p>
+<p class="content-p">  • dequeue()     — remove from front (raise IndexError if empty)</p>
+<p class="content-p">  • front()       — peek at front item</p>
+<p class="content-p">  • is_empty(), size()</p>
+<p class="content-p">  • __str__ → &quot;Queue[front → 1, 2, 3 ← back]&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 8 — Student and Classroom</p>
+<p class="content-p">Create Student(name, grades=[]) and Classroom(name, teacher) classes.</p>
+<p class="content-p">Classroom methods:</p>
+<p class="content-p">  • add_student(student)</p>
+<p class="content-p">  • class_average() — average of all students&#x27; grade averages</p>
+<p class="content-p">  • top_student()   — returns Student with highest average</p>
+<p class="content-p">  • failing_students() — students with average &lt; 60</p>
+<p class="content-p">  • display_roster()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 9 — Linked List Node</p>
+<p class="content-p">Create a Node class (data, next=None) and a SimpleLinkedList class:</p>
+<p class="content-p">  • append(data)   — add node to end</p>
+<p class="content-p">  • prepend(data)  — add node to start</p>
+<p class="content-p">  • delete(data)   — remove first node with matching data</p>
+<p class="content-p">  • display()      — prints: 1 -&gt; 2 -&gt; 3 -&gt; None</p>
+<p class="content-p">  • length()</p>
+<p class="content-p">[LeetCode: Linked List easy problems use this pattern]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 10 — Fraction Class</p>
+<p class="content-p">Create a Fraction class that represents a/b:</p>
+<p class="content-p">  • Simplify on creation using math.gcd</p>
+<p class="content-p">  • __str__ → &quot;3/4&quot;</p>
+<p class="content-p">  • __add__, __sub__, __mul__, __truediv__ — arithmetic operators</p>
+<p class="content-p">  • __eq__, __lt__ — comparison operators</p>
+<p class="content-p">  • to_float() method</p>
+<div class="spacer"></div>
+<p class="content-p">Example:</p>
+<p class="content-p">  f1 = Fraction(1, 2)</p>
+<p class="content-p">  f2 = Fraction(1, 3)</p>
+<p class="content-p">  print(f1 + f2)   # 5/6</p>
+<p class="content-p">  print(f1 * f2)   # 1/6</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 11 — Employee Payroll</p>
+<p class="content-p">Create an Employee base class and subclasses:</p>
+<p class="content-p">  • HourlyEmployee(hours_worked, hourly_rate) — pay = hours * rate</p>
+<p class="content-p">    If hours &gt; 40, overtime is 1.5x for extra hours</p>
+<p class="content-p">  • SalariedEmployee(annual_salary) — monthly pay = salary/12</p>
+<p class="content-p">  • CommissionEmployee(base, sales, rate) — pay = base + sales*rate</p>
+<div class="spacer"></div>
+<p class="content-p">Add a process_payroll(employees) function that prints a pay stub for each.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 12 — Simple Calculator Class</p>
+<p class="content-p">Create an OOP calculator:</p>
+<p class="content-p">  • Stores history of all operations</p>
+<p class="content-p">  • Methods: add, subtract, multiply, divide, power, sqrt</p>
+<p class="content-p">  • history() — returns list of all operations as strings like &quot;5 + 3 = 8&quot;</p>
+<p class="content-p">  • clear_history()</p>
+<p class="content-p">  • last_result property</p>
+<p class="content-p">  • Handles division by zero gracefully</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 13 — Playing Card and Deck</p>
+<p class="content-p">Create Card(suit, value) and Deck() classes:</p>
+<p class="content-p">  • Card.__str__ → &quot;Ace of Spades&quot;</p>
+<p class="content-p">  • Deck initializes with all 52 cards</p>
+<p class="content-p">  • shuffle() — randomly shuffles deck (use random.shuffle)</p>
+<p class="content-p">  • deal(n=1) — returns n cards from top</p>
+<p class="content-p">  • cards_remaining — property</p>
+<p class="content-p">  • reset() — restores full 52-card deck</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 14 — Matrix Class</p>
+<p class="content-p">Create a Matrix class for 2D matrix operations:</p>
+<p class="content-p">  • __init__(rows) — accepts list of lists</p>
+<p class="content-p">  • __str__ — pretty-prints the matrix</p>
+<p class="content-p">  • __add__ — matrix addition (raise ValueError if dimensions differ)</p>
+<p class="content-p">  • __mul__ — matrix multiplication</p>
+<p class="content-p">  • transpose() — returns new transposed Matrix</p>
+<p class="content-p">  • determinant() — for 2x2 only: ad - bc</p>
+<p class="content-p">  • dimensions property → (rows, cols)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 15 — Design Pattern: Observer (Beginner Version)</p>
+<p class="content-p">Implement a simple event system:</p>
+<p class="content-p">  • EventEmitter class with:</p>
+<p class="content-p">    - on(event_name, callback) — register a listener</p>
+<p class="content-p">    - emit(event_name, data)   — call all listeners for that event</p>
+<p class="content-p">    - off(event_name, callback)— remove a listener</p>
+<div class="spacer"></div>
+<p class="content-p">Example use:</p>
+<p class="content-p">  emitter = EventEmitter()</p>
+<p class="content-p">  def on_login(user): print(f&quot;User logged in: {user}&quot;)</p>
+<p class="content-p">  emitter.on(&quot;login&quot;, on_login)</p>
+<p class="content-p">  emitter.emit(&quot;login&quot;, &quot;Alice&quot;)  # User logged in: Alice</p>
+<div class="spacer"></div>
+<p class="content-p">[Bonus: This pattern is widely used in JavaScript/Node.js too!]</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">MINI PROJECT: &quot;Library Book Manager&quot;</p>
+<p class="content-p">======================================</p>
+<p class="content-p">Build a fully functional library management system using OOP.</p>
+<div class="spacer"></div>
+<p class="content-p">--- book.py ---</p>
+<div class="spacer"></div>
+<p class="content-p">from datetime import datetime, timedelta</p>
+<div class="spacer"></div>
+<p class="content-p">class Book:</p>
+<p class="content-p">    &quot;&quot;&quot;Represents a single book in the library.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, title, author, isbn, copies=1):</p>
+<p class="content-p">        self.title   = title</p>
+<p class="content-p">        self.author  = author</p>
+<p class="content-p">        self.isbn    = isbn</p>
+<p class="content-p">        self._total_copies    = copies</p>
+<p class="content-p">        self._available_copies = copies</p>
+<p class="content-p">        self._checkout_log = []   # list of (borrower, checkout_date, return_date|None)</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def available(self):</p>
+<p class="content-p">        return self._available_copies &gt; 0</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def available_copies(self):</p>
+<p class="content-p">        return self._available_copies</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def total_copies(self):</p>
+<p class="content-p">        return self._total_copies</p>
+<div class="spacer"></div>
+<p class="content-p">    def checkout(self, borrower):</p>
+<p class="content-p">        if not self.available:</p>
+<p class="content-p">            raise ValueError(f&quot;&#x27;{self.title}&#x27; has no available copies.&quot;)</p>
+<p class="content-p">        self._available_copies -= 1</p>
+<p class="content-p">        self._checkout_log.append({</p>
+<p class="content-p">            &quot;borrower&quot;: borrower,</p>
+<p class="content-p">            &quot;checkout&quot;: datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;),</p>
+<p class="content-p">            &quot;due&quot;:      (datetime.now() + timedelta(days=14)).strftime(&quot;%Y-%m-%d&quot;),</p>
+<p class="content-p">            &quot;returned&quot;: None</p>
+<p class="content-p">        })</p>
+<div class="spacer"></div>
+<p class="content-p">    def return_book(self, borrower):</p>
+<p class="content-p">        for record in reversed(self._checkout_log):</p>
+<p class="content-p">            if record[&quot;borrower&quot;] == borrower and record[&quot;returned&quot;] is None:</p>
+<p class="content-p">                record[&quot;returned&quot;] = datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;)</p>
+<p class="content-p">                self._available_copies += 1</p>
+<p class="content-p">                return True</p>
+<p class="content-p">        raise ValueError(f&quot;{borrower} does not have &#x27;{self.title}&#x27; checked out.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def checkout_history(self):</p>
+<p class="content-p">        if not self._checkout_log:</p>
+<p class="content-p">            print(&quot;  No checkout history.&quot;)</p>
+<p class="content-p">            return</p>
+<p class="content-p">        for r in self._checkout_log:</p>
+<p class="content-p">            returned = r[&quot;returned&quot;] if r[&quot;returned&quot;] else &quot;NOT RETURNED&quot;</p>
+<p class="content-p">            print(f&quot;  {r[&#x27;borrower&#x27;]:20s} | Out: {r[&#x27;checkout&#x27;]} | &quot;</p>
+<p class="content-p">                  f&quot;Due: {r[&#x27;due&#x27;]} | Returned: {returned}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        status = f&quot;{self._available_copies}/{self._total_copies} available&quot;</p>
+<p class="content-p">        return f&quot;[{self.isbn}] &#x27;{self.title}&#x27; by {self.author} — {status}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __repr__(self):</p>
+<p class="content-p">        return f&quot;Book(title={self.title!r}, author={self.author!r}, isbn={self.isbn!r})&quot;</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--- library.py ---</p>
+<div class="spacer"></div>
+<p class="content-p">from book import Book</p>
+<div class="spacer"></div>
+<p class="content-p">class Library:</p>
+<p class="content-p">    &quot;&quot;&quot;Manages a collection of books.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self._books = {}    # isbn → Book</p>
+<p class="content-p">        self._members = set()</p>
+<div class="spacer"></div>
+<p class="content-p">    # ── Member Management ────────────────────────────────────────────</p>
+<p class="content-p">    def register_member(self, name):</p>
+<p class="content-p">        self._members.add(name)</p>
+<p class="content-p">        print(f&quot;Member &#x27;{name}&#x27; registered successfully.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def is_member(self, name):</p>
+<p class="content-p">        return name in self._members</p>
+<div class="spacer"></div>
+<p class="content-p">    # ── Collection Management ─────────────────────────────────────────</p>
+<p class="content-p">    def add_book(self, book):</p>
+<p class="content-p">        if book.isbn in self._books:</p>
+<p class="content-p">            print(f&quot;ISBN {book.isbn} already in system — updating copy count.&quot;)</p>
+<p class="content-p">        self._books[book.isbn] = book</p>
+<p class="content-p">        print(f&quot;Added: {book}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def remove_book(self, isbn):</p>
+<p class="content-p">        if isbn not in self._books:</p>
+<p class="content-p">            raise KeyError(f&quot;No book with ISBN {isbn}.&quot;)</p>
+<p class="content-p">        removed = self._books.pop(isbn)</p>
+<p class="content-p">        print(f&quot;Removed: {removed}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # ── Search ───────────────────────────────────────────────────────</p>
+<p class="content-p">    def search(self, query, field=&quot;title&quot;):</p>
+<p class="content-p">        &quot;&quot;&quot;Search by &#x27;title&#x27;, &#x27;author&#x27;, or &#x27;isbn&#x27;.&quot;&quot;&quot;</p>
+<p class="content-p">        query = query.lower()</p>
+<p class="content-p">        results = []</p>
+<p class="content-p">        for book in self._books.values():</p>
+<p class="content-p">            target = getattr(book, field, &quot;&quot;).lower()</p>
+<p class="content-p">            if query in target:</p>
+<p class="content-p">                results.append(book)</p>
+<p class="content-p">        return results</p>
+<div class="spacer"></div>
+<p class="content-p">    def find_by_isbn(self, isbn):</p>
+<p class="content-p">        return self._books.get(isbn)</p>
+<div class="spacer"></div>
+<p class="content-p">    # ── Checkout &amp; Return ────────────────────────────────────────────</p>
+<p class="content-p">    def checkout_book(self, isbn, member_name):</p>
+<p class="content-p">        if not self.is_member(member_name):</p>
+<p class="content-p">            raise PermissionError(f&quot;&#x27;{member_name}&#x27; is not a registered member.&quot;)</p>
+<p class="content-p">        book = self.find_by_isbn(isbn)</p>
+<p class="content-p">        if book is None:</p>
+<p class="content-p">            raise KeyError(f&quot;No book with ISBN {isbn}.&quot;)</p>
+<p class="content-p">        book.checkout(member_name)</p>
+<p class="content-p">        print(f&quot;&#x27;{member_name}&#x27; checked out &#x27;{book.title}&#x27;. &quot;</p>
+<p class="content-p">              f&quot;Due: {book._checkout_log[-1][&#x27;due&#x27;]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def return_book(self, isbn, member_name):</p>
+<p class="content-p">        book = self.find_by_isbn(isbn)</p>
+<p class="content-p">        if book is None:</p>
+<p class="content-p">            raise KeyError(f&quot;No book with ISBN {isbn}.&quot;)</p>
+<p class="content-p">        book.return_book(member_name)</p>
+<p class="content-p">        print(f&quot;&#x27;{member_name}&#x27; returned &#x27;{book.title}&#x27;. Thank you!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # ── Display ──────────────────────────────────────────────────────</p>
+<p class="content-p">    def display_catalog(self, available_only=False):</p>
+<p class="content-p">        print(f&quot;\n{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">        print(f&quot;  {self.name} — Book Catalog&quot;)</p>
+<p class="content-p">        print(f&quot;{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">        books = self._books.values()</p>
+<p class="content-p">        if available_only:</p>
+<p class="content-p">            books = [b for b in books if b.available]</p>
+<p class="content-p">        if not books:</p>
+<p class="content-p">            print(&quot;  No books found.&quot;)</p>
+<p class="content-p">        for book in sorted(books, key=lambda b: b.title):</p>
+<p class="content-p">            print(f&quot;  {book}&quot;)</p>
+<p class="content-p">        print(f&quot;{&#x27;=&#x27;*55}&quot;)</p>
+<p class="content-p">        print(f&quot;  Total titles: {len(self._books)}&quot;)</p>
+<p class="content-p">        print(f&quot;  Members: {len(self._members)}&quot;)</p>
+<p class="content-p">        print(f&quot;{&#x27;=&#x27;*55}\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def available_books(self):</p>
+<p class="content-p">        return [b for b in self._books.values() if b.available]</p>
+<div class="spacer"></div>
+<p class="content-p">    def overdue_books(self):</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        (Simplified: returns all currently checked-out records.)</p>
+<p class="content-p">        In a full system you&#x27;d compare due dates with today.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        from datetime import datetime</p>
+<p class="content-p">        today = datetime.now().strftime(&quot;%Y-%m-%d&quot;)</p>
+<p class="content-p">        overdue = []</p>
+<p class="content-p">        for book in self._books.values():</p>
+<p class="content-p">            for record in book._checkout_log:</p>
+<p class="content-p">                if record[&quot;returned&quot;] is None and record[&quot;due&quot;] &lt; today:</p>
+<p class="content-p">                    overdue.append((book, record))</p>
+<p class="content-p">        return overdue</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return (f&quot;Library(&#x27;{self.name}&#x27;, &quot;</p>
+<p class="content-p">                f&quot;{len(self._books)} books, &quot;</p>
+<p class="content-p">                f&quot;{len(self._members)} members)&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--- main.py ---</p>
+<div class="spacer"></div>
+<p class="content-p">from library import Library</p>
+<p class="content-p">from book import Book</p>
+<div class="spacer"></div>
+<p class="content-p">def main():</p>
+<p class="content-p">    # Set up library</p>
+<p class="content-p">    lib = Library(&quot;City Central Library&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Register members</p>
+<p class="content-p">    lib.register_member(&quot;Alice&quot;)</p>
+<p class="content-p">    lib.register_member(&quot;Bob&quot;)</p>
+<p class="content-p">    lib.register_member(&quot;Carol&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Add books</p>
+<p class="content-p">    lib.add_book(Book(&quot;Python Crash Course&quot;,    &quot;Eric Matthes&quot;,  &quot;978-1593279288&quot;, copies=3))</p>
+<p class="content-p">    lib.add_book(Book(&quot;Fluent Python&quot;,          &quot;Luciano Ramalho&quot;,&quot;978-1492056355&quot;, copies=2))</p>
+<p class="content-p">    lib.add_book(Book(&quot;Clean Code&quot;,             &quot;Robert Martin&quot;, &quot;978-0132350884&quot;, copies=1))</p>
+<p class="content-p">    lib.add_book(Book(&quot;The Pragmatic Programmer&quot;,&quot;Hunt &amp; Thomas&quot;, &quot;978-0201616224&quot;, copies=2))</p>
+<p class="content-p">    lib.add_book(Book(&quot;Automate the Boring Stuff&quot;,&quot;Al Sweigart&quot;,  &quot;978-1593279929&quot;, copies=4))</p>
+<div class="spacer"></div>
+<p class="content-p">    # Display catalog</p>
+<p class="content-p">    lib.display_catalog()</p>
+<div class="spacer"></div>
+<p class="content-p">    # Search</p>
+<p class="content-p">    print(&quot;=== Search: &#x27;python&#x27; ===&quot;)</p>
+<p class="content-p">    results = lib.search(&quot;python&quot;, field=&quot;title&quot;)</p>
+<p class="content-p">    for r in results:</p>
+<p class="content-p">        print(f&quot;  Found: {r}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Checkout</p>
+<p class="content-p">    print(&quot;\n=== Checkouts ===&quot;)</p>
+<p class="content-p">    lib.checkout_book(&quot;978-1593279288&quot;, &quot;Alice&quot;)</p>
+<p class="content-p">    lib.checkout_book(&quot;978-1593279288&quot;, &quot;Bob&quot;)</p>
+<p class="content-p">    lib.checkout_book(&quot;978-0132350884&quot;, &quot;Carol&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Try to checkout unavailable book</p>
+<p class="content-p">    print(&quot;\n=== Unavailable Book Test ===&quot;)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        lib.checkout_book(&quot;978-0132350884&quot;, &quot;Alice&quot;)  # Only 1 copy, already out</p>
+<p class="content-p">    except ValueError as e:</p>
+<p class="content-p">        print(f&quot;Error: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Return</p>
+<p class="content-p">    print(&quot;\n=== Returns ===&quot;)</p>
+<p class="content-p">    lib.return_book(&quot;978-1593279288&quot;, &quot;Alice&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Display updated catalog</p>
+<p class="content-p">    lib.display_catalog(available_only=True)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Book history</p>
+<p class="content-p">    print(&quot;=== Checkout History: Python Crash Course ===&quot;)</p>
+<p class="content-p">    python_book = lib.find_by_isbn(&quot;978-1593279288&quot;)</p>
+<p class="content-p">    python_book.checkout_history()</p>
+<div class="spacer"></div>
+<p class="content-p">    # Non-member attempt</p>
+<p class="content-p">    print(&quot;\n=== Non-member test ===&quot;)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        lib.checkout_book(&quot;978-1593279929&quot;, &quot;Dave&quot;)</p>
+<p class="content-p">    except PermissionError as e:</p>
+<p class="content-p">        print(f&quot;Access denied: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">    main()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--- Expected Output (abbreviated) ---</p>
+<div class="spacer"></div>
+<p class="content-p">Member &#x27;Alice&#x27; registered successfully.</p>
+<p class="content-p">Member &#x27;Bob&#x27; registered successfully.</p>
+<p class="content-p">Member &#x27;Carol&#x27; registered successfully.</p>
+<p class="content-p">Added: [978-1593279288] &#x27;Python Crash Course&#x27; by Eric Matthes — 3/3 available</p>
+<p class="content-p">...</p>
+<div class="spacer"></div>
+<p class="content-p">=======================================================</p>
+<p class="content-p">  City Central Library — Book Catalog</p>
+<p class="content-p">=======================================================</p>
+<p class="content-p">  [978-1492056355] &#x27;Fluent Python&#x27; by Luciano Ramalho — 2/2 available</p>
+<p class="content-p">  [978-0132350884] &#x27;Clean Code&#x27; by Robert Martin — 1/1 available</p>
+<p class="content-p">  ...</p>
+<div class="spacer"></div>
+<p class="content-p">=== Search: &#x27;python&#x27; ===</p>
+<p class="content-p">  Found: [978-1593279288] &#x27;Python Crash Course&#x27; ...</p>
+<p class="content-p">  Found: [978-1593279929] &#x27;Automate the Boring Stuff&#x27; ...</p>
+<div class="spacer"></div>
+<p class="content-p">=== Checkouts ===</p>
+<p class="content-p">&#x27;Alice&#x27; checked out &#x27;Python Crash Course&#x27;. Due: 2024-XX-XX</p>
+<p class="content-p">&#x27;Bob&#x27; checked out &#x27;Python Crash Course&#x27;. Due: 2024-XX-XX</p>
+<p class="content-p">&#x27;Carol&#x27; checked out &#x27;Clean Code&#x27;. Due: 2024-XX-XX</p>
+<div class="spacer"></div>
+<p class="content-p">=== Unavailable Book Test ===</p>
+<p class="content-p">Error: &#x27;Clean Code&#x27; has no available copies.</p>
+<div class="spacer"></div>
+<p class="content-p">=== Returns ===</p>
+<p class="content-p">&#x27;Alice&#x27; returned &#x27;Python Crash Course&#x27;. Thank you!</p>
+<div class="spacer"></div>
+<p class="content-p">--- Extension Challenges ---</p>
+<ol class="content-list numbered">
+<li>Add a fine system: $0.25/day overdue, charge_fines(member) method</li>
+<li>Save library state to JSON file, load on startup</li>
+<li>Add a Librarian class that wraps Library with admin-only methods</li>
+<li>Implement a reservation system: if all copies checked out, join a queue</li>
+<li>Add search by publication year (add year to Book constructor)</li>
+</ol>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">=== DAYS 1–9 COMPREHENSIVE RECAP ===</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1 — Setup &amp; Basics</p>
+<p class="content-p">  • Variables and assignment: name = &quot;Alice&quot;, age = 30, pi = 3.14</p>
+<p class="content-p">  • Data types: int, float, str, bool, NoneType</p>
+<p class="content-p">  • print(), input(), type(), int(), float(), str() conversions</p>
+<p class="content-p">  • Comments: # single line,  &quot;&quot;&quot;docstring&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">Day 2 — Control Flow</p>
+<p class="content-p">  • if / elif / else — indentation matters</p>
+<p class="content-p">  • Comparison: ==, !=, &lt;, &gt;, &lt;=, &gt;=</p>
+<p class="content-p">  • Logical: and, or, not</p>
+<p class="content-p">  • while loops with break and continue</p>
+<div class="spacer"></div>
+<p class="content-p">Day 3 — Functions</p>
+<p class="content-p">  • def, parameters, return, default arguments</p>
+<p class="content-p">  • Scope (local vs global), <em>args, </em>*kwargs</p>
+<p class="content-p">  • Lambda: square = lambda x: x**2</p>
+<p class="content-p">  • Recursion basics</p>
+<div class="spacer"></div>
+<p class="content-p">Day 4 — Lists &amp; Tuples</p>
+<p class="content-p">  • list: mutable, ordered — append, extend, remove, pop, sort</p>
+<p class="content-p">  • List comprehension: [x**2 for x in range(10) if x % 2 == 0]</p>
+<p class="content-p">  • Tuple: immutable, packing/unpacking, named tuple</p>
+<p class="content-p">  • Slicing: lst[1:4:2]</p>
+<div class="spacer"></div>
+<p class="content-p">Day 5 — Modules &amp; Libraries</p>
+<p class="content-p">  • import math, random, datetime, os</p>
+<p class="content-p">  • from module import function, import as alias</p>
+<p class="content-p">  • Creating your own module</p>
+<p class="content-p">  • pip install, virtual environments</p>
+<div class="spacer"></div>
+<p class="content-p">Day 6 — Dictionaries &amp; Sets</p>
+<p class="content-p">  • dict: key-value pairs, creation, access, update, delete</p>
+<p class="content-p">  • Methods: keys(), values(), items(), get(), setdefault(), update()</p>
+<p class="content-p">  • dict comprehension: {k: v for k, v in pairs}</p>
+<p class="content-p">  • set: unordered unique items, union |, intersection &amp;, difference -</p>
+<p class="content-p">  • frozenset (immutable set)</p>
+<div class="spacer"></div>
+<p class="content-p">Day 7 — Strings Deep Dive</p>
+<p class="content-p">  • Immutability, indexing, slicing</p>
+<p class="content-p">  • Methods: upper/lower, strip, split, join, replace, find, count</p>
+<p class="content-p">  • Formatting: %, .format(), f-strings (preferred)</p>
+<p class="content-p">  • raw strings: r&quot;C:\new\file&quot;, multiline: &quot;&quot;&quot;...&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">Day 8 — File Handling</p>
+<p class="content-p">  • open(file, mode) with modes: r, w, a, rb, x</p>
+<p class="content-p">  • Always use with statement — auto-closes file</p>
+<p class="content-p">  • read(), readline(), readlines() for reading</p>
+<p class="content-p">  • write(), writelines() for writing</p>
+<p class="content-p">  • csv module: csv.reader(), csv.writer(), csv.DictReader()</p>
+<p class="content-p">  • os.path.exists(), os.path.join(), os.path.basename()</p>
+<div class="spacer"></div>
+<p class="content-p">Day 9 — Exception Handling</p>
+<p class="content-p">  • try / except ExceptionType / else / finally</p>
+<p class="content-p">  • Multiple except blocks — most specific first</p>
+<p class="content-p">  • raise — re-raise or raise new exceptions</p>
+<p class="content-p">  • Custom exceptions: class MyError(Exception): pass</p>
+<p class="content-p">  • Common: ValueError, TypeError, IndexError, KeyError, FileNotFoundError</p>
+<p class="content-p">  • Good practice: never catch bare except:, always be specific</p>
+<div class="spacer"></div>
+<p class="content-p">Day 10 — OOP I</p>
+<p class="content-p">  • class, def __init__(self, ...), self</p>
+<p class="content-p">  • Instance variables vs class variables</p>
+<p class="content-p">  • __str__ (human-readable), __repr__ (developer-readable)</p>
+<p class="content-p">  • Inheritance: class Child(Parent):</p>
+<p class="content-p">  • super().__init__() — call parent constructor</p>
+<p class="content-p">  • Method overriding</p>
+<p class="content-p">  • Encapsulation: _protected, __private (name mangling)</p>
+<p class="content-p">  • Properties: @property, @x.setter</p>
+<div class="spacer"></div>
+<p class="content-p">Quick Reference: Python Naming Conventions</p>
+<p class="content-p">  • Variables/functions: snake_case</p>
+<p class="content-p">  • Classes: PascalCase</p>
+<p class="content-p">  • Constants: UPPER_SNAKE_CASE</p>
+<p class="content-p">  • Private methods/attributes: _single or __double underscore</p>
+<p class="content-p">  • Module names: lowercase, short</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">WATCH OUT! — Common OOP Mistakes and How to Fix Them</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 1 — Mutable Default Argument in __init__</p>
+<div class="spacer"></div>
+<p class="content-p"># WRONG: all instances share the same list!</p>
+<p class="content-p">class Student:</p>
+<p class="content-p">    def __init__(self, name, grades=[]):   # BUG!</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self.grades = grades</p>
+<div class="spacer"></div>
+<p class="content-p">s1 = Student(&quot;Alice&quot;)</p>
+<p class="content-p">s2 = Student(&quot;Bob&quot;)</p>
+<p class="content-p">s1.grades.append(90)</p>
+<p class="content-p">print(s2.grades)   # [90] — Bob has Alice&#x27;s grade! Bug!</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT: use None, create new list inside __init__</p>
+<p class="content-p">class Student:</p>
+<p class="content-p">    def __init__(self, name, grades=None):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self.grades = grades if grades is not None else []</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 2 — Forgetting self</p>
+<div class="spacer"></div>
+<p class="content-p">class Circle:</p>
+<p class="content-p">    def __init__(self, radius):</p>
+<p class="content-p">        radius = radius   # BUG: sets local var, not self.radius</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        import math</p>
+<p class="content-p">        return math.pi <em> radius </em>* 2   # NameError: &#x27;radius&#x27; not defined</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT:</p>
+<p class="content-p">class Circle:</p>
+<p class="content-p">    def __init__(self, radius):</p>
+<p class="content-p">        self.radius = radius   # assign to instance attribute</p>
+<div class="spacer"></div>
+<p class="content-p">    def area(self):</p>
+<p class="content-p">        import math</p>
+<p class="content-p">        return math.pi <em> self.radius </em>* 2</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 3 — Class Variable Shared Across Instances</p>
+<div class="spacer"></div>
+<p class="content-p">class Dog:</p>
+<p class="content-p">    tricks = []   # shared by ALL Dog instances</p>
+<div class="spacer"></div>
+<p class="content-p">    def learn_trick(self, trick):</p>
+<p class="content-p">        self.tricks.append(trick)   # modifies the CLASS list!</p>
+<div class="spacer"></div>
+<p class="content-p">d1 = Dog()</p>
+<p class="content-p">d2 = Dog()</p>
+<p class="content-p">d1.learn_trick(&quot;sit&quot;)</p>
+<p class="content-p">print(d2.tricks)   # [&#x27;sit&#x27;] — Bug! d2 knows d1&#x27;s trick</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT: use instance variable</p>
+<p class="content-p">class Dog:</p>
+<p class="content-p">    def __init__(self):</p>
+<p class="content-p">        self.tricks = []   # each dog has its own list</p>
+<div class="spacer"></div>
+<p class="content-p">    def learn_trick(self, trick):</p>
+<p class="content-p">        self.tricks.append(trick)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 4 — Not Calling super().__init__()</p>
+<div class="spacer"></div>
+<p class="content-p">class Animal:</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        self.name = name</p>
+<div class="spacer"></div>
+<p class="content-p">class Dog(Animal):</p>
+<p class="content-p">    def __init__(self, name, breed):</p>
+<p class="content-p">        # BUG: forgot super().__init__(name)</p>
+<p class="content-p">        self.breed = breed</p>
+<div class="spacer"></div>
+<p class="content-p">d = Dog(&quot;Rex&quot;, &quot;Labrador&quot;)</p>
+<p class="content-p">print(d.name)   # AttributeError: &#x27;Dog&#x27; object has no attribute &#x27;name&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT:</p>
+<p class="content-p">class Dog(Animal):</p>
+<p class="content-p">    def __init__(self, name, breed):</p>
+<p class="content-p">        super().__init__(name)   # always call parent init first</p>
+<p class="content-p">        self.breed = breed</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 5 — Comparing Objects with == Without __eq__</p>
+<div class="spacer"></div>
+<p class="content-p">class Point:</p>
+<p class="content-p">    def __init__(self, x, y):</p>
+<p class="content-p">        self.x = x</p>
+<p class="content-p">        self.y = y</p>
+<div class="spacer"></div>
+<p class="content-p">p1 = Point(1, 2)</p>
+<p class="content-p">p2 = Point(1, 2)</p>
+<p class="content-p">print(p1 == p2)   # False! Compares memory addresses by default</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT: define __eq__</p>
+<p class="content-p">class Point:</p>
+<p class="content-p">    def __init__(self, x, y):</p>
+<p class="content-p">        self.x = x</p>
+<p class="content-p">        self.y = y</p>
+<div class="spacer"></div>
+<p class="content-p">    def __eq__(self, other):</p>
+<p class="content-p">        if not isinstance(other, Point):</p>
+<p class="content-p">            return NotImplemented</p>
+<p class="content-p">        return self.x == other.x and self.y == other.y</p>
+<div class="spacer"></div>
+<p class="content-p">p1 = Point(1, 2)</p>
+<p class="content-p">p2 = Point(1, 2)</p>
+<p class="content-p">print(p1 == p2)   # True</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 6 — Accessing Private Attributes from Outside</p>
+<div class="spacer"></div>
+<p class="content-p">class Person:</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        self.__name = name</p>
+<div class="spacer"></div>
+<p class="content-p">p = Person(&quot;Alice&quot;)</p>
+<p class="content-p"># print(p.__name)          # AttributeError</p>
+<p class="content-p">print(p._Person__name)     # Works via name mangling, but DON&#x27;T do this!</p>
+<p class="content-p"># Solution: provide a public method or property:</p>
+<div class="spacer"></div>
+<p class="content-p">class Person:</p>
+<p class="content-p">    def __init__(self, name):</p>
+<p class="content-p">        self.__name = name</p>
+<div class="spacer"></div>
+<p class="content-p">    @property</p>
+<p class="content-p">    def name(self):</p>
+<p class="content-p">        return self.__name</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 7 — isinstance() vs type() for Type Checking</p>
+<div class="spacer"></div>
+<p class="content-p">class Animal: pass</p>
+<p class="content-p">class Dog(Animal): pass</p>
+<div class="spacer"></div>
+<p class="content-p">d = Dog()</p>
+<div class="spacer"></div>
+<p class="content-p">print(type(d) == Animal)      # False — exact type check</p>
+<p class="content-p">print(isinstance(d, Animal))  # True  — checks inheritance too!</p>
+<div class="spacer"></div>
+<p class="content-p"># Always prefer isinstance() for flexibility with inheritance.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 8 — Infinite Recursion in __str__ with print</p>
+<div class="spacer"></div>
+<p class="content-p">class Node:</p>
+<p class="content-p">    def __init__(self, val):</p>
+<p class="content-p">        self.val = val</p>
+<p class="content-p">        self.next = None</p>
+<div class="spacer"></div>
+<p class="content-p">    def __str__(self):</p>
+<p class="content-p">        return f&quot;Node({self.val}) -&gt; {self.next}&quot;   # OK if next is None</p>
+<p class="content-p">        # But if you do: return f&quot;{self}&quot; you get infinite recursion!</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 9 — Modifying a List While Iterating</p>
+<div class="spacer"></div>
+<p class="content-p">class Roster:</p>
+<p class="content-p">    def __init__(self):</p>
+<p class="content-p">        self.students = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Carol&quot;, &quot;Dave&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p">    def remove_failing(self, failing):</p>
+<p class="content-p">        for s in self.students:    # BUG: modifying list during iteration</p>
+<p class="content-p">            if s in failing:</p>
+<p class="content-p">                self.students.remove(s)</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT: iterate over a copy or use list comprehension</p>
+<p class="content-p">    def remove_failing(self, failing):</p>
+<p class="content-p">        self.students = [s for s in self.students if s not in failing]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Mistake 10 — Shallow Copy of Objects</p>
+<div class="spacer"></div>
+<p class="content-p">import copy</p>
+<div class="spacer"></div>
+<p class="content-p">class Team:</p>
+<p class="content-p">    def __init__(self, name, members):</p>
+<p class="content-p">        self.name = name</p>
+<p class="content-p">        self.members = members</p>
+<div class="spacer"></div>
+<p class="content-p">team1 = Team(&quot;Alpha&quot;, [&quot;Alice&quot;, &quot;Bob&quot;])</p>
+<p class="content-p">team2 = team1              # NOT a copy — same object!</p>
+<p class="content-p">team2.name = &quot;Beta&quot;</p>
+<p class="content-p">print(team1.name)          # &quot;Beta&quot; — team1 was modified!</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT: use copy.copy() for shallow or copy.deepcopy() for deep</p>
+<p class="content-p">team2 = copy.deepcopy(team1)</p>
+<p class="content-p">team2.name = &quot;Beta&quot;</p>
+<p class="content-p">print(team1.name)          # &quot;Alpha&quot; — safe!</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">Official Documentation</p>
+<p class="content-p">  • Python Classes: https://docs.python.org/3/tutorial/classes.html</p>
+<p class="content-p">  • Data Model (__dunder__ methods): https://docs.python.org/3/reference/datamodel.html</p>
+<p class="content-p">  • @property decorator: https://docs.python.org/3/library/functions.html#property</p>
+<div class="spacer"></div>
+<p class="content-p">Practice Platforms</p>
+<p class="content-p">  • HackerRank OOP track: https://www.hackerrank.com/domains/python (filter: Classes)</p>
+<p class="content-p">  • LeetCode Design problems: https://leetcode.com/tag/design/</p>
+<p class="content-p">  • Exercism Python (OOP exercises): https://exercism.org/tracks/python</p>
+<p class="content-p">  • Codewars OOP katas: https://www.codewars.com/kata/search/python?q=oop</p>
+<div class="spacer"></div>
+<p class="content-p">Recommended Reading</p>
+<p class="content-p">  • &quot;Python Object-Oriented Programming&quot; — Steven Lott, Dusty Phillips (Book)</p>
+<p class="content-p">  • Real Python OOP guide: https://realpython.com/python3-object-oriented-programming/</p>
+<p class="content-p">  • Real Python — Understanding self: https://realpython.com/python-self-parameter/</p>
+<p class="content-p">  • Corey Schafer OOP Series (YouTube): https://www.youtube.com/watch?v=ZDa-Z5JzLYM</p>
+<div class="spacer"></div>
+<p class="content-p">Useful Tools</p>
+<p class="content-p">  • Python Tutor (visualize objects in memory): https://pythontutor.com</p>
+<p class="content-p">  • PEP 8 Style Guide: https://peps.python.org/pep-0008/</p>
+<p class="content-p">  • mypy (static type checking for classes): https://mypy.readthedocs.io/</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">======================================================================</p>
+<div class="spacer"></div>
+<p class="content-p">By the end of Day 10 you can:</p>
+<div class="spacer"></div>
+<p class="content-p">  ✓ Define classes with __init__, instance variables, and methods</p>
+<p class="content-p">  ✓ Distinguish instance variables from class variables</p>
+<p class="content-p">  ✓ Implement __str__ and __repr__ for clean output</p>
+<p class="content-p">  ✓ Use inheritance to build class hierarchies with super()</p>
+<p class="content-p">  ✓ Override methods in subclasses (polymorphism)</p>
+<p class="content-p">  ✓ Apply encapsulation using _protected and __private conventions</p>
+<p class="content-p">  ✓ Use @property and @setter for controlled attribute access</p>
+<p class="content-p">  ✓ Design multi-class programs with clear responsibilities</p>
+<p class="content-p">  ✓ Avoid the 10 most common OOP mistakes</p>
+<p class="content-p">  ✓ Build a working Library Book Manager using multiple classes</p>
+<div class="spacer"></div>
+<p class="content-p">Looking Ahead — Days 11–15:</p>
+<p class="content-p">  • Day 11: OOP II — multiple inheritance, abstract classes, magic methods</p>
+<p class="content-p">  • Day 12: Iterators, generators, decorators</p>
+<p class="content-p">  • Day 13: Comprehensions, functional tools (map, filter, reduce)</p>
+<p class="content-p">  • Day 14: Modules, packages, virtual environments, pip</p>
+<p class="content-p">  • Day 15: Final project — bring everything together</p>
+<div class="spacer"></div>
+<p class="content-p">Keep coding every day — OOP clicks with practice!</p>
+<div class="spacer"></div>
+<p class="content-p">======================================================================</p>
+<p class="content-p">END OF DAY 10</p>
+<p class="content-p">======================================================================</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day9.html" class="nav-btn prev-btn">&#8592; Day 9</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day11.html" class="nav-btn next-btn">Day 11 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

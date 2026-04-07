@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8: File Handling | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #7C3AED;
+    --week-dark: #6D28D9;
+    --week-light: #EDE9FE;
+    --week-bg: #F5F3FF;
+    --week-border: #C4B5FD;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html" class="active"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#EDE9FE;color:#6D28D9">Week 2: Data Structures & OOP</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:53%;background:#7C3AED"></div></div>
+        <span class="progress-label">8/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#6D28D9,#7C3AED)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 8</div>
+        <h1 class="day-title">File Handling</h1>
+        <p class="day-week">Week 2: Data Structures & OOP</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<p class="content-p">By the end of Day 8 you will be able to:</p>
+<p class="content-p">  1. Open files in read, write, append, and binary modes.</p>
+<p class="content-p">  2. Use read(), readline(), readlines() correctly.</p>
+<p class="content-p">  3. Write and append to files with write() and writelines().</p>
+<p class="content-p">  4. Use the with statement for safe file handling.</p>
+<p class="content-p">  5. Work with os.path for file existence checks and path manipulation.</p>
+<p class="content-p">  6. Read and write CSV files using the csv module.</p>
+<p class="content-p">  7. Build a complete diary application with date-stamped entries.</p>
+<p class="content-p">  8. Review and consolidate everything covered in Days 1–7.</p>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== PART 1: FILE BASICS ===</p>
+<div class="spacer"></div>
+<p class="content-p">Files let your program remember data after it closes. Python&#x27;s built-in</p>
+<p class="content-p">open() function is the gateway to all file operations.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.1 Opening and Closing Files</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># WRONG way (old style) — file might not be closed if error occurs!</p>
+<p class="content-p">f = open(&quot;data.txt&quot;, &quot;r&quot;)</p>
+<p class="content-p">content = f.read()</p>
+<p class="content-p">f.close()</p>
+<div class="spacer"></div>
+<p class="content-p"># RIGHT way — with statement ALWAYS closes the file, even on error</p>
+<p class="content-p">with open(&quot;data.txt&quot;, &quot;r&quot;) as f:</p>
+<p class="content-p">    content = f.read()</p>
+<p class="content-p"># File is automatically closed here</p>
+<div class="spacer"></div>
+<p class="content-p"># SYNTAX: open(filename, mode, encoding=None)</p>
+<p class="content-p"># Default encoding on most systems is UTF-8 (specify explicitly for safety)</p>
+<p class="content-p">with open(&quot;data.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    content = f.read()</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.2 File Modes</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Mode  Meaning</p>
+<p class="content-p">----  -------</p>
+<p class="content-p">&quot;r&quot;   Read (default). File must exist. Position at start.</p>
+<p class="content-p">&quot;w&quot;   Write. Creates file if not found. ERASES existing content!</p>
+<p class="content-p">&quot;a&quot;   Append. Creates file if not found. Adds to END of file.</p>
+<p class="content-p">&quot;x&quot;   Exclusive create. Fails if file already exists.</p>
+<p class="content-p">&quot;r+&quot;  Read and write. File must exist.</p>
+<p class="content-p">&quot;rb&quot;  Read binary (images, executables, etc.)</p>
+<p class="content-p">&quot;wb&quot;  Write binary</p>
+<div class="spacer"></div>
+<p class="content-p"># IMPORTANT: &quot;w&quot; OVERWRITES — use &quot;a&quot; to add without destroying data!</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.3 Reading from Files</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># First, create a sample file to work with:</p>
+<p class="content-p">with open(&quot;sample.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;First line\nSecond line\nThird line\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 1: .read() — reads the ENTIRE file as one string</p>
+<p class="content-p">with open(&quot;sample.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    content = f.read()</p>
+<p class="content-p">    print(content)</p>
+<p class="content-p"># First line</p>
+<p class="content-p"># Second line</p>
+<p class="content-p"># Third line</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 2: .readline() — reads ONE line at a time (including &#x27;\n&#x27;)</p>
+<p class="content-p">with open(&quot;sample.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    line1 = f.readline()   # &quot;First line\n&quot;</p>
+<p class="content-p">    line2 = f.readline()   # &quot;Second line\n&quot;</p>
+<p class="content-p">    print(line1.strip())   # First line</p>
+<p class="content-p">    print(line2.strip())   # Second line</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 3: .readlines() — returns a LIST of all lines</p>
+<p class="content-p">with open(&quot;sample.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    lines = f.readlines()</p>
+<p class="content-p">    print(lines)   # [&#x27;First line\n&#x27;, &#x27;Second line\n&#x27;, &#x27;Third line\n&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 4: iterate directly (most memory-efficient for large files)</p>
+<p class="content-p">with open(&quot;sample.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    for line in f:</p>
+<p class="content-p">        print(line.strip())   # strips the trailing &#x27;\n&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.4 Writing to Files</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># .write() — writes a string (does NOT add newline automatically!)</p>
+<p class="content-p">with open(&quot;output.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;Hello, World!\n&quot;)</p>
+<p class="content-p">    f.write(&quot;Line two\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># .writelines() — writes a list of strings (also no auto-newlines!)</p>
+<p class="content-p">lines = [&quot;First\n&quot;, &quot;Second\n&quot;, &quot;Third\n&quot;]</p>
+<p class="content-p">with open(&quot;output.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    f.writelines(lines)</p>
+<div class="spacer"></div>
+<p class="content-p"># Practical: write with f-strings</p>
+<p class="content-p">students = [(&quot;Alice&quot;, 95), (&quot;Bob&quot;, 82), (&quot;Carol&quot;, 91)]</p>
+<p class="content-p">with open(&quot;grades.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;Student Grades\n&quot;)</p>
+<p class="content-p">    f.write(&quot;=&quot; * 20 + &quot;\n&quot;)</p>
+<p class="content-p">    for name, score in students:</p>
+<p class="content-p">        f.write(f&quot;{name}: {score}\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.5 Appending to Files</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># &quot;a&quot; mode adds to end without erasing</p>
+<p class="content-p">import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">def log_event(message, logfile=&quot;app.log&quot;):</p>
+<p class="content-p">    timestamp = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)</p>
+<p class="content-p">    with open(logfile, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(f&quot;[{timestamp}] {message}\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">log_event(&quot;User logged in&quot;)</p>
+<p class="content-p">log_event(&quot;User viewed dashboard&quot;)</p>
+<p class="content-p">log_event(&quot;User logged out&quot;)</p>
+<p class="content-p"># app.log now contains all three lines</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.6 os.path Basics</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<div class="spacer"></div>
+<p class="content-p"># Check if file exists (before reading or deleting)</p>
+<p class="content-p">if os.path.exists(&quot;data.txt&quot;):</p>
+<p class="content-p">    with open(&quot;data.txt&quot;) as f:</p>
+<p class="content-p">        print(f.read())</p>
+<p class="content-p">else:</p>
+<p class="content-p">    print(&quot;File not found.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Get file/directory info</p>
+<p class="content-p">print(os.path.isfile(&quot;data.txt&quot;))       # True if it&#x27;s a file</p>
+<p class="content-p">print(os.path.isdir(&quot;my_folder&quot;))       # True if it&#x27;s a directory</p>
+<p class="content-p">print(os.path.getsize(&quot;data.txt&quot;))      # Size in bytes</p>
+<div class="spacer"></div>
+<p class="content-p"># Path manipulation</p>
+<p class="content-p">path = &quot;/home/user/documents/report.pdf&quot;</p>
+<p class="content-p">print(os.path.basename(path))    # report.pdf</p>
+<p class="content-p">print(os.path.dirname(path))     # /home/user/documents</p>
+<p class="content-p">print(os.path.splitext(path))    # (&#x27;/home/user/documents/report&#x27;, &#x27;.pdf&#x27;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Join paths (cross-platform — handles / vs \ automatically)</p>
+<p class="content-p">full_path = os.path.join(&quot;documents&quot;, &quot;2024&quot;, &quot;report.txt&quot;)</p>
+<p class="content-p">print(full_path)   # documents/2024/report.txt (Linux/Mac)</p>
+<div class="spacer"></div>
+<p class="content-p"># Get current working directory</p>
+<p class="content-p">print(os.getcwd())</p>
+<div class="spacer"></div>
+<p class="content-p"># List files in directory</p>
+<p class="content-p">for filename in os.listdir(&quot;.&quot;):</p>
+<p class="content-p">    if filename.endswith(&quot;.txt&quot;):</p>
+<p class="content-p">        print(filename)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.7 Working with CSV Files</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">CSV (Comma-Separated Values) is the most common format for tabular data.</p>
+<p class="content-p">Python&#x27;s csv module handles quoting, commas inside fields, etc. automatically.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p"># Writing CSV</p>
+<p class="content-p">students = [</p>
+<p class="content-p">    [&quot;Name&quot;, &quot;Age&quot;, &quot;Grade&quot;],</p>
+<p class="content-p">    [&quot;Alice&quot;, 20, &quot;A&quot;],</p>
+<p class="content-p">    [&quot;Bob&quot;, 22, &quot;B&quot;],</p>
+<p class="content-p">    [&quot;Carol&quot;, 21, &quot;A&quot;]</p>
+<p class="content-p">]</p>
+<div class="spacer"></div>
+<p class="content-p">with open(&quot;students.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    writer = csv.writer(f)</p>
+<p class="content-p">    writer.writerows(students)   # writes all rows at once</p>
+<div class="spacer"></div>
+<p class="content-p"># Reading CSV</p>
+<p class="content-p">with open(&quot;students.csv&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    reader = csv.reader(f)</p>
+<p class="content-p">    for row in reader:</p>
+<p class="content-p">        print(row)   # each row is a list of strings</p>
+<p class="content-p"># [&#x27;Name&#x27;, &#x27;Age&#x27;, &#x27;Grade&#x27;]</p>
+<p class="content-p"># [&#x27;Alice&#x27;, &#x27;20&#x27;, &#x27;A&#x27;]</p>
+<p class="content-p"># ...</p>
+<div class="spacer"></div>
+<p class="content-p"># CSV DictReader — each row becomes a DICT (column name → value)</p>
+<p class="content-p">with open(&quot;students.csv&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    reader = csv.DictReader(f)</p>
+<p class="content-p">    for row in reader:</p>
+<p class="content-p">        print(f&quot;Name: {row[&#x27;Name&#x27;]}, Grade: {row[&#x27;Grade&#x27;]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># CSV DictWriter — write from dicts</p>
+<p class="content-p">fieldnames = [&quot;Name&quot;, &quot;Age&quot;, &quot;Grade&quot;]</p>
+<p class="content-p">data = [</p>
+<p class="content-p">    {&quot;Name&quot;: &quot;Alice&quot;, &quot;Age&quot;: 20, &quot;Grade&quot;: &quot;A&quot;},</p>
+<p class="content-p">    {&quot;Name&quot;: &quot;Bob&quot;,   &quot;Age&quot;: 22, &quot;Grade&quot;: &quot;B&quot;}</p>
+<p class="content-p">]</p>
+<div class="spacer"></div>
+<p class="content-p">with open(&quot;students2.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    writer = csv.DictWriter(f, fieldnames=fieldnames)</p>
+<p class="content-p">    writer.writeheader()       # writes the header row</p>
+<p class="content-p">    writer.writerows(data)</p>
+<div class="spacer"></div>
+<p class="content-p"># Why newline=&quot;&quot;?</p>
+<p class="content-p"># On Windows, Python opens text files in universal newline mode which can</p>
+<p class="content-p"># cause csv module to write double newlines. Always use newline=&quot;&quot; for CSV.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.8 Reading Large Files Efficiently</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># For large files, read line by line (don&#x27;t load everything into memory)</p>
+<p class="content-p">def count_lines(filename):</p>
+<p class="content-p">    count = 0</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for line in f:      # reads one line at a time</p>
+<p class="content-p">            count += 1</p>
+<p class="content-p">    return count</p>
+<div class="spacer"></div>
+<p class="content-p"># Read in chunks</p>
+<p class="content-p">def read_in_chunks(filename, chunk_size=1024):</p>
+<p class="content-p">    with open(filename, &quot;rb&quot;) as f:</p>
+<p class="content-p">        while True:</p>
+<p class="content-p">            chunk = f.read(chunk_size)</p>
+<p class="content-p">            if not chunk:</p>
+<p class="content-p">                break</p>
+<p class="content-p">            # process chunk</p>
+<p class="content-p">            yield chunk</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Write and Read a File</p>
+<p class="content-p">Write 5 lines to a file, then read them back.</p>
+<div class="spacer"></div>
+<p class="content-p">with open(&quot;test.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    for i in range(1, 6):</p>
+<p class="content-p">        f.write(f&quot;Line {i}: Hello from Python!\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">with open(&quot;test.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    for line in f:</p>
+<p class="content-p">        print(line.strip())</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 2 — Count Words in a File</p>
+<p class="content-p">Count total words in a text file.</p>
+<div class="spacer"></div>
+<p class="content-p">def count_words_in_file(filename):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            total = sum(len(line.split()) for line in f)</p>
+<p class="content-p">        return total</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        print(f&quot;Error: &#x27;{filename}&#x27; not found.&quot;)</p>
+<p class="content-p">        return 0</p>
+<div class="spacer"></div>
+<p class="content-p"># Create test file first</p>
+<p class="content-p">with open(&quot;essay.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;The quick brown fox. It jumps over the lazy dog.\n&quot;)</p>
+<p class="content-p">    f.write(&quot;Python is a great programming language.\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(count_words_in_file(&quot;essay.txt&quot;))   # 17</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 3 — Append to a Log File</p>
+<p class="content-p">Simulate a logging system with timestamps.</p>
+<div class="spacer"></div>
+<p class="content-p">import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">def log(message, level=&quot;INFO&quot;):</p>
+<p class="content-p">    timestamp = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)</p>
+<p class="content-p">    entry = f&quot;[{timestamp}] [{level}] {message}\n&quot;</p>
+<p class="content-p">    with open(&quot;app.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(entry)</p>
+<p class="content-p">    print(entry.strip())</p>
+<div class="spacer"></div>
+<p class="content-p">log(&quot;Application started&quot;)</p>
+<p class="content-p">log(&quot;User &#x27;Alice&#x27; logged in&quot;)</p>
+<p class="content-p">log(&quot;Failed login attempt for &#x27;unknown&#x27;&quot;, level=&quot;WARNING&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 4 — Read Lines into a List (Cleaned)</p>
+<p class="content-p">Read a file and return lines as a list, stripped of whitespace and</p>
+<p class="content-p">empty lines removed.</p>
+<div class="spacer"></div>
+<p class="content-p">def read_clean_lines(filename):</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        return [line.strip() for line in f if line.strip()]</p>
+<div class="spacer"></div>
+<p class="content-p">lines = read_clean_lines(&quot;test.txt&quot;)</p>
+<p class="content-p">print(lines)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 5 — Write User Input to File</p>
+<p class="content-p">Accept lines of input until user types &quot;DONE&quot;, save to file.</p>
+<div class="spacer"></div>
+<p class="content-p">def capture_input(filename):</p>
+<p class="content-p">    print(&quot;Type your text (type &#x27;DONE&#x27; to finish):&quot;)</p>
+<p class="content-p">    with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        while True:</p>
+<p class="content-p">            line = input()</p>
+<p class="content-p">            if line.upper() == &quot;DONE&quot;:</p>
+<p class="content-p">                break</p>
+<p class="content-p">            f.write(line + &quot;\n&quot;)</p>
+<p class="content-p">    print(f&quot;Saved to {filename}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># capture_input(&quot;notes.txt&quot;)   # uncomment to run interactively</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 6 — Copy a File</p>
+<p class="content-p">Copy contents of one file to another.</p>
+<div class="spacer"></div>
+<p class="content-p">def copy_file(source, destination):</p>
+<p class="content-p">    with open(source, &quot;r&quot;, encoding=&quot;utf-8&quot;) as src:</p>
+<p class="content-p">        with open(destination, &quot;w&quot;, encoding=&quot;utf-8&quot;) as dst:</p>
+<p class="content-p">            dst.write(src.read())</p>
+<p class="content-p">    print(f&quot;Copied &#x27;{source}&#x27; to &#x27;{destination}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">copy_file(&quot;test.txt&quot;, &quot;test_backup.txt&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 7 — Word Frequency from File</p>
+<p class="content-p">Build a word frequency dict from a file.</p>
+<div class="spacer"></div>
+<p class="content-p">def word_freq_from_file(filename):</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for line in f:</p>
+<p class="content-p">            for word in line.lower().split():</p>
+<p class="content-p">                clean = word.strip(&quot;.,!?;:&quot;)</p>
+<p class="content-p">                if clean:</p>
+<p class="content-p">                    freq[clean] = freq.get(clean, 0) + 1</p>
+<p class="content-p">    return dict(sorted(freq.items(), key=lambda x: x[1], reverse=True))</p>
+<div class="spacer"></div>
+<p class="content-p"># Create test file</p>
+<p class="content-p">with open(&quot;story.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;the cat sat on the mat. the cat is happy.\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(word_freq_from_file(&quot;story.txt&quot;))</p>
+<p class="content-p"># {&#x27;the&#x27;: 3, &#x27;cat&#x27;: 2, &#x27;sat&#x27;: 1, &#x27;on&#x27;: 1, &#x27;mat&#x27;: 1, &#x27;is&#x27;: 1, &#x27;happy&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 8 — CSV Write and Read</p>
+<p class="content-p">Write student data to CSV, then read it back.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p"># Write</p>
+<p class="content-p">students = [</p>
+<p class="content-p">    {&quot;name&quot;: &quot;Alice&quot;, &quot;score&quot;: 95, &quot;grade&quot;: &quot;A&quot;},</p>
+<p class="content-p">    {&quot;name&quot;: &quot;Bob&quot;,   &quot;score&quot;: 78, &quot;grade&quot;: &quot;C&quot;},</p>
+<p class="content-p">    {&quot;name&quot;: &quot;Carol&quot;, &quot;score&quot;: 88, &quot;grade&quot;: &quot;B&quot;},</p>
+<p class="content-p">]</p>
+<div class="spacer"></div>
+<p class="content-p">with open(&quot;students.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    writer = csv.DictWriter(f, fieldnames=[&quot;name&quot;, &quot;score&quot;, &quot;grade&quot;])</p>
+<p class="content-p">    writer.writeheader()</p>
+<p class="content-p">    writer.writerows(students)</p>
+<div class="spacer"></div>
+<p class="content-p"># Read and display</p>
+<p class="content-p">with open(&quot;students.csv&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">    reader = csv.DictReader(f)</p>
+<p class="content-p">    print(f&quot;{&#x27;NAME&#x27;:&lt;10} {&#x27;SCORE&#x27;:&gt;6} {&#x27;GRADE&#x27;:&gt;6}&quot;)</p>
+<p class="content-p">    print(&quot;-&quot; * 25)</p>
+<p class="content-p">    for row in reader:</p>
+<p class="content-p">        print(f&quot;{row[&#x27;name&#x27;]:&lt;10} {row[&#x27;score&#x27;]:&gt;6} {row[&#x27;grade&#x27;]:&gt;6}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 9 — Merge Two Files</p>
+<p class="content-p">Combine contents of two text files into a third.</p>
+<div class="spacer"></div>
+<p class="content-p">def merge_files(file1, file2, output):</p>
+<p class="content-p">    with open(output, &quot;w&quot;, encoding=&quot;utf-8&quot;) as out:</p>
+<p class="content-p">        for filename in [file1, file2]:</p>
+<p class="content-p">            with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">                out.write(f&quot;--- From: {filename} ---\n&quot;)</p>
+<p class="content-p">                out.write(f.read())</p>
+<p class="content-p">                out.write(&quot;\n&quot;)</p>
+<p class="content-p">    print(f&quot;Merged into &#x27;{output}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Create two test files</p>
+<p class="content-p">with open(&quot;part1.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;Chapter 1\nThis is the first part.\n&quot;)</p>
+<p class="content-p">with open(&quot;part2.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;Chapter 2\nThis is the second part.\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">merge_files(&quot;part1.txt&quot;, &quot;part2.txt&quot;, &quot;full_document.txt&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 10 — Check File Exists Before Reading</p>
+<p class="content-p">Safe file reader with existence check.</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<div class="spacer"></div>
+<p class="content-p">def safe_read(filename):</p>
+<p class="content-p">    if not os.path.exists(filename):</p>
+<p class="content-p">        print(f&quot;Error: &#x27;{filename}&#x27; does not exist.&quot;)</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    if os.path.getsize(filename) == 0:</p>
+<p class="content-p">        print(f&quot;Warning: &#x27;{filename}&#x27; is empty.&quot;)</p>
+<p class="content-p">        return &quot;&quot;</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        return f.read()</p>
+<div class="spacer"></div>
+<p class="content-p">content = safe_read(&quot;test.txt&quot;)</p>
+<p class="content-p">if content is not None:</p>
+<p class="content-p">    print(f&quot;Read {len(content)} characters.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 11 — Number Statistics from File</p>
+<p class="content-p">Read a file of numbers (one per line), compute min, max, average.</p>
+<div class="spacer"></div>
+<p class="content-p">def number_stats(filename):</p>
+<p class="content-p">    numbers = []</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for line in f:</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                numbers.append(float(line.strip()))</p>
+<p class="content-p">            except ValueError:</p>
+<p class="content-p">                pass   # skip non-numeric lines</p>
+<p class="content-p">    if not numbers:</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;count&quot;:   len(numbers),</p>
+<p class="content-p">        &quot;sum&quot;:     sum(numbers),</p>
+<p class="content-p">        &quot;min&quot;:     min(numbers),</p>
+<p class="content-p">        &quot;max&quot;:     max(numbers),</p>
+<p class="content-p">        &quot;average&quot;: round(sum(numbers) / len(numbers), 2)</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p"># Create test file</p>
+<p class="content-p">with open(&quot;numbers.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;10\n25\n7\n42\n18\n33\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(number_stats(&quot;numbers.txt&quot;))</p>
+<p class="content-p"># {&#x27;count&#x27;: 6, &#x27;sum&#x27;: 135.0, &#x27;min&#x27;: 7.0, &#x27;max&#x27;: 42.0, &#x27;average&#x27;: 22.5}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 12 — Find Lines Containing Keyword</p>
+<p class="content-p">grep-like functionality.</p>
+<div class="spacer"></div>
+<p class="content-p">def find_lines(filename, keyword):</p>
+<p class="content-p">    matches = []</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for i, line in enumerate(f, start=1):</p>
+<p class="content-p">            if keyword.lower() in line.lower():</p>
+<p class="content-p">                matches.append((i, line.strip()))</p>
+<p class="content-p">    return matches</p>
+<div class="spacer"></div>
+<p class="content-p"># Test</p>
+<p class="content-p">with open(&quot;diary.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">    f.write(&quot;Had a great day.\nWent to the gym.\nGreat weather today.\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">results = find_lines(&quot;diary.txt&quot;, &quot;great&quot;)</p>
+<p class="content-p">for line_num, text in results:</p>
+<p class="content-p">    print(f&quot;Line {line_num}: {text}&quot;)</p>
+<p class="content-p"># Line 1: Had a great day.</p>
+<p class="content-p"># Line 3: Great weather today.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 13 — Replace Text in File</p>
+<p class="content-p">Replace all occurrences of a word in a file.</p>
+<div class="spacer"></div>
+<p class="content-p">def replace_in_file(filename, old, new):</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        content = f.read()</p>
+<p class="content-p">    updated = content.replace(old, new)</p>
+<p class="content-p">    with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(updated)</p>
+<p class="content-p">    count = content.count(old)</p>
+<p class="content-p">    print(f&quot;Replaced {count} occurrence(s) of &#x27;{old}&#x27; with &#x27;{new}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># replace_in_file(&quot;story.txt&quot;, &quot;cat&quot;, &quot;dog&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 14 — CSV Filter</p>
+<p class="content-p">Read CSV, filter rows where score &gt;= 80, write to new CSV.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p">def filter_csv(input_file, output_file, min_score):</p>
+<p class="content-p">    with open(input_file, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fin:</p>
+<p class="content-p">        reader = csv.DictReader(fin)</p>
+<p class="content-p">        passing = [row for row in reader if int(row[&quot;score&quot;]) &gt;= min_score]</p>
+<div class="spacer"></div>
+<p class="content-p">    with open(output_file, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fout:</p>
+<p class="content-p">        writer = csv.DictWriter(fout, fieldnames=[&quot;name&quot;, &quot;score&quot;, &quot;grade&quot;])</p>
+<p class="content-p">        writer.writeheader()</p>
+<p class="content-p">        writer.writerows(passing)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;Wrote {len(passing)} rows to &#x27;{output_file}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">filter_csv(&quot;students.csv&quot;, &quot;passing_students.csv&quot;, 80)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 15 — File Statistics Dashboard</p>
+<p class="content-p">Display a summary of a text file.</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<div class="spacer"></div>
+<p class="content-p">def file_dashboard(filename):</p>
+<p class="content-p">    if not os.path.exists(filename):</p>
+<p class="content-p">        print(f&quot;&#x27;{filename}&#x27; not found.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    size = os.path.getsize(filename)</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        content = f.read()</p>
+<p class="content-p">    lines = content.splitlines()</p>
+<p class="content-p">    words = content.split()</p>
+<p class="content-p">    print(f&quot;\n  File: {filename}&quot;)</p>
+<p class="content-p">    print(f&quot;  Size: {size} bytes&quot;)</p>
+<p class="content-p">    print(f&quot;  Lines: {len(lines)}&quot;)</p>
+<p class="content-p">    print(f&quot;  Words: {len(words)}&quot;)</p>
+<p class="content-p">    print(f&quot;  Characters: {len(content)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">file_dashboard(&quot;story.txt&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Read File and Count Words</p>
+<p class="content-p">Read a text file and print the total word count.</p>
+<div class="spacer"></div>
+<p class="content-p">def word_count(filename):</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        return len(f.read().split())</p>
+<div class="spacer"></div>
+<p class="content-p"># Already covered in exercises but add validation:</p>
+<p class="content-p">import os</p>
+<p class="content-p">def safe_word_count(filename):</p>
+<p class="content-p">    if not os.path.exists(filename):</p>
+<p class="content-p">        return f&quot;Error: &#x27;{filename}&#x27; not found.&quot;</p>
+<p class="content-p">    return word_count(filename)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 2 — Write User Inputs to File</p>
+<p class="content-p">Collect multiple inputs from user, save numbered to a file.</p>
+<div class="spacer"></div>
+<p class="content-p">def write_inputs_to_file(filename, prompt=&quot;Enter text&quot;):</p>
+<p class="content-p">    entries = []</p>
+<p class="content-p">    print(f&quot;Enter lines (blank to stop):&quot;)</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        line = input(f&quot;{len(entries)+1}&gt; &quot;).strip()</p>
+<p class="content-p">        if not line:</p>
+<p class="content-p">            break</p>
+<p class="content-p">        entries.append(line)</p>
+<p class="content-p">    with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for i, entry in enumerate(entries, 1):</p>
+<p class="content-p">            f.write(f&quot;{i}. {entry}\n&quot;)</p>
+<p class="content-p">    print(f&quot;Saved {len(entries)} entries to &#x27;{filename}&#x27;.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># write_inputs_to_file(&quot;my_notes.txt&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 3 — Append to Log File</p>
+<p class="content-p">Add timestamped log entries to a persistent log.</p>
+<div class="spacer"></div>
+<p class="content-p">import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">def append_log(message, filename=&quot;events.log&quot;):</p>
+<p class="content-p">    ts = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S&quot;)</p>
+<p class="content-p">    with open(filename, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(f&quot;[{ts}] {message}\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def read_log(filename=&quot;events.log&quot;, last_n=10):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            lines = f.readlines()</p>
+<p class="content-p">        return lines[-last_n:]</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        return []</p>
+<div class="spacer"></div>
+<p class="content-p">append_log(&quot;System started&quot;)</p>
+<p class="content-p">append_log(&quot;User logged in: alice&quot;)</p>
+<p class="content-p">for entry in read_log():</p>
+<p class="content-p">    print(entry.strip())</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 4 — CSV Reader with Validation</p>
+<p class="content-p">Read a CSV and skip rows with missing or invalid data.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p">def read_validated_csv(filename):</p>
+<p class="content-p">    valid_rows = []</p>
+<p class="content-p">    errors = []</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        reader = csv.DictReader(f)</p>
+<p class="content-p">        for i, row in enumerate(reader, start=2):</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                name = row.get(&quot;name&quot;, &quot;&quot;).strip()</p>
+<p class="content-p">                score = int(row.get(&quot;score&quot;, &quot;&quot;))</p>
+<p class="content-p">                if not name:</p>
+<p class="content-p">                    raise ValueError(&quot;Empty name&quot;)</p>
+<p class="content-p">                if not (0 &lt;= score &lt;= 100):</p>
+<p class="content-p">                    raise ValueError(f&quot;Score {score} out of range&quot;)</p>
+<p class="content-p">                valid_rows.append({&quot;name&quot;: name, &quot;score&quot;: score})</p>
+<p class="content-p">            except (ValueError, KeyError) as e:</p>
+<p class="content-p">                errors.append(f&quot;Row {i}: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;Valid rows: {len(valid_rows)}, Errors: {len(errors)}&quot;)</p>
+<p class="content-p">    for err in errors:</p>
+<p class="content-p">        print(f&quot;  WARNING: {err}&quot;)</p>
+<p class="content-p">    return valid_rows</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 5 — Merge Two Files with Header</p>
+<p class="content-p">Merge two text files, adding filename headers between them.</p>
+<div class="spacer"></div>
+<p class="content-p">def merge_with_headers(files, output):</p>
+<p class="content-p">    with open(output, &quot;w&quot;, encoding=&quot;utf-8&quot;) as out:</p>
+<p class="content-p">        for filepath in files:</p>
+<p class="content-p">            out.write(f&quot;\n{&#x27;=&#x27;*40}\n&quot;)</p>
+<p class="content-p">            out.write(f&quot;FILE: {filepath}\n&quot;)</p>
+<p class="content-p">            out.write(f&quot;{&#x27;=&#x27;*40}\n&quot;)</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(filepath, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">                    out.write(f.read())</p>
+<p class="content-p">            except FileNotFoundError:</p>
+<p class="content-p">                out.write(f&quot;[ERROR: File &#x27;{filepath}&#x27; not found]\n&quot;)</p>
+<p class="content-p">    print(f&quot;Merged {len(files)} files into &#x27;{output}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 6 — Reverse File Lines</p>
+<p class="content-p">Write a function that writes the lines of a file in reversed order.</p>
+<div class="spacer"></div>
+<p class="content-p">def reverse_file(input_file, output_file):</p>
+<p class="content-p">    with open(input_file, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        lines = f.readlines()</p>
+<p class="content-p">    with open(output_file, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.writelines(reversed(lines))</p>
+<p class="content-p">    print(f&quot;Reversed {len(lines)} lines to &#x27;{output_file}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 7 — CSV Sort</p>
+<p class="content-p">Read a CSV, sort by a column, write sorted CSV.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p">def sort_csv(filename, sort_column, numeric=False):</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        reader = csv.DictReader(f)</p>
+<p class="content-p">        rows = list(reader)</p>
+<p class="content-p">        fieldnames = reader.fieldnames</p>
+<div class="spacer"></div>
+<p class="content-p">    key_fn = (lambda r: float(r[sort_column])) if numeric else \</p>
+<p class="content-p">             (lambda r: r[sort_column].lower())</p>
+<p class="content-p">    rows.sort(key=key_fn)</p>
+<div class="spacer"></div>
+<p class="content-p">    with open(filename, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        writer = csv.DictWriter(f, fieldnames=fieldnames)</p>
+<p class="content-p">        writer.writeheader()</p>
+<p class="content-p">        writer.writerows(rows)</p>
+<p class="content-p">    print(f&quot;Sorted by &#x27;{sort_column}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 8 — Search Log File</p>
+<p class="content-p">Search a log file for lines matching a keyword, with context.</p>
+<div class="spacer"></div>
+<p class="content-p">def search_log(logfile, keyword, context_lines=0):</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        with open(logfile, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            lines = f.readlines()</p>
+<p class="content-p">    except FileNotFoundError:</p>
+<p class="content-p">        print(f&quot;&#x27;{logfile}&#x27; not found.&quot;)</p>
+<p class="content-p">        return []</p>
+<div class="spacer"></div>
+<p class="content-p">    matches = []</p>
+<p class="content-p">    for i, line in enumerate(lines):</p>
+<p class="content-p">        if keyword.lower() in line.lower():</p>
+<p class="content-p">            start = max(0, i - context_lines)</p>
+<p class="content-p">            end   = min(len(lines), i + context_lines + 1)</p>
+<p class="content-p">            matches.append({</p>
+<p class="content-p">                &quot;line_num&quot;: i + 1,</p>
+<p class="content-p">                &quot;context&quot;: [l.strip() for l in lines[start:end]]</p>
+<p class="content-p">            })</p>
+<p class="content-p">    return matches</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 9 — File Backup System</p>
+<p class="content-p">Create a backup copy of a file with a timestamp in the name.</p>
+<div class="spacer"></div>
+<p class="content-p">import os, shutil, datetime</p>
+<div class="spacer"></div>
+<p class="content-p">def backup_file(filename):</p>
+<p class="content-p">    if not os.path.exists(filename):</p>
+<p class="content-p">        print(f&quot;&#x27;{filename}&#x27; not found.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    name, ext = os.path.splitext(filename)</p>
+<p class="content-p">    ts = datetime.datetime.now().strftime(&quot;%Y%m%d_%H%M%S&quot;)</p>
+<p class="content-p">    backup_name = f&quot;{name}_backup_{ts}{ext}&quot;</p>
+<p class="content-p">    shutil.copy2(filename, backup_name)</p>
+<p class="content-p">    print(f&quot;Backup created: &#x27;{backup_name}&#x27;&quot;)</p>
+<p class="content-p">    return backup_name</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 10 — Duplicate Line Remover</p>
+<p class="content-p">Remove duplicate lines from a file (preserving order).</p>
+<div class="spacer"></div>
+<p class="content-p">def remove_duplicate_lines(filename):</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        lines = f.readlines()</p>
+<p class="content-p">    seen = set()</p>
+<p class="content-p">    unique = []</p>
+<p class="content-p">    for line in lines:</p>
+<p class="content-p">        if line not in seen:</p>
+<p class="content-p">            seen.add(line)</p>
+<p class="content-p">            unique.append(line)</p>
+<p class="content-p">    with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.writelines(unique)</p>
+<p class="content-p">    removed = len(lines) - len(unique)</p>
+<p class="content-p">    print(f&quot;Removed {removed} duplicate line(s).&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 11 — CSV Statistics</p>
+<p class="content-p">Compute average, min, max for a numeric column in a CSV.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p">def csv_column_stats(filename, column):</p>
+<p class="content-p">    values = []</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        for row in csv.DictReader(f):</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                values.append(float(row[column]))</p>
+<p class="content-p">            except (ValueError, KeyError):</p>
+<p class="content-p">                pass</p>
+<p class="content-p">    if not values:</p>
+<p class="content-p">        return None</p>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;count&quot;:   len(values),</p>
+<p class="content-p">        &quot;min&quot;:     min(values),</p>
+<p class="content-p">        &quot;max&quot;:     max(values),</p>
+<p class="content-p">        &quot;average&quot;: round(sum(values) / len(values), 2)</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">print(csv_column_stats(&quot;students.csv&quot;, &quot;score&quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 12 — Word Wrap</p>
+<p class="content-p">Write text to a file with a maximum line width.</p>
+<div class="spacer"></div>
+<p class="content-p">def write_wrapped(text, filename, width=60):</p>
+<p class="content-p">    words = text.split()</p>
+<p class="content-p">    lines = []</p>
+<p class="content-p">    current_line = &quot;&quot;</p>
+<p class="content-p">    for word in words:</p>
+<p class="content-p">        if len(current_line) + len(word) + (1 if current_line else 0) &lt;= width:</p>
+<p class="content-p">            current_line += (&quot; &quot; if current_line else &quot;&quot;) + word</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            lines.append(current_line)</p>
+<p class="content-p">            current_line = word</p>
+<p class="content-p">    if current_line:</p>
+<p class="content-p">        lines.append(current_line)</p>
+<p class="content-p">    with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(&quot;\n&quot;.join(lines))</p>
+<p class="content-p">    print(f&quot;Wrote {len(lines)} wrapped lines.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 13 — Line Numbering</p>
+<p class="content-p">Add line numbers to a file.</p>
+<div class="spacer"></div>
+<p class="content-p">def add_line_numbers(input_file, output_file):</p>
+<p class="content-p">    with open(input_file, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fin:</p>
+<p class="content-p">        lines = fin.readlines()</p>
+<p class="content-p">    width = len(str(len(lines)))</p>
+<p class="content-p">    with open(output_file, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fout:</p>
+<p class="content-p">        for i, line in enumerate(lines, 1):</p>
+<p class="content-p">            fout.write(f&quot;{i:&gt;{width}}: {line}&quot;)</p>
+<p class="content-p">    print(f&quot;Numbered {len(lines)} lines in &#x27;{output_file}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 14 — Inventory CSV Manager</p>
+<p class="content-p">Read inventory CSV, update quantities, write back.</p>
+<div class="spacer"></div>
+<p class="content-p">import csv</p>
+<div class="spacer"></div>
+<p class="content-p">def update_inventory(filename, item_name, quantity_change):</p>
+<p class="content-p">    rows = []</p>
+<p class="content-p">    updated = False</p>
+<p class="content-p">    with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        reader = csv.DictReader(f)</p>
+<p class="content-p">        fieldnames = reader.fieldnames</p>
+<p class="content-p">        for row in reader:</p>
+<p class="content-p">            if row[&quot;item&quot;].lower() == item_name.lower():</p>
+<p class="content-p">                row[&quot;quantity&quot;] = str(int(row[&quot;quantity&quot;]) + quantity_change)</p>
+<p class="content-p">                updated = True</p>
+<p class="content-p">            rows.append(row)</p>
+<p class="content-p">    if updated:</p>
+<p class="content-p">        with open(filename, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            writer = csv.DictWriter(f, fieldnames=fieldnames)</p>
+<p class="content-p">            writer.writeheader()</p>
+<p class="content-p">            writer.writerows(rows)</p>
+<p class="content-p">        print(f&quot;Updated &#x27;{item_name}&#x27; by {quantity_change:+d}&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(f&quot;&#x27;{item_name}&#x27; not found in inventory.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 15 — Multi-File Word Counter</p>
+<p class="content-p">Count words across all .txt files in the current directory.</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<div class="spacer"></div>
+<p class="content-p">def count_all_txt_files():</p>
+<p class="content-p">    results = {}</p>
+<p class="content-p">    for filename in os.listdir(&quot;.&quot;):</p>
+<p class="content-p">        if filename.endswith(&quot;.txt&quot;):</p>
+<p class="content-p">            with open(filename, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    count = len(f.read().split())</p>
+<p class="content-p">                    results[filename] = count</p>
+<p class="content-p">                except Exception as e:</p>
+<p class="content-p">                    results[filename] = f&quot;Error: {e}&quot;</p>
+<p class="content-p">    for name, count in sorted(results.items()):</p>
+<p class="content-p">        print(f&quot;  {name:&lt;30} {count:&gt;6} words&quot;)</p>
+<p class="content-p">    return results</p>
+<div class="spacer"></div>
+<p class="content-p">count_all_txt_files()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== SIMPLE DIARY APP ===</p>
+<p class="content-p">Write diary entries with date/time stamps, read all entries back,</p>
+<p class="content-p">and search entries by keyword.</p>
+<div class="spacer"></div>
+<p class="content-p"># diary_app.py</p>
+<div class="spacer"></div>
+<p class="content-p">import os</p>
+<p class="content-p">import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">DIARY_FILE = &quot;my_diary.txt&quot;</p>
+<p class="content-p">SEPARATOR = &quot;=&quot; * 60</p>
+<div class="spacer"></div>
+<p class="content-p">def write_entry():</p>
+<p class="content-p">    &quot;&quot;&quot;Add a new diary entry with timestamp.&quot;&quot;&quot;</p>
+<p class="content-p">    print(&quot;\nNew Diary Entry&quot;)</p>
+<p class="content-p">    print(&quot;(Type your entry below. Press Enter twice to finish.)\n&quot;)</p>
+<p class="content-p">    lines = []</p>
+<p class="content-p">    blank_count = 0</p>
+<p class="content-p">    while blank_count &lt; 2:</p>
+<p class="content-p">        line = input()</p>
+<p class="content-p">        if line == &quot;&quot;:</p>
+<p class="content-p">            blank_count += 1</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            blank_count = 0</p>
+<p class="content-p">            lines.append(line)</p>
+<div class="spacer"></div>
+<p class="content-p">    if not lines:</p>
+<p class="content-p">        print(&quot;Empty entry — not saved.&quot;)</p>
+<p class="content-p">        return</p>
+<div class="spacer"></div>
+<p class="content-p">    entry_text = &quot;\n&quot;.join(lines)</p>
+<p class="content-p">    timestamp = datetime.datetime.now().strftime(&quot;%A, %B %d, %Y at %I:%M %p&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    with open(DIARY_FILE, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        f.write(f&quot;\n{SEPARATOR}\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;DATE: {timestamp}\n&quot;)</p>
+<p class="content-p">        f.write(f&quot;{SEPARATOR}\n&quot;)</p>
+<p class="content-p">        f.write(entry_text + &quot;\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;\nEntry saved on {timestamp}.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def read_all_entries():</p>
+<p class="content-p">    &quot;&quot;&quot;Display all diary entries.&quot;&quot;&quot;</p>
+<p class="content-p">    if not os.path.exists(DIARY_FILE):</p>
+<p class="content-p">        print(&quot;No diary entries yet. Start writing!&quot;)</p>
+<p class="content-p">        return</p>
+<div class="spacer"></div>
+<p class="content-p">    with open(DIARY_FILE, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        content = f.read()</p>
+<div class="spacer"></div>
+<p class="content-p">    if not content.strip():</p>
+<p class="content-p">        print(&quot;Diary is empty.&quot;)</p>
+<p class="content-p">        return</p>
+<div class="spacer"></div>
+<p class="content-p">    print(&quot;\n&quot; + &quot;~&quot; * 60)</p>
+<p class="content-p">    print(&quot;       YOUR DIARY ENTRIES&quot;)</p>
+<p class="content-p">    print(&quot;~&quot; * 60)</p>
+<p class="content-p">    print(content)</p>
+<div class="spacer"></div>
+<p class="content-p">def count_entries():</p>
+<p class="content-p">    &quot;&quot;&quot;Count total number of diary entries.&quot;&quot;&quot;</p>
+<p class="content-p">    if not os.path.exists(DIARY_FILE):</p>
+<p class="content-p">        return 0</p>
+<p class="content-p">    with open(DIARY_FILE, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        content = f.read()</p>
+<p class="content-p">    return content.count(&quot;DATE:&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def search_entries(keyword):</p>
+<p class="content-p">    &quot;&quot;&quot;Search entries containing a keyword.&quot;&quot;&quot;</p>
+<p class="content-p">    if not os.path.exists(DIARY_FILE):</p>
+<p class="content-p">        print(&quot;No diary file found.&quot;)</p>
+<p class="content-p">        return</p>
+<div class="spacer"></div>
+<p class="content-p">    with open(DIARY_FILE, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">        content = f.read()</p>
+<div class="spacer"></div>
+<p class="content-p">    # Split into individual entries</p>
+<p class="content-p">    entries = content.split(SEPARATOR)</p>
+<p class="content-p">    matching = []</p>
+<div class="spacer"></div>
+<p class="content-p">    for i in range(0, len(entries) - 1, 2):</p>
+<p class="content-p">        entry_block = entries[i] + SEPARATOR + entries[i+1] if i+1 &lt; len(entries) else entries[i]</p>
+<p class="content-p">        if keyword.lower() in entry_block.lower():</p>
+<p class="content-p">            matching.append(entry_block)</p>
+<div class="spacer"></div>
+<p class="content-p">    if matching:</p>
+<p class="content-p">        print(f&quot;\nFound {len(matching)} entry(ies) containing &#x27;{keyword}&#x27;:\n&quot;)</p>
+<p class="content-p">        for entry in matching:</p>
+<p class="content-p">            print(SEPARATOR)</p>
+<p class="content-p">            print(entry.strip())</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(f&quot;\nNo entries found containing &#x27;{keyword}&#x27;.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def delete_diary():</p>
+<p class="content-p">    &quot;&quot;&quot;Delete the entire diary (with confirmation).&quot;&quot;&quot;</p>
+<p class="content-p">    if not os.path.exists(DIARY_FILE):</p>
+<p class="content-p">        print(&quot;No diary file to delete.&quot;)</p>
+<p class="content-p">        return</p>
+<p class="content-p">    confirm = input(&quot;Are you SURE you want to delete ALL entries? (type &#x27;DELETE&#x27;): &quot;)</p>
+<p class="content-p">    if confirm == &quot;DELETE&quot;:</p>
+<p class="content-p">        os.remove(DIARY_FILE)</p>
+<p class="content-p">        print(&quot;Diary deleted.&quot;)</p>
+<p class="content-p">    else:</p>
+<p class="content-p">        print(&quot;Deletion cancelled.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def show_menu():</p>
+<p class="content-p">    print(&quot;\n&quot; + &quot;~&quot; * 40)</p>
+<p class="content-p">    print(&quot;       MY PERSONAL DIARY&quot;)</p>
+<p class="content-p">    count = count_entries()</p>
+<p class="content-p">    print(f&quot;       ({count} {&#x27;entry&#x27; if count == 1 else &#x27;entries&#x27;})&quot;)</p>
+<p class="content-p">    print(&quot;~&quot; * 40)</p>
+<p class="content-p">    print(&quot;1. Write New Entry&quot;)</p>
+<p class="content-p">    print(&quot;2. Read All Entries&quot;)</p>
+<p class="content-p">    print(&quot;3. Search Entries&quot;)</p>
+<p class="content-p">    print(&quot;4. Delete All Entries&quot;)</p>
+<p class="content-p">    print(&quot;5. Exit&quot;)</p>
+<p class="content-p">    print(&quot;~&quot; * 40)</p>
+<div class="spacer"></div>
+<p class="content-p">def main():</p>
+<p class="content-p">    print(&quot;Welcome to your Personal Diary!&quot;)</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        show_menu()</p>
+<p class="content-p">        choice = input(&quot;Your choice (1-5): &quot;).strip()</p>
+<p class="content-p">        if choice == &quot;1&quot;:</p>
+<p class="content-p">            write_entry()</p>
+<p class="content-p">        elif choice == &quot;2&quot;:</p>
+<p class="content-p">            read_all_entries()</p>
+<p class="content-p">        elif choice == &quot;3&quot;:</p>
+<p class="content-p">            kw = input(&quot;Search keyword: &quot;).strip()</p>
+<p class="content-p">            if kw:</p>
+<p class="content-p">                search_entries(kw)</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                print(&quot;Please enter a keyword.&quot;)</p>
+<p class="content-p">        elif choice == &quot;4&quot;:</p>
+<p class="content-p">            delete_diary()</p>
+<p class="content-p">        elif choice == &quot;5&quot;:</p>
+<p class="content-p">            print(&quot;Goodbye! Keep writing.&quot;)</p>
+<p class="content-p">            break</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            print(&quot;Invalid choice. Please enter 1-5.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">    main()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== DAYS 1–7 QUICK RECAP ===</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1 — Basics: variables, types, operators, input/print</p>
+<p class="content-p">Day 2 — Conditionals: if/elif/else, comparison/logical operators</p>
+<p class="content-p">Day 3 — Loops: for, while, break, continue, nested loops</p>
+<p class="content-p">Day 4 — Functions: def, parameters, return, scope, docstrings</p>
+<p class="content-p">Day 5 — Lists &amp; Tuples: indexing, slicing, methods, comprehensions</p>
+<p class="content-p">Day 6 — Dicts &amp; Sets: key-value mapping, set operations</p>
+<p class="content-p">Day 7 — Strings: methods, slicing, f-strings, formatting</p>
+<div class="spacer"></div>
+<p class="content-p">FILE HANDLING quick reference:</p>
+<p class="content-p">  open(file, &quot;r&quot;)   — read        open(file, &quot;w&quot;)   — write (overwrites!)</p>
+<p class="content-p">  open(file, &quot;a&quot;)   — append      open(file, &quot;rb&quot;)  — read binary</p>
+<p class="content-p">  with open(...) as f:  — ALWAYS use this</p>
+<p class="content-p">  f.read()          f.readline()  f.readlines()</p>
+<p class="content-p">  f.write(str)      f.writelines(list)</p>
+<p class="content-p">  csv.reader()      csv.DictReader()</p>
+<p class="content-p">  csv.writer()      csv.DictWriter()</p>
+<p class="content-p">  os.path.exists()  os.path.getsize()  os.path.basename()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== WATCH OUT! COMMON FILE HANDLING MISTAKES ===</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 1 — Using &quot;w&quot; mode when you mean to APPEND</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    with open(&quot;log.txt&quot;, &quot;w&quot;) as f:   # ERASES all previous logs!</p>
+<p class="content-p">        f.write(&quot;New event\n&quot;)</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    with open(&quot;log.txt&quot;, &quot;a&quot;) as f:   # adds to end</p>
+<p class="content-p">        f.write(&quot;New event\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 2 — Forgetting to close the file (not using with)</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    f = open(&quot;data.txt&quot;)</p>
+<p class="content-p">    data = f.read()</p>
+<p class="content-p">    # if error here, f never closes!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    with open(&quot;data.txt&quot;) as f:</p>
+<p class="content-p">        data = f.read()   # guaranteed to close</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 3 — Missing newline when writing</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    f.write(&quot;Line 1&quot;)</p>
+<p class="content-p">    f.write(&quot;Line 2&quot;)   # File: &quot;Line 1Line 2&quot;</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    f.write(&quot;Line 1\n&quot;)</p>
+<p class="content-p">    f.write(&quot;Line 2\n&quot;)  # File: &quot;Line 1\nLine 2\n&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 4 — Using readlines() on huge files</p>
+<p class="content-p">  WRONG:  lines = f.readlines()  # loads entire 1GB file into memory!</p>
+<p class="content-p">  RIGHT:  for line in f: ...     # reads one line at a time</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 5 — CSV writing without newline=&quot;&quot;</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    with open(&quot;data.csv&quot;, &quot;w&quot;) as f:      # on Windows: blank rows!</p>
+<p class="content-p">        writer = csv.writer(f)</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    with open(&quot;data.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:</p>
+<p class="content-p">        writer = csv.writer(f)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 6 — Reading a file that doesn&#x27;t exist</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    with open(&quot;missing.txt&quot;) as f:  # FileNotFoundError crash</p>
+<p class="content-p">        data = f.read()</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    import os</p>
+<p class="content-p">    if os.path.exists(&quot;missing.txt&quot;):</p>
+<p class="content-p">        with open(&quot;missing.txt&quot;) as f:</p>
+<p class="content-p">            data = f.read()</p>
+<p class="content-p">    # OR use try/except (covered in Day 9)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 7 — Encoding issues</p>
+<p class="content-p">  WRONG:  open(&quot;file.txt&quot;)          # default encoding varies by OS!</p>
+<p class="content-p">  RIGHT:  open(&quot;file.txt&quot;, encoding=&quot;utf-8&quot;)   # always explicit</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Official Documentation:</p>
+<p class="content-p">  - Python file I/O: https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files</p>
+<p class="content-p">  - csv module: https://docs.python.org/3/library/csv.html</p>
+<p class="content-p">  - os.path: https://docs.python.org/3/library/os.path.html</p>
+<div class="spacer"></div>
+<p class="content-p">Practice Problems:</p>
+<p class="content-p">  - HackerRank: &quot;Python File I/O&quot; challenges</p>
+<p class="content-p">    https://www.hackerrank.com/domains/python?filters%5Bsubdomains%5D%5B%5D=py-text-processing</p>
+<p class="content-p">  - Real Python exercises on file handling</p>
+<p class="content-p">    https://realpython.com/working-with-files-in-python/</p>
+<div class="spacer"></div>
+<p class="content-p">Video Resources:</p>
+<p class="content-p">  - Corey Schafer: Python File Objects Tutorial</p>
+<p class="content-p">    https://www.youtube.com/watch?v=Uh2ebFW8OYM</p>
+<p class="content-p">  - CS Dojo: File Handling in Python</p>
+<p class="content-p">    https://www.youtube.com/watch?v=aequTxAvQq4</p>
+<div class="spacer"></div>
+<p class="content-p">Reading:</p>
+<p class="content-p">  - Real Python: &quot;Reading and Writing Files in Python&quot;</p>
+<p class="content-p">    https://realpython.com/read-write-files-python/</p>
+<p class="content-p">  - Real Python: &quot;Working with CSV Files in Python&quot;</p>
+<p class="content-p">    https://realpython.com/python-csv/</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">After completing Day 8 you can:</p>
+<p class="content-p">  [x] Open files in all major modes (r, w, a, rb)</p>
+<p class="content-p">  [x] Use with open() for safe, automatic file closing</p>
+<p class="content-p">  [x] Read files using read(), readline(), readlines(), and iteration</p>
+<p class="content-p">  [x] Write and append strings and lists to files</p>
+<p class="content-p">  [x] Use os.path.exists(), basename(), join() for file management</p>
+<p class="content-p">  [x] Read and write CSV files using both csv.reader/writer and DictReader/DictWriter</p>
+<p class="content-p">  [x] Build a diary application with timestamped entries and keyword search</p>
+<p class="content-p">  [x] Avoid common pitfalls like overwriting with &quot;w&quot; or missing newlines</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">================================================================================</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day7.html" class="nav-btn prev-btn">&#8592; Day 7</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day9.html" class="nav-btn next-btn">Day 9 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

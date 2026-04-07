@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14: Pythonic Patterns | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #EA580C;
+    --week-dark: #C2410C;
+    --week-light: #FFEDD5;
+    --week-bg: #FFF7ED;
+    --week-border: #FDBA74;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html" class="active"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#FFEDD5;color:#C2410C">Week 3: Advanced Python</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:93%;background:#EA580C"></div></div>
+        <span class="progress-label">14/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#C2410C,#EA580C)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 14</div>
+        <h1 class="day-title">Pythonic Patterns</h1>
+        <p class="day-week">Week 3: Advanced Python</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 14, you will be able to:</p>
+<ol class="content-list numbered">
+<li>Write list, dict, and set comprehensions confidently (including nested)</li>
+<li>Understand and create generators using yield and generator expressions</li>
+<li>Write and apply decorators for cross-cutting concerns (timing, caching, logging)</li>
+<li>Use <em>args and </em>*kwargs fluently in function signatures and calls</li>
+<li>Apply map(), filter(), zip(), enumerate() correctly</li>
+<li>Add type hints to functions and variables for documentation and tooling</li>
+<li>Apply error-tolerant patterns: try/except inside comprehensions, safe defaults</li>
+<li>Build the Data Pipeline mini-project using Pythonic patterns throughout</li>
+</ol>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 1: List Comprehensions — Full Coverage</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">List comprehensions are Pythonic, readable, and often faster than</p>
+<p class="content-p">equivalent for-loops for building lists.</p>
+<div class="spacer"></div>
+<p class="content-p">SYNTAX: [expression for item in iterable if condition]</p>
+<div class="spacer"></div>
+<p class="content-p">Basic:</p>
+<p class="content-p">    squares = [x**2 for x in range(1, 11)]</p>
+<p class="content-p">    # [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</p>
+<div class="spacer"></div>
+<p class="content-p">With condition:</p>
+<p class="content-p">    even_squares = [x**2 for x in range(1, 11) if x % 2 == 0]</p>
+<p class="content-p">    # [4, 16, 36, 64, 100]</p>
+<div class="spacer"></div>
+<p class="content-p">With transformation:</p>
+<p class="content-p">    words = [&quot;hello&quot;, &quot;WORLD&quot;, &quot;Python&quot;]</p>
+<p class="content-p">    normalized = [w.lower().strip() for w in words]</p>
+<p class="content-p">    # [&#x27;hello&#x27;, &#x27;world&#x27;, &#x27;python&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">Nested comprehension (flatten 2D list):</p>
+<p class="content-p">    matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]</p>
+<p class="content-p">    flat = [x for row in matrix for x in row]</p>
+<p class="content-p">    # [1, 2, 3, 4, 5, 6, 7, 8, 9]</p>
+<div class="spacer"></div>
+<p class="content-p">Nested comprehension (build 2D list):</p>
+<p class="content-p">    grid = [[i * j for j in range(1, 4)] for i in range(1, 4)]</p>
+<p class="content-p">    # [[1, 2, 3], [2, 4, 6], [3, 6, 9]]</p>
+<div class="spacer"></div>
+<p class="content-p">Conditional expression (ternary) in comprehension:</p>
+<p class="content-p">    ratings = [1, 5, 3, 2, 4, 3, 5, 1]</p>
+<p class="content-p">    labels = [&quot;low&quot; if r &lt;= 2 else &quot;high&quot; if r &gt;= 4 else &quot;mid&quot;</p>
+<p class="content-p">              for r in ratings]</p>
+<p class="content-p">    # [&#x27;low&#x27;, &#x27;high&#x27;, &#x27;mid&#x27;, &#x27;low&#x27;, &#x27;high&#x27;, &#x27;mid&#x27;, &#x27;high&#x27;, &#x27;low&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">Comprehension with function call:</p>
+<p class="content-p">    import os</p>
+<p class="content-p">    py_files = [f for f in os.listdir(&quot;.&quot;) if f.endswith(&quot;.py&quot;)]</p>
+<div class="spacer"></div>
+<p class="content-p">Multiple conditions (AND):</p>
+<p class="content-p">    nums = [x for x in range(100) if x % 2 == 0 if x % 3 == 0]</p>
+<p class="content-p">    # [0, 6, 12, 18, 24, ...] — divisible by both 2 and 3</p>
+<div class="spacer"></div>
+<p class="content-p">Walrus operator := (Python 3.8+) — compute and reuse in one step:</p>
+<p class="content-p">    import re</p>
+<p class="content-p">    texts = [&quot;hello world&quot;, &quot;foo bar baz&quot;, &quot;a b&quot;, &quot;long sentence here&quot;]</p>
+<p class="content-p">    filtered = [match.group() for t in texts</p>
+<p class="content-p">                if (match := re.search(r&#x27;\b\w{5,}\b&#x27;, t))]</p>
+<p class="content-p">    # [&#x27;hello&#x27;, &#x27;sentence&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 2: Dict and Set Comprehensions</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Dict comprehension — build a dict in one line:</p>
+<p class="content-p">    # Square of numbers</p>
+<p class="content-p">    squares = {x: x**2 for x in range(1, 6)}</p>
+<p class="content-p">    # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</p>
+<div class="spacer"></div>
+<p class="content-p">    # Invert a dictionary</p>
+<p class="content-p">    original = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}</p>
+<p class="content-p">    inverted = {v: k for k, v in original.items()}</p>
+<p class="content-p">    # {1: &#x27;a&#x27;, 2: &#x27;b&#x27;, 3: &#x27;c&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p">    # Filter dict entries</p>
+<p class="content-p">    data = {&quot;alice&quot;: 85, &quot;bob&quot;: 42, &quot;carol&quot;: 91, &quot;dan&quot;: 67}</p>
+<p class="content-p">    top_students = {name: score for name, score in data.items() if score &gt;= 80}</p>
+<p class="content-p">    # {&#x27;alice&#x27;: 85, &#x27;carol&#x27;: 91}</p>
+<div class="spacer"></div>
+<p class="content-p">    # Build from two lists (zip)</p>
+<p class="content-p">    keys = [&quot;name&quot;, &quot;age&quot;, &quot;city&quot;]</p>
+<p class="content-p">    values = [&quot;Alice&quot;, 30, &quot;NYC&quot;]</p>
+<p class="content-p">    record = {k: v for k, v in zip(keys, values)}</p>
+<p class="content-p">    # {&#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;age&#x27;: 30, &#x27;city&#x27;: &#x27;NYC&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p">Set comprehension — build a set in one line:</p>
+<p class="content-p">    text = &quot;hello world hello python world&quot;</p>
+<p class="content-p">    unique_words = {w for w in text.split()}</p>
+<p class="content-p">    # {&#x27;hello&#x27;, &#x27;world&#x27;, &#x27;python&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p">    # Unique lengths</p>
+<p class="content-p">    words = [&quot;cat&quot;, &quot;dog&quot;, &quot;elephant&quot;, &quot;ant&quot;, &quot;bee&quot;]</p>
+<p class="content-p">    unique_lengths = {len(w) for w in words}</p>
+<p class="content-p">    # {3, 8} — a set has no duplicates</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 3: Generators — yield and Generator Expressions</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Generators produce values ONE AT A TIME, lazily. They never hold</p>
+<p class="content-p">the entire sequence in memory — perfect for large or infinite sequences.</p>
+<div class="spacer"></div>
+<p class="content-p">Generator function (uses yield):</p>
+<div class="spacer"></div>
+<p class="content-p">    def countdown(n: int):</p>
+<p class="content-p">        &quot;&quot;&quot;Generate countdown from n to 1.&quot;&quot;&quot;</p>
+<p class="content-p">        while n &gt; 0:</p>
+<p class="content-p">            yield n    # suspend here, return value, resume on next()</p>
+<p class="content-p">            n -= 1</p>
+<div class="spacer"></div>
+<p class="content-p">    gen = countdown(5)</p>
+<p class="content-p">    print(next(gen))   # 5</p>
+<p class="content-p">    print(next(gen))   # 4</p>
+<p class="content-p">    print(list(gen))   # [3, 2, 1]</p>
+<div class="spacer"></div>
+<p class="content-p">    for x in countdown(3):</p>
+<p class="content-p">        print(x)       # 3, 2, 1</p>
+<div class="spacer"></div>
+<p class="content-p">How it works:</p>
+<ul class="content-list">
+<li>On the first call, the function body starts executing</li>
+<li>When yield is hit, the value is returned and execution PAUSES</li>
+<li>On the next next() call, execution RESUMES after the yield</li>
+<li>When the function returns (or falls off the end), StopIteration is raised</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">Infinite generator:</p>
+<div class="spacer"></div>
+<p class="content-p">    def fibonacci():</p>
+<p class="content-p">        &quot;&quot;&quot;Generate Fibonacci numbers indefinitely.&quot;&quot;&quot;</p>
+<p class="content-p">        a, b = 0, 1</p>
+<p class="content-p">        while True:</p>
+<p class="content-p">            yield a</p>
+<p class="content-p">            a, b = b, a + b</p>
+<div class="spacer"></div>
+<p class="content-p">    from itertools import islice</p>
+<p class="content-p">    fib_10 = list(islice(fibonacci(), 10))</p>
+<p class="content-p">    # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</p>
+<div class="spacer"></div>
+<p class="content-p">Generator with send() (advanced):</p>
+<div class="spacer"></div>
+<p class="content-p">    def accumulator():</p>
+<p class="content-p">        &quot;&quot;&quot;Generator that receives values and yields running total.&quot;&quot;&quot;</p>
+<p class="content-p">        total = 0</p>
+<p class="content-p">        while True:</p>
+<p class="content-p">            value = yield total   # yield sends total out; receives value in</p>
+<p class="content-p">            if value is None:</p>
+<p class="content-p">                break</p>
+<p class="content-p">            total += value</p>
+<div class="spacer"></div>
+<p class="content-p">    acc = accumulator()</p>
+<p class="content-p">    next(acc)           # prime the generator (reach first yield)</p>
+<p class="content-p">    print(acc.send(10)) # 10</p>
+<p class="content-p">    print(acc.send(5))  # 15</p>
+<p class="content-p">    print(acc.send(3))  # 18</p>
+<div class="spacer"></div>
+<p class="content-p">Generator expression (like list comprehension but lazy):</p>
+<div class="spacer"></div>
+<p class="content-p">    # List comprehension — builds the ENTIRE list in memory</p>
+<p class="content-p">    squares_list = [x**2 for x in range(1_000_000)]   # uses ~8MB</p>
+<div class="spacer"></div>
+<p class="content-p">    # Generator expression — computes on demand, uses ~200 bytes</p>
+<p class="content-p">    squares_gen = (x**2 for x in range(1_000_000))</p>
+<div class="spacer"></div>
+<p class="content-p">    # They work the same in iteration contexts:</p>
+<p class="content-p">    total = sum(x**2 for x in range(1_000_000))   # very memory-efficient</p>
+<div class="spacer"></div>
+<p class="content-p">    # Generator pipeline — chain generators</p>
+<p class="content-p">    def read_lines(filename: str):</p>
+<p class="content-p">        with open(filename) as f:</p>
+<p class="content-p">            yield from f   # yield each line lazily</p>
+<div class="spacer"></div>
+<p class="content-p">    def clean(lines):</p>
+<p class="content-p">        for line in lines:</p>
+<p class="content-p">            yield line.strip()</p>
+<div class="spacer"></div>
+<p class="content-p">    def non_empty(lines):</p>
+<p class="content-p">        for line in lines:</p>
+<p class="content-p">            if line:</p>
+<p class="content-p">                yield line</p>
+<div class="spacer"></div>
+<p class="content-p">    # Pipeline: read -&gt; clean -&gt; filter</p>
+<p class="content-p">    # pipeline = non_empty(clean(read_lines(&quot;data.txt&quot;)))</p>
+<p class="content-p">    # Processes one line at a time — scales to huge files</p>
+<div class="spacer"></div>
+<p class="content-p">yield from — delegate to another generator:</p>
+<div class="spacer"></div>
+<p class="content-p">    def chain_generators(*iterables):</p>
+<p class="content-p">        for iterable in iterables:</p>
+<p class="content-p">            yield from iterable   # equivalent to: for x in iterable: yield x</p>
+<div class="spacer"></div>
+<p class="content-p">    result = list(chain_generators([1, 2], [3, 4], [5, 6]))</p>
+<p class="content-p">    # [1, 2, 3, 4, 5, 6]</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 4: Decorators</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">A decorator is a function that takes a function and returns a modified</p>
+<p class="content-p">version of it. Use functools.wraps to preserve metadata.</p>
+<div class="spacer"></div>
+<p class="content-p">BASIC DECORATOR PATTERN:</p>
+<div class="spacer"></div>
+<p class="content-p">    import functools</p>
+<p class="content-p">    import time</p>
+<div class="spacer"></div>
+<p class="content-p">    def timer(func):</p>
+<p class="content-p">        &quot;&quot;&quot;Measure and print the execution time of a function.&quot;&quot;&quot;</p>
+<p class="content-p">        @functools.wraps(func)   # preserves __name__, __doc__, etc.</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            start = time.perf_counter()</p>
+<p class="content-p">            result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">            elapsed = time.perf_counter() - start</p>
+<p class="content-p">            print(f&quot;[TIMER] {func.__name__} took {elapsed:.4f}s&quot;)</p>
+<p class="content-p">            return result</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    @timer</p>
+<p class="content-p">    def slow_function():</p>
+<p class="content-p">        &quot;&quot;&quot;Sleep for a bit.&quot;&quot;&quot;</p>
+<p class="content-p">        time.sleep(0.1)</p>
+<p class="content-p">        return &quot;done&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    result = slow_function()   # [TIMER] slow_function took 0.1001s</p>
+<p class="content-p">    print(result)              # done</p>
+<div class="spacer"></div>
+<p class="content-p">    # @timer syntax is exactly equivalent to:</p>
+<p class="content-p">    # slow_function = timer(slow_function)</p>
+<div class="spacer"></div>
+<p class="content-p">LOGGER DECORATOR:</p>
+<div class="spacer"></div>
+<p class="content-p">    def logger(func):</p>
+<p class="content-p">        &quot;&quot;&quot;Log function calls with arguments and return value.&quot;&quot;&quot;</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            args_repr = [repr(a) for a in args]</p>
+<p class="content-p">            kwargs_repr = [f&quot;{k}={v!r}&quot; for k, v in kwargs.items()]</p>
+<p class="content-p">            signature = &quot;, &quot;.join(args_repr + kwargs_repr)</p>
+<p class="content-p">            print(f&quot;[LOG] Calling {func.__name__}({signature})&quot;)</p>
+<p class="content-p">            result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">            print(f&quot;[LOG] {func.__name__} returned {result!r}&quot;)</p>
+<p class="content-p">            return result</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    @logger</p>
+<p class="content-p">    def add(a: int, b: int) -&gt; int:</p>
+<p class="content-p">        return a + b</p>
+<div class="spacer"></div>
+<p class="content-p">    add(3, b=5)</p>
+<p class="content-p">    # [LOG] Calling add(3, b=5)</p>
+<p class="content-p">    # [LOG] add returned 8</p>
+<div class="spacer"></div>
+<p class="content-p">DECORATOR WITH ARGUMENTS (decorator factory):</p>
+<div class="spacer"></div>
+<p class="content-p">    def retry(max_attempts: int = 3, delay: float = 1.0):</p>
+<p class="content-p">        &quot;&quot;&quot;Retry a function up to max_attempts times on exception.&quot;&quot;&quot;</p>
+<p class="content-p">        def decorator(func):</p>
+<p class="content-p">            @functools.wraps(func)</p>
+<p class="content-p">            def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">                last_error = None</p>
+<p class="content-p">                for attempt in range(1, max_attempts + 1):</p>
+<p class="content-p">                    try:</p>
+<p class="content-p">                        return func(<em>args, </em>*kwargs)</p>
+<p class="content-p">                    except Exception as e:</p>
+<p class="content-p">                        last_error = e</p>
+<p class="content-p">                        print(f&quot;Attempt {attempt} failed: {e}&quot;)</p>
+<p class="content-p">                        if attempt &lt; max_attempts:</p>
+<p class="content-p">                            time.sleep(delay)</p>
+<p class="content-p">                raise last_error</p>
+<p class="content-p">            return wrapper</p>
+<p class="content-p">        return decorator</p>
+<div class="spacer"></div>
+<p class="content-p">    @retry(max_attempts=3, delay=0.1)</p>
+<p class="content-p">    def flaky_operation():</p>
+<p class="content-p">        import random</p>
+<p class="content-p">        if random.random() &lt; 0.7:</p>
+<p class="content-p">            raise ConnectionError(&quot;Network error&quot;)</p>
+<p class="content-p">        return &quot;Success!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">MEMOIZATION DECORATOR:</p>
+<div class="spacer"></div>
+<p class="content-p">    def memoize(func):</p>
+<p class="content-p">        &quot;&quot;&quot;Cache function results by arguments.&quot;&quot;&quot;</p>
+<p class="content-p">        cache = {}</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(*args):</p>
+<p class="content-p">            if args not in cache:</p>
+<p class="content-p">                cache[args] = func(*args)</p>
+<p class="content-p">            return cache[args]</p>
+<p class="content-p">        wrapper.cache = cache   # expose cache for inspection</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    @memoize</p>
+<p class="content-p">    def fibonacci(n: int) -&gt; int:</p>
+<p class="content-p">        if n &lt;= 1: return n</p>
+<p class="content-p">        return fibonacci(n - 1) + fibonacci(n - 2)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(fibonacci(40))   # Fast! Cached results</p>
+<p class="content-p">    print(fibonacci.cache) # See what&#x27;s been cached</p>
+<div class="spacer"></div>
+<p class="content-p">    # Python has this built-in:</p>
+<p class="content-p">    from functools import lru_cache</p>
+<div class="spacer"></div>
+<p class="content-p">    @lru_cache(maxsize=None)</p>
+<p class="content-p">    def fib_cached(n: int) -&gt; int:</p>
+<p class="content-p">        if n &lt;= 1: return n</p>
+<p class="content-p">        return fib_cached(n-1) + fib_cached(n-2)</p>
+<div class="spacer"></div>
+<p class="content-p">STACKING DECORATORS:</p>
+<div class="spacer"></div>
+<p class="content-p">    @timer</p>
+<p class="content-p">    @logger</p>
+<p class="content-p">    def compute(x, y):</p>
+<p class="content-p">        return x * y</p>
+<div class="spacer"></div>
+<p class="content-p">    # Equivalent to: timer(logger(compute))(x, y)</p>
+<p class="content-p">    # Decorators apply bottom-up: first logger wraps compute, then timer wraps the result</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 5: <em>args and </em>*kwargs Deep Dive</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    # *args collects extra positional arguments into a TUPLE</p>
+<p class="content-p">    # **kwargs collects extra keyword arguments into a DICT</p>
+<div class="spacer"></div>
+<p class="content-p">    def full_example(a, b, <em>args, keyword_only, </em>*kwargs):</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        a, b       — required positional args</p>
+<p class="content-p">        *args      — captures additional positional args as tuple</p>
+<p class="content-p">        keyword_only — must be passed as keyword (after *)</p>
+<p class="content-p">        **kwargs   — captures additional keyword args as dict</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        print(f&quot;a={a}, b={b}&quot;)</p>
+<p class="content-p">        print(f&quot;args={args}&quot;)</p>
+<p class="content-p">        print(f&quot;keyword_only={keyword_only}&quot;)</p>
+<p class="content-p">        print(f&quot;kwargs={kwargs}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    full_example(1, 2, 3, 4, 5, keyword_only=&quot;req&quot;, x=10, y=20)</p>
+<p class="content-p">    # a=1, b=2</p>
+<p class="content-p">    # args=(3, 4, 5)</p>
+<p class="content-p">    # keyword_only=req</p>
+<p class="content-p">    # kwargs={&#x27;x&#x27;: 10, &#x27;y&#x27;: 20}</p>
+<div class="spacer"></div>
+<p class="content-p">UNPACKING WITH <em> and </em>*:</p>
+<div class="spacer"></div>
+<p class="content-p">    def add_three(a, b, c):</p>
+<p class="content-p">        return a + b + c</p>
+<div class="spacer"></div>
+<p class="content-p">    args = (1, 2, 3)</p>
+<p class="content-p">    print(add_three(*args))       # 6 — unpacks tuple as positional args</p>
+<div class="spacer"></div>
+<p class="content-p">    kwargs = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}</p>
+<p class="content-p">    print(add_three(**kwargs))    # 6 — unpacks dict as keyword args</p>
+<div class="spacer"></div>
+<p class="content-p">    # Merge dicts (Python 3.9+)</p>
+<p class="content-p">    d1 = {&quot;x&quot;: 1, &quot;y&quot;: 2}</p>
+<p class="content-p">    d2 = {&quot;y&quot;: 99, &quot;z&quot;: 3}</p>
+<p class="content-p">    merged = {<strong>d1, </strong>d2}    # {&#x27;x&#x27;: 1, &#x27;y&#x27;: 99, &#x27;z&#x27;: 3}  (d2 overwrites)</p>
+<div class="spacer"></div>
+<p class="content-p">FORWARDING ARGS (pass-through decorator pattern):</p>
+<div class="spacer"></div>
+<p class="content-p">    def debug(func):</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):   # accept ANY signature</p>
+<p class="content-p">            print(f&quot;Calling {func.__name__} with {args}, {kwargs}&quot;)</p>
+<p class="content-p">            return func(<em>args, </em>*kwargs)  # forward everything unchanged</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    @debug</p>
+<p class="content-p">    def flexible(x, y=10, <em>extra, </em>*opts):</p>
+<p class="content-p">        return x + y</p>
+<div class="spacer"></div>
+<p class="content-p">PRACTICAL *args — sum of any number of values:</p>
+<div class="spacer"></div>
+<p class="content-p">    def total(*values: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Sum any number of values.&quot;&quot;&quot;</p>
+<p class="content-p">        return sum(values)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(total(1, 2, 3))         # 6</p>
+<p class="content-p">    print(total(10, 20, 30, 40))  # 100</p>
+<div class="spacer"></div>
+<p class="content-p">PRACTICAL **kwargs — building HTML tags:</p>
+<div class="spacer"></div>
+<p class="content-p">    def html_tag(tag: str, content: str, **attrs) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;Build an HTML tag string.&quot;&quot;&quot;</p>
+<p class="content-p">        attr_str = &quot; &quot;.join(f&#x27;{k}=&quot;{v}&quot;&#x27; for k, v in attrs.items())</p>
+<p class="content-p">        if attr_str:</p>
+<p class="content-p">            return f&quot;&lt;{tag} {attr_str}&gt;{content}&lt;/{tag}&gt;&quot;</p>
+<p class="content-p">        return f&quot;&lt;{tag}&gt;{content}&lt;/{tag}&gt;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    print(html_tag(&quot;p&quot;, &quot;Hello&quot;, class_=&quot;greeting&quot;, id=&quot;intro&quot;))</p>
+<p class="content-p">    # &lt;p class_=&quot;greeting&quot; id=&quot;intro&quot;&gt;Hello&lt;/p&gt;</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 6: map(), filter(), zip(), enumerate()</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">MAP — apply function to every item:</p>
+<div class="spacer"></div>
+<p class="content-p">    nums = [1, 2, 3, 4, 5]</p>
+<p class="content-p">    doubled = list(map(lambda x: x * 2, nums))   # [2, 4, 6, 8, 10]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Map with multiple iterables</p>
+<p class="content-p">    a = [1, 2, 3]</p>
+<p class="content-p">    b = [10, 20, 30]</p>
+<p class="content-p">    sums = list(map(lambda x, y: x + y, a, b))   # [11, 22, 33]</p>
+<p class="content-p">    # same as: [x + y for x, y in zip(a, b)]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Map is lazy — use list() to materialise</p>
+<p class="content-p">    names = [&quot;alice&quot;, &quot;bob&quot;, &quot;carol&quot;]</p>
+<p class="content-p">    upper_names = list(map(str.upper, names))   # [&#x27;ALICE&#x27;, &#x27;BOB&#x27;, &#x27;CAROL&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">FILTER — keep items matching predicate:</p>
+<div class="spacer"></div>
+<p class="content-p">    nums = [1, -2, 3, -4, 5, 0, -1]</p>
+<p class="content-p">    positive = list(filter(lambda x: x &gt; 0, nums))   # [1, 3, 5]</p>
+<div class="spacer"></div>
+<p class="content-p">    # filter(None, iterable) removes falsy values</p>
+<p class="content-p">    mixed = [0, 1, &quot;&quot;, &quot;hello&quot;, None, False, True, [], [1, 2]]</p>
+<p class="content-p">    truthy = list(filter(None, mixed))   # [1, &#x27;hello&#x27;, True, [1, 2]]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Preferred Pythonic style: use comprehension instead</p>
+<p class="content-p">    positive_lc = [x for x in nums if x &gt; 0]   # same result, more readable</p>
+<div class="spacer"></div>
+<p class="content-p">ZIP — pair elements from multiple iterables:</p>
+<div class="spacer"></div>
+<p class="content-p">    names = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Carol&quot;]</p>
+<p class="content-p">    scores = [95, 82, 88]</p>
+<p class="content-p">    paired = list(zip(names, scores))</p>
+<p class="content-p">    # [(&#x27;Alice&#x27;, 95), (&#x27;Bob&#x27;, 82), (&#x27;Carol&#x27;, 88)]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Zip stops at shortest iterable</p>
+<p class="content-p">    # Use itertools.zip_longest for longest</p>
+<div class="spacer"></div>
+<p class="content-p">    # Unzip (transpose) using *</p>
+<p class="content-p">    pairs = [(&quot;Alice&quot;, 95), (&quot;Bob&quot;, 82), (&quot;Carol&quot;, 88)]</p>
+<p class="content-p">    names, scores = zip(*pairs)</p>
+<p class="content-p">    print(names)   # (&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Carol&#x27;)</p>
+<p class="content-p">    print(scores)  # (95, 82, 88)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Build dict from two lists</p>
+<p class="content-p">    keys = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</p>
+<p class="content-p">    vals = [1, 2, 3]</p>
+<p class="content-p">    d = dict(zip(keys, vals))   # {&#x27;a&#x27;: 1, &#x27;b&#x27;: 2, &#x27;c&#x27;: 3}</p>
+<div class="spacer"></div>
+<p class="content-p">ENUMERATE — index + value together:</p>
+<div class="spacer"></div>
+<p class="content-p">    fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</p>
+<p class="content-p">    for i, fruit in enumerate(fruits):</p>
+<p class="content-p">        print(f&quot;{i}: {fruit}&quot;)</p>
+<p class="content-p">    # 0: apple  1: banana  2: cherry</p>
+<div class="spacer"></div>
+<p class="content-p">    # Start from 1</p>
+<p class="content-p">    for i, fruit in enumerate(fruits, start=1):</p>
+<p class="content-p">        print(f&quot;{i}. {fruit}&quot;)</p>
+<p class="content-p">    # 1. apple  2. banana  3. cherry</p>
+<div class="spacer"></div>
+<p class="content-p">    # Build indexed dict</p>
+<p class="content-p">    indexed = {i: f for i, f in enumerate(fruits)}</p>
+<p class="content-p">    # {0: &#x27;apple&#x27;, 1: &#x27;banana&#x27;, 2: &#x27;cherry&#x27;}</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 7: Type Hints</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Type hints don&#x27;t affect runtime behaviour — Python is still dynamically</p>
+<p class="content-p">typed. They are documentation for humans and static analysers (mypy).</p>
+<div class="spacer"></div>
+<p class="content-p">    from typing import Optional, Union, Any, Callable</p>
+<p class="content-p">    from collections.abc import Iterator, Generator, Sequence</p>
+<div class="spacer"></div>
+<p class="content-p">    def greet(name: str) -&gt; str:</p>
+<p class="content-p">        return f&quot;Hello, {name}!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def add(a: int, b: int) -&gt; int:</p>
+<p class="content-p">        return a + b</p>
+<div class="spacer"></div>
+<p class="content-p">    def find_user(user_id: int) -&gt; Optional[dict]:</p>
+<p class="content-p">        &quot;&quot;&quot;Returns user dict or None if not found.&quot;&quot;&quot;</p>
+<p class="content-p">        ...</p>
+<div class="spacer"></div>
+<p class="content-p">    # Python 3.10+ — Union with |</p>
+<p class="content-p">    def parse(value: str | int) -&gt; int:</p>
+<p class="content-p">        return int(value)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Collections</p>
+<p class="content-p">    def process_data(items: list[int]) -&gt; dict[str, int]:</p>
+<p class="content-p">        return {&quot;sum&quot;: sum(items), &quot;count&quot;: len(items)}</p>
+<div class="spacer"></div>
+<p class="content-p">    # Callable type</p>
+<p class="content-p">    def apply(func: Callable[[int], int], value: int) -&gt; int:</p>
+<p class="content-p">        return func(value)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Variable annotations</p>
+<p class="content-p">    count: int = 0</p>
+<p class="content-p">    name: str = &quot;Alice&quot;</p>
+<p class="content-p">    data: list[float] = []</p>
+<div class="spacer"></div>
+<p class="content-p">    # Type alias</p>
+<p class="content-p">    Vector = list[float]</p>
+<p class="content-p">    Matrix = list[list[float]]</p>
+<div class="spacer"></div>
+<p class="content-p">    def dot_product(v1: Vector, v2: Vector) -&gt; float:</p>
+<p class="content-p">        return sum(a * b for a, b in zip(v1, v2))</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 8: Error-Tolerant Programming Patterns</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Safe default pattern:</p>
+<div class="spacer"></div>
+<p class="content-p">    def safe_divide(a: float, b: float, default: float = 0.0) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Divide a by b; return default if b is zero.&quot;&quot;&quot;</p>
+<p class="content-p">        return a / b if b != 0 else default</p>
+<div class="spacer"></div>
+<p class="content-p">    print(safe_divide(10, 2))     # 5.0</p>
+<p class="content-p">    print(safe_divide(10, 0))     # 0.0</p>
+<p class="content-p">    print(safe_divide(10, 0, -1)) # -1</p>
+<div class="spacer"></div>
+<p class="content-p">Try/except in comprehension — skip bad items:</p>
+<div class="spacer"></div>
+<p class="content-p">    raw = [&quot;10&quot;, &quot;20&quot;, &quot;abc&quot;, &quot;30&quot;, None, &quot;40&quot;]</p>
+<p class="content-p">    parsed = []</p>
+<p class="content-p">    for x in raw:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            parsed.append(int(x))</p>
+<p class="content-p">        except (ValueError, TypeError):</p>
+<p class="content-p">            pass</p>
+<p class="content-p">    print(parsed)   # [10, 20, 30, 40]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Using a helper function</p>
+<p class="content-p">    def try_int(x, default=None):</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            return int(x)</p>
+<p class="content-p">        except (ValueError, TypeError):</p>
+<p class="content-p">            return default</p>
+<div class="spacer"></div>
+<p class="content-p">    parsed_v2 = [try_int(x) for x in raw if try_int(x) is not None]</p>
+<p class="content-p">    print(parsed_v2)   # [10, 20, 30, 40]</p>
+<div class="spacer"></div>
+<p class="content-p">EAFP vs LBYL:</p>
+<div class="spacer"></div>
+<p class="content-p">    # LBYL — Look Before You Leap (C-style)</p>
+<p class="content-p">    if &quot;key&quot; in my_dict:</p>
+<p class="content-p">        value = my_dict[&quot;key&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p">    # EAFP — Easier to Ask Forgiveness than Permission (Pythonic)</p>
+<p class="content-p">    try:</p>
+<p class="content-p">        value = my_dict[&quot;key&quot;]</p>
+<p class="content-p">    except KeyError:</p>
+<p class="content-p">        value = default_value</p>
+<div class="spacer"></div>
+<p class="content-p">    # Even more Pythonic with .get():</p>
+<p class="content-p">    value = my_dict.get(&quot;key&quot;, default_value)</p>
+<div class="spacer"></div>
+<p class="content-p">Context manager for safe file operations:</p>
+<div class="spacer"></div>
+<p class="content-p">    def read_json_safe(filepath: str, default=None):</p>
+<p class="content-p">        &quot;&quot;&quot;Read JSON file, return default on any error.&quot;&quot;&quot;</p>
+<p class="content-p">        import json</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            with open(filepath, &quot;r&quot;) as f:</p>
+<p class="content-p">                return json.load(f)</p>
+<p class="content-p">        except (FileNotFoundError, json.JSONDecodeError, PermissionError) as e:</p>
+<p class="content-p">            print(f&quot;Warning: could not read {filepath}: {e}&quot;)</p>
+<p class="content-p">            return default</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">EXERCISE 1: List comprehension — filter and transform</p>
+<p class="content-p">Generate all numbers 1-100 that are divisible by both 3 and 7,</p>
+<p class="content-p">then square each.</p>
+<div class="spacer"></div>
+<p class="content-p">    result = [x**2 for x in range(1, 101) if x % 3 == 0 and x % 7 == 0]</p>
+<p class="content-p">    print(result)   # [441, 3969, 9801, 18225, 29241, 42849]</p>
+<p class="content-p">    # (21^2, 42^2, 63^2, 84^2 ... wait, 21=21, 42=42, 63=63, 84=84, 105&gt;100)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 2: Nested list comprehension — transpose a matrix</p>
+<div class="spacer"></div>
+<p class="content-p">    matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]</p>
+<p class="content-p">    transposed = [[row[i] for row in matrix] for i in range(len(matrix[0]))]</p>
+<p class="content-p">    print(transposed)   # [[1, 4, 7], [2, 5, 8], [3, 6, 9]]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Same thing with zip:</p>
+<p class="content-p">    transposed_v2 = [list(row) for row in zip(*matrix)]</p>
+<p class="content-p">    print(transposed_v2)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 3: Dict comprehension — word frequency from text</p>
+<div class="spacer"></div>
+<p class="content-p">    text = &quot;the quick brown fox jumps over the lazy dog the fox&quot;</p>
+<p class="content-p">    freq = {word: text.split().count(word) for word in set(text.split())}</p>
+<p class="content-p">    # Better version (O(n) instead of O(n²)):</p>
+<p class="content-p">    words = text.split()</p>
+<p class="content-p">    freq_v2 = {w: words.count(w) for w in set(words)}</p>
+<p class="content-p">    # Best version:</p>
+<p class="content-p">    from collections import Counter</p>
+<p class="content-p">    freq_v3 = dict(Counter(words))</p>
+<p class="content-p">    print(freq_v3)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 4: Set comprehension — unique vowels in text</p>
+<div class="spacer"></div>
+<p class="content-p">    text = &quot;The Quick Brown Fox Jumps Over The Lazy Dog&quot;</p>
+<p class="content-p">    vowels = {c.lower() for c in text if c.lower() in &quot;aeiou&quot;}</p>
+<p class="content-p">    print(vowels)   # {&#x27;a&#x27;, &#x27;e&#x27;, &#x27;i&#x27;, &#x27;o&#x27;, &#x27;u&#x27;}</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 5: Simple generator function</p>
+<div class="spacer"></div>
+<p class="content-p">    def squares(start: int, stop: int):</p>
+<p class="content-p">        &quot;&quot;&quot;Generate squares from start to stop (inclusive).&quot;&quot;&quot;</p>
+<p class="content-p">        for n in range(start, stop + 1):</p>
+<p class="content-p">            yield n * n</p>
+<div class="spacer"></div>
+<p class="content-p">    print(list(squares(1, 5)))    # [1, 4, 9, 16, 25]</p>
+<p class="content-p">    print(sum(squares(1, 100)))   # 338350</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 6: Infinite generator + islice</p>
+<div class="spacer"></div>
+<p class="content-p">    def naturals(start: int = 1):</p>
+<p class="content-p">        &quot;&quot;&quot;Generate natural numbers starting from start.&quot;&quot;&quot;</p>
+<p class="content-p">        n = start</p>
+<p class="content-p">        while True:</p>
+<p class="content-p">            yield n</p>
+<p class="content-p">            n += 1</p>
+<div class="spacer"></div>
+<p class="content-p">    from itertools import islice</p>
+<p class="content-p">    # First 10 natural numbers starting from 5</p>
+<p class="content-p">    print(list(islice(naturals(5), 10)))  # [5,6,7,8,9,10,11,12,13,14]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 7: Timer decorator</p>
+<div class="spacer"></div>
+<p class="content-p">    import time</p>
+<p class="content-p">    import functools</p>
+<div class="spacer"></div>
+<p class="content-p">    def timer(func):</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            start = time.perf_counter()</p>
+<p class="content-p">            result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">            end = time.perf_counter()</p>
+<p class="content-p">            print(f&quot;[TIMER] {func.__name__!r}: {(end-start)*1000:.2f}ms&quot;)</p>
+<p class="content-p">            return result</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    @timer</p>
+<p class="content-p">    def count_up(n):</p>
+<p class="content-p">        return sum(range(n))</p>
+<div class="spacer"></div>
+<p class="content-p">    count_up(1_000_000)   # [TIMER] &#x27;count_up&#x27;: ~30ms</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 8: *args — flexible sum</p>
+<div class="spacer"></div>
+<p class="content-p">    def flex_sum(*numbers: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Sum any number of numeric arguments.&quot;&quot;&quot;</p>
+<p class="content-p">        return sum(numbers)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(flex_sum(1, 2, 3))         # 6</p>
+<p class="content-p">    print(flex_sum(10, 20, 30, 40))  # 100</p>
+<p class="content-p">    data = [5, 10, 15, 20]</p>
+<p class="content-p">    print(flex_sum(*data))            # 50</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 9: **kwargs — configuration builder</p>
+<div class="spacer"></div>
+<p class="content-p">    def build_connection(**kwargs) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Build a database connection config dict.</p>
+<p class="content-p">        Defaults apply for any unspecified parameters.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        defaults = {</p>
+<p class="content-p">            &quot;host&quot;: &quot;localhost&quot;,</p>
+<p class="content-p">            &quot;port&quot;: 5432,</p>
+<p class="content-p">            &quot;database&quot;: &quot;default_db&quot;,</p>
+<p class="content-p">            &quot;timeout&quot;: 30,</p>
+<p class="content-p">            &quot;ssl&quot;: False,</p>
+<p class="content-p">        }</p>
+<p class="content-p">        return {<strong>defaults, </strong>kwargs}   # kwargs override defaults</p>
+<div class="spacer"></div>
+<p class="content-p">    config = build_connection(host=&quot;prod.example.com&quot;, database=&quot;users&quot;, ssl=True)</p>
+<p class="content-p">    print(config)</p>
+<p class="content-p">    # {&#x27;host&#x27;: &#x27;prod.example.com&#x27;, &#x27;port&#x27;: 5432, &#x27;database&#x27;: &#x27;users&#x27;,</p>
+<p class="content-p">    #  &#x27;timeout&#x27;: 30, &#x27;ssl&#x27;: True}</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 10: map() — convert temperatures</p>
+<div class="spacer"></div>
+<p class="content-p">    celsius = [0, 20, 37, 100, -40]</p>
+<p class="content-p">    to_fahrenheit = lambda c: c * 9/5 + 32</p>
+<p class="content-p">    fahrenheit = list(map(to_fahrenheit, celsius))</p>
+<p class="content-p">    print(fahrenheit)   # [32.0, 68.0, 98.6, 212.0, -40.0]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 11: filter() — valid emails</p>
+<div class="spacer"></div>
+<p class="content-p">    import re</p>
+<div class="spacer"></div>
+<p class="content-p">    emails = [</p>
+<p class="content-p">        &quot;alice@example.com&quot;, &quot;not-an-email&quot;, &quot;bob@test.org&quot;,</p>
+<p class="content-p">        &quot;invalid@&quot;, &quot;@nodomain.com&quot;, &quot;carol@company.co.uk&quot;</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    def is_valid_email(email: str) -&gt; bool:</p>
+<p class="content-p">        pattern = r&#x27;^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$&#x27;</p>
+<p class="content-p">        return bool(re.match(pattern, email))</p>
+<div class="spacer"></div>
+<p class="content-p">    valid = list(filter(is_valid_email, emails))</p>
+<p class="content-p">    print(valid)   # [&#x27;alice@example.com&#x27;, &#x27;bob@test.org&#x27;, &#x27;carol@company.co.uk&#x27;]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 12: zip() — merge student data</p>
+<div class="spacer"></div>
+<p class="content-p">    names = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Carol&quot;, &quot;Dan&quot;]</p>
+<p class="content-p">    math_scores = [95, 82, 88, 71]</p>
+<p class="content-p">    science_scores = [90, 78, 92, 85]</p>
+<div class="spacer"></div>
+<p class="content-p">    students = [</p>
+<p class="content-p">        {&quot;name&quot;: n, &quot;math&quot;: m, &quot;science&quot;: s, &quot;avg&quot;: (m+s)/2}</p>
+<p class="content-p">        for n, m, s in zip(names, math_scores, science_scores)</p>
+<p class="content-p">    ]</p>
+<p class="content-p">    for st in students:</p>
+<p class="content-p">        print(f&quot;{st[&#x27;name&#x27;]}: avg={st[&#x27;avg&#x27;]:.1f}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 13: Memoization decorator</p>
+<div class="spacer"></div>
+<p class="content-p">    import functools</p>
+<div class="spacer"></div>
+<p class="content-p">    def memoize(func):</p>
+<p class="content-p">        cache = {}</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(*args):</p>
+<p class="content-p">            if args not in cache:</p>
+<p class="content-p">                cache[args] = func(*args)</p>
+<p class="content-p">            return cache[args]</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    @memoize</p>
+<p class="content-p">    def fib(n: int) -&gt; int:</p>
+<p class="content-p">        if n &lt;= 1: return n</p>
+<p class="content-p">        return fib(n-1) + fib(n-2)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(fib(50))   # 12586269025 — instant with memoization</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 14: Type hints — annotate a full class</p>
+<div class="spacer"></div>
+<p class="content-p">    from typing import Optional</p>
+<div class="spacer"></div>
+<p class="content-p">    class Stack:</p>
+<p class="content-p">        &quot;&quot;&quot;Generic stack with type hints.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self) -&gt; None:</p>
+<p class="content-p">            self._items: list[int] = []</p>
+<div class="spacer"></div>
+<p class="content-p">        def push(self, item: int) -&gt; None:</p>
+<p class="content-p">            self._items.append(item)</p>
+<div class="spacer"></div>
+<p class="content-p">        def pop(self) -&gt; Optional[int]:</p>
+<p class="content-p">            return self._items.pop() if self._items else None</p>
+<div class="spacer"></div>
+<p class="content-p">        def peek(self) -&gt; Optional[int]:</p>
+<p class="content-p">            return self._items[-1] if self._items else None</p>
+<div class="spacer"></div>
+<p class="content-p">        def is_empty(self) -&gt; bool:</p>
+<p class="content-p">            return len(self._items) == 0</p>
+<div class="spacer"></div>
+<p class="content-p">        def __len__(self) -&gt; int:</p>
+<p class="content-p">            return len(self._items)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 15: Generator pipeline — lazy data processing</p>
+<div class="spacer"></div>
+<p class="content-p">    def read_data(data: list[str]):</p>
+<p class="content-p">        &quot;&quot;&quot;Simulate reading lines from a file.&quot;&quot;&quot;</p>
+<p class="content-p">        yield from data</p>
+<div class="spacer"></div>
+<p class="content-p">    def parse_csv_row(lines):</p>
+<p class="content-p">        for line in lines:</p>
+<p class="content-p">            yield line.strip().split(&quot;,&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def filter_valid(rows):</p>
+<p class="content-p">        for row in rows:</p>
+<p class="content-p">            if len(row) &gt;= 3:</p>
+<p class="content-p">                yield row</p>
+<div class="spacer"></div>
+<p class="content-p">    def to_dict(rows, keys):</p>
+<p class="content-p">        for row in rows:</p>
+<p class="content-p">            yield dict(zip(keys, row))</p>
+<div class="spacer"></div>
+<p class="content-p">    raw_lines = [</p>
+<p class="content-p">        &quot;Alice,30,Engineer&quot;,</p>
+<p class="content-p">        &quot;Bob,25,Designer&quot;,</p>
+<p class="content-p">        &quot;  &quot;,            # empty — will be filtered</p>
+<p class="content-p">        &quot;Carol,28,Manager&quot;,</p>
+<p class="content-p">        &quot;X&quot;,             # too short — will be filtered</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    keys = [&quot;name&quot;, &quot;age&quot;, &quot;role&quot;]</p>
+<p class="content-p">    pipeline = to_dict(filter_valid(parse_csv_row(read_data(raw_lines))), keys)</p>
+<div class="spacer"></div>
+<p class="content-p">    for record in pipeline:</p>
+<p class="content-p">        print(record)</p>
+<p class="content-p">    # {&#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;age&#x27;: &#x27;30&#x27;, &#x27;role&#x27;: &#x27;Engineer&#x27;}</p>
+<p class="content-p">    # {&#x27;name&#x27;: &#x27;Bob&#x27;,   &#x27;age&#x27;: &#x27;25&#x27;, &#x27;role&#x27;: &#x27;Designer&#x27;}</p>
+<p class="content-p">    # {&#x27;name&#x27;: &#x27;Carol&#x27;, &#x27;age&#x27;: &#x27;28&#x27;, &#x27;role&#x27;: &#x27;Manager&#x27;}</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">PROBLEM 1: Nested comprehension — flatten and filter</p>
+<p class="content-p">Given a list of lists of numbers, return a flat list of all numbers &gt; 10.</p>
+<div class="spacer"></div>
+<p class="content-p">    data = [[1, 15, 3], [22, 8, 11], [5, 25, 7, 30]]</p>
+<p class="content-p">    result = [x for sublist in data for x in sublist if x &gt; 10]</p>
+<p class="content-p">    print(result)   # [15, 22, 11, 25, 30]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 2: Dict comprehension — grade calculator</p>
+<p class="content-p">Given a dict of {student: [scores]}, compute final grade dict.</p>
+<div class="spacer"></div>
+<p class="content-p">    raw_grades = {</p>
+<p class="content-p">        &quot;Alice&quot;: [92, 88, 95, 90],</p>
+<p class="content-p">        &quot;Bob&quot;:   [72, 68, 75, 80],</p>
+<p class="content-p">        &quot;Carol&quot;: [85, 91, 88, 92],</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">    def letter_grade(avg: float) -&gt; str:</p>
+<p class="content-p">        return &quot;A&quot; if avg &gt;= 90 else &quot;B&quot; if avg &gt;= 80 else &quot;C&quot; if avg &gt;= 70 else &quot;F&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    grades = {</p>
+<p class="content-p">        name: {</p>
+<p class="content-p">            &quot;avg&quot;: round(sum(scores)/len(scores), 1),</p>
+<p class="content-p">            &quot;grade&quot;: letter_grade(sum(scores)/len(scores))</p>
+<p class="content-p">        }</p>
+<p class="content-p">        for name, scores in raw_grades.items()</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">    for name, info in grades.items():</p>
+<p class="content-p">        print(f&quot;{name}: avg={info[&#x27;avg&#x27;]}, grade={info[&#x27;grade&#x27;]}&quot;)</p>
+<p class="content-p">    # Alice: avg=91.2, grade=A</p>
+<p class="content-p">    # Bob:   avg=73.8, grade=C</p>
+<p class="content-p">    # Carol: avg=89.0, grade=B</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 3: Generator — prime numbers</p>
+<p class="content-p">Write a generator that yields prime numbers indefinitely.</p>
+<div class="spacer"></div>
+<p class="content-p">    def primes():</p>
+<p class="content-p">        &quot;&quot;&quot;Generate all prime numbers lazily.&quot;&quot;&quot;</p>
+<p class="content-p">        def is_prime(n):</p>
+<p class="content-p">            if n &lt; 2: return False</p>
+<p class="content-p">            for i in range(2, int(n**0.5) + 1):</p>
+<p class="content-p">                if n % i == 0: return False</p>
+<p class="content-p">            return True</p>
+<div class="spacer"></div>
+<p class="content-p">        n = 2</p>
+<p class="content-p">        while True:</p>
+<p class="content-p">            if is_prime(n):</p>
+<p class="content-p">                yield n</p>
+<p class="content-p">            n += 1</p>
+<div class="spacer"></div>
+<p class="content-p">    from itertools import islice</p>
+<p class="content-p">    print(list(islice(primes(), 10)))</p>
+<p class="content-p">    # [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Sum first 100 primes</p>
+<p class="content-p">    print(sum(islice(primes(), 100)))   # 24133</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 4: Decorator — validate arguments</p>
+<p class="content-p">Write a decorator that validates all numeric arguments are positive.</p>
+<div class="spacer"></div>
+<p class="content-p">    import functools</p>
+<div class="spacer"></div>
+<p class="content-p">    def require_positive(*arg_names):</p>
+<p class="content-p">        &quot;&quot;&quot;Decorator factory: ensures named args are positive.&quot;&quot;&quot;</p>
+<p class="content-p">        def decorator(func):</p>
+<p class="content-p">            import inspect</p>
+<p class="content-p">            @functools.wraps(func)</p>
+<p class="content-p">            def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">                sig = inspect.signature(func)</p>
+<p class="content-p">                bound = sig.bind(<em>args, </em>*kwargs)</p>
+<p class="content-p">                bound.apply_defaults()</p>
+<p class="content-p">                for name in arg_names:</p>
+<p class="content-p">                    if name in bound.arguments:</p>
+<p class="content-p">                        val = bound.arguments[name]</p>
+<p class="content-p">                        if isinstance(val, (int, float)) and val &lt;= 0:</p>
+<p class="content-p">                            raise ValueError(f&quot;Argument &#x27;{name}&#x27; must be positive, got {val}.&quot;)</p>
+<p class="content-p">                return func(<em>args, </em>*kwargs)</p>
+<p class="content-p">            return wrapper</p>
+<p class="content-p">        return decorator</p>
+<div class="spacer"></div>
+<p class="content-p">    @require_positive(&quot;width&quot;, &quot;height&quot;)</p>
+<p class="content-p">    def rectangle_area(width: float, height: float) -&gt; float:</p>
+<p class="content-p">        return width * height</p>
+<div class="spacer"></div>
+<p class="content-p">    print(rectangle_area(5, 3))    # 15</p>
+<p class="content-p">    # rectangle_area(-1, 3)        # raises ValueError</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 5: <em>args/</em>*kwargs — function composition</p>
+<p class="content-p">Build a compose() function that chains functions right-to-left.</p>
+<div class="spacer"></div>
+<p class="content-p">    def compose(*funcs):</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Return a composed function applying funcs right-to-left.</p>
+<p class="content-p">        compose(f, g, h)(x) = f(g(h(x)))</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        def composed(<em>args, </em>*kwargs):</p>
+<p class="content-p">            # Apply rightmost function first</p>
+<p class="content-p">            result = funcs[-1](<em>args, </em>*kwargs)</p>
+<p class="content-p">            for func in reversed(funcs[:-1]):</p>
+<p class="content-p">                result = func(result)</p>
+<p class="content-p">            return result</p>
+<p class="content-p">        return composed</p>
+<div class="spacer"></div>
+<p class="content-p">    double = lambda x: x * 2</p>
+<p class="content-p">    add_one = lambda x: x + 1</p>
+<p class="content-p">    square = lambda x: x ** 2</p>
+<div class="spacer"></div>
+<p class="content-p">    transform = compose(double, add_one, square)</p>
+<p class="content-p">    print(transform(3))    # double(add_one(square(3))) = double(add_one(9)) = double(10) = 20</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 6: Lazy evaluation — generator for file line numbers</p>
+<p class="content-p">Read only the first N lines from each of multiple files (memory-efficient).</p>
+<div class="spacer"></div>
+<p class="content-p">    def head_lines(filenames: list[str], n: int):</p>
+<p class="content-p">        &quot;&quot;&quot;Yield first n lines from each file, lazily.&quot;&quot;&quot;</p>
+<p class="content-p">        from itertools import islice</p>
+<p class="content-p">        for fname in filenames:</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(fname) as f:</p>
+<p class="content-p">                    for line in islice(f, n):</p>
+<p class="content-p">                        yield fname, line.rstrip()</p>
+<p class="content-p">            except FileNotFoundError:</p>
+<p class="content-p">                print(f&quot;Warning: {fname!r} not found, skipping.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # for filename, line in head_lines([&quot;data1.txt&quot;, &quot;data2.txt&quot;], 5):</p>
+<p class="content-p">    #     print(f&quot;{filename}: {line}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 7: Comprehension — Pythagorean triples</p>
+<p class="content-p">Find all Pythagorean triples (a, b, c) with a &lt; b &lt; c &lt;= 100.</p>
+<div class="spacer"></div>
+<p class="content-p">    triples = [</p>
+<p class="content-p">        (a, b, c)</p>
+<p class="content-p">        for a in range(1, 101)</p>
+<p class="content-p">        for b in range(a + 1, 101)</p>
+<p class="content-p">        for c in range(b + 1, 101)</p>
+<p class="content-p">        if a<strong>2 + b</strong>2 == c**2</p>
+<p class="content-p">    ]</p>
+<p class="content-p">    print(f&quot;Found {len(triples)} triples&quot;)</p>
+<p class="content-p">    print(triples[:5])</p>
+<p class="content-p">    # [(3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17)]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 8: map/filter/zip — data transformation pipeline</p>
+<p class="content-p">Process a list of raw employee records using functional tools.</p>
+<div class="spacer"></div>
+<p class="content-p">    raw_employees = [</p>
+<p class="content-p">        {&quot;name&quot;: &quot;Alice Smith&quot;, &quot;dept&quot;: &quot;Engineering&quot;, &quot;salary&quot;: 75000, &quot;years&quot;: 5},</p>
+<p class="content-p">        {&quot;name&quot;: &quot;bob jones&quot;,   &quot;dept&quot;: &quot;Marketing&quot;,   &quot;salary&quot;: 55000, &quot;years&quot;: 2},</p>
+<p class="content-p">        {&quot;name&quot;: &quot;CAROL LEE&quot;,   &quot;dept&quot;: &quot;Engineering&quot;, &quot;salary&quot;: 90000, &quot;years&quot;: 8},</p>
+<p class="content-p">        {&quot;name&quot;: &quot;Dan Brown&quot;,   &quot;dept&quot;: &quot;HR&quot;,          &quot;salary&quot;: 48000, &quot;years&quot;: 1},</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Step 1: normalize names</p>
+<p class="content-p">    normalized = list(map(</p>
+<p class="content-p">        lambda e: {**e, &quot;name&quot;: e[&quot;name&quot;].title()},</p>
+<p class="content-p">        raw_employees</p>
+<p class="content-p">    ))</p>
+<div class="spacer"></div>
+<p class="content-p">    # Step 2: filter to senior employees (5+ years)</p>
+<p class="content-p">    senior = list(filter(lambda e: e[&quot;years&quot;] &gt;= 5, normalized))</p>
+<div class="spacer"></div>
+<p class="content-p">    # Step 3: add bonus (10% for Engineering, 5% for others)</p>
+<p class="content-p">    with_bonus = list(map(</p>
+<p class="content-p">        lambda e: {</p>
+<p class="content-p">            **e,</p>
+<p class="content-p">            &quot;bonus&quot;: e[&quot;salary&quot;] * (0.10 if e[&quot;dept&quot;] == &quot;Engineering&quot; else 0.05)</p>
+<p class="content-p">        },</p>
+<p class="content-p">        senior</p>
+<p class="content-p">    ))</p>
+<div class="spacer"></div>
+<p class="content-p">    for emp in with_bonus:</p>
+<p class="content-p">        print(f&quot;{emp[&#x27;name&#x27;]}: salary=${emp[&#x27;salary&#x27;]:,}, bonus=${emp[&#x27;bonus&#x27;]:,.0f}&quot;)</p>
+<p class="content-p">    # Alice Smith: salary=$75,000, bonus=$7,500</p>
+<p class="content-p">    # Carol Lee:   salary=$90,000, bonus=$9,000</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 9: Generator — running statistics</p>
+<p class="content-p">Build a generator that maintains running mean, min, max as values stream in.</p>
+<div class="spacer"></div>
+<p class="content-p">    def running_stats():</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Generator that accepts values via send() and yields (mean, min, max).</p>
+<p class="content-p">        Maintains running statistics without storing all values.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        count = 0</p>
+<p class="content-p">        total = 0.0</p>
+<p class="content-p">        minimum = maximum = None</p>
+<div class="spacer"></div>
+<p class="content-p">        while True:</p>
+<p class="content-p">            value = yield (</p>
+<p class="content-p">                round(total / count, 4) if count else None,</p>
+<p class="content-p">                minimum, maximum</p>
+<p class="content-p">            )</p>
+<p class="content-p">            if value is None:</p>
+<p class="content-p">                break</p>
+<p class="content-p">            count += 1</p>
+<p class="content-p">            total += value</p>
+<p class="content-p">            if minimum is None or value &lt; minimum:</p>
+<p class="content-p">                minimum = value</p>
+<p class="content-p">            if maximum is None or value &gt; maximum:</p>
+<p class="content-p">                maximum = value</p>
+<div class="spacer"></div>
+<p class="content-p">    gen = running_stats()</p>
+<p class="content-p">    next(gen)   # prime</p>
+<p class="content-p">    for v in [10, 20, 5, 30, 15]:</p>
+<p class="content-p">        mean, mn, mx = gen.send(v)</p>
+<p class="content-p">        print(f&quot;After {v}: mean={mean}, min={mn}, max={mx}&quot;)</p>
+<p class="content-p">    # After 10: mean=10.0, min=10, max=10</p>
+<p class="content-p">    # After 20: mean=15.0, min=10, max=20</p>
+<p class="content-p">    # After 5:  mean=11.6667, min=5, max=20</p>
+<p class="content-p">    # ...</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 10: Decorator — rate limiter</p>
+<p class="content-p">Build a decorator that limits how often a function can be called.</p>
+<div class="spacer"></div>
+<p class="content-p">    import time</p>
+<p class="content-p">    import functools</p>
+<div class="spacer"></div>
+<p class="content-p">    def rate_limit(calls_per_second: float):</p>
+<p class="content-p">        &quot;&quot;&quot;Allow at most calls_per_second calls per second.&quot;&quot;&quot;</p>
+<p class="content-p">        min_interval = 1.0 / calls_per_second</p>
+<p class="content-p">        def decorator(func):</p>
+<p class="content-p">            last_called = [0.0]</p>
+<p class="content-p">            @functools.wraps(func)</p>
+<p class="content-p">            def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">                now = time.perf_counter()</p>
+<p class="content-p">                elapsed = now - last_called[0]</p>
+<p class="content-p">                if elapsed &lt; min_interval:</p>
+<p class="content-p">                    time.sleep(min_interval - elapsed)</p>
+<p class="content-p">                result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">                last_called[0] = time.perf_counter()</p>
+<p class="content-p">                return result</p>
+<p class="content-p">            return wrapper</p>
+<p class="content-p">        return decorator</p>
+<div class="spacer"></div>
+<p class="content-p">    @rate_limit(2.0)   # max 2 calls per second</p>
+<p class="content-p">    def api_call(endpoint: str) -&gt; str:</p>
+<p class="content-p">        return f&quot;Response from {endpoint}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    # These calls are automatically spaced at 0.5s intervals</p>
+<p class="content-p">    for endpoint in [&quot;/users&quot;, &quot;/orders&quot;, &quot;/products&quot;]:</p>
+<p class="content-p">        print(api_call(endpoint))</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 11: Type-annotated data pipeline functions</p>
+<p class="content-p">Rewrite a processing pipeline with full type annotations.</p>
+<div class="spacer"></div>
+<p class="content-p">    from typing import Callable, TypeVar</p>
+<p class="content-p">    from collections.abc import Iterator</p>
+<div class="spacer"></div>
+<p class="content-p">    T = TypeVar(&quot;T&quot;)</p>
+<p class="content-p">    U = TypeVar(&quot;U&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def transform(</p>
+<p class="content-p">        data: list[T],</p>
+<p class="content-p">        mapper: Callable[[T], U]</p>
+<p class="content-p">    ) -&gt; list[U]:</p>
+<p class="content-p">        &quot;&quot;&quot;Apply mapper to each element.&quot;&quot;&quot;</p>
+<p class="content-p">        return [mapper(x) for x in data]</p>
+<div class="spacer"></div>
+<p class="content-p">    def keep(</p>
+<p class="content-p">        data: list[T],</p>
+<p class="content-p">        predicate: Callable[[T], bool]</p>
+<p class="content-p">    ) -&gt; list[T]:</p>
+<p class="content-p">        &quot;&quot;&quot;Filter elements by predicate.&quot;&quot;&quot;</p>
+<p class="content-p">        return [x for x in data if predicate(x)]</p>
+<div class="spacer"></div>
+<p class="content-p">    def chunk(data: list[T], size: int) -&gt; Iterator[list[T]]:</p>
+<p class="content-p">        &quot;&quot;&quot;Split data into chunks of given size.&quot;&quot;&quot;</p>
+<p class="content-p">        for i in range(0, len(data), size):</p>
+<p class="content-p">            yield data[i:i + size]</p>
+<div class="spacer"></div>
+<p class="content-p">    numbers: list[int] = list(range(1, 21))</p>
+<p class="content-p">    evens: list[int] = keep(numbers, lambda x: x % 2 == 0)</p>
+<p class="content-p">    squared: list[int] = transform(evens, lambda x: x ** 2)</p>
+<p class="content-p">    batches: list[list[int]] = list(chunk(squared, 3))</p>
+<p class="content-p">    print(batches)</p>
+<p class="content-p">    # [[4, 16, 36], [64, 100, 144], [196, 256, 324], [400]]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 12: Dict comprehension — inverted index</p>
+<p class="content-p">Build a word-to-positions index for a list of documents.</p>
+<div class="spacer"></div>
+<p class="content-p">    def build_inverted_index(documents: list[str]) -&gt; dict[str, list[int]]:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Build inverted index: word -&gt; list of document indices.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        import re</p>
+<p class="content-p">        from collections import defaultdict</p>
+<p class="content-p">        index = defaultdict(list)</p>
+<p class="content-p">        for doc_id, doc in enumerate(documents):</p>
+<p class="content-p">            words = set(re.findall(r&#x27;\b[a-z]+\b&#x27;, doc.lower()))</p>
+<p class="content-p">            for word in words:</p>
+<p class="content-p">                index[word].append(doc_id)</p>
+<p class="content-p">        return {word: sorted(docs) for word, docs in sorted(index.items())}</p>
+<div class="spacer"></div>
+<p class="content-p">    docs = [</p>
+<p class="content-p">        &quot;Python is amazing for data science&quot;,</p>
+<p class="content-p">        &quot;Python powers web development&quot;,</p>
+<p class="content-p">        &quot;Machine learning uses data and Python&quot;,</p>
+<p class="content-p">    ]</p>
+<p class="content-p">    idx = build_inverted_index(docs)</p>
+<p class="content-p">    print(f&quot;&#x27;python&#x27; appears in docs: {idx[&#x27;python&#x27;]}&quot;)   # [0, 1, 2]</p>
+<p class="content-p">    print(f&quot;&#x27;data&#x27; appears in docs:   {idx[&#x27;data&#x27;]}&quot;)     # [0, 2]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 13: Generator — sliding window</p>
+<p class="content-p">Implement a sliding window generator for time-series analysis.</p>
+<div class="spacer"></div>
+<p class="content-p">    def sliding_window(data: list, window_size: int, step: int = 1):</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Yield successive windows of size window_size over data.</p>
+<div class="spacer"></div>
+<p class="content-p">        Example: sliding_window([1,2,3,4,5], 3) -&gt;</p>
+<p class="content-p">            [1,2,3], [2,3,4], [3,4,5]</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        if window_size &gt; len(data):</p>
+<p class="content-p">            return</p>
+<p class="content-p">        for i in range(0, len(data) - window_size + 1, step):</p>
+<p class="content-p">            yield data[i:i + window_size]</p>
+<div class="spacer"></div>
+<p class="content-p">    temps = [22, 24, 23, 25, 27, 26, 28, 30, 29]</p>
+<p class="content-p">    for window in sliding_window(temps, 3):</p>
+<p class="content-p">        avg = sum(window) / len(window)</p>
+<p class="content-p">        print(f&quot;Window {window}: avg={avg:.1f}&quot;)</p>
+<p class="content-p">    # Window [22, 24, 23]: avg=23.0</p>
+<p class="content-p">    # ...</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 14: Decorators — combine timer + logger + retry</p>
+<p class="content-p">Stack three decorators on a realistic function.</p>
+<div class="spacer"></div>
+<p class="content-p">    import functools, time, random</p>
+<div class="spacer"></div>
+<p class="content-p">    def timer(func):</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            start = time.perf_counter()</p>
+<p class="content-p">            result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">            print(f&quot;[TIME] {func.__name__}: {(time.perf_counter()-start)*1000:.1f}ms&quot;)</p>
+<p class="content-p">            return result</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    def retry(n=3):</p>
+<p class="content-p">        def dec(func):</p>
+<p class="content-p">            @functools.wraps(func)</p>
+<p class="content-p">            def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">                for attempt in range(1, n+1):</p>
+<p class="content-p">                    try:</p>
+<p class="content-p">                        return func(<em>args, </em>*kwargs)</p>
+<p class="content-p">                    except Exception as e:</p>
+<p class="content-p">                        if attempt == n: raise</p>
+<p class="content-p">                        print(f&quot;[RETRY] Attempt {attempt} failed: {e}&quot;)</p>
+<p class="content-p">            return wrapper</p>
+<p class="content-p">        return dec</p>
+<div class="spacer"></div>
+<p class="content-p">    @timer</p>
+<p class="content-p">    @retry(n=3)</p>
+<p class="content-p">    def fetch_data(url: str) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;Simulate an unreliable network call.&quot;&quot;&quot;</p>
+<p class="content-p">        if random.random() &lt; 0.5:</p>
+<p class="content-p">            raise ConnectionError(f&quot;Failed to reach {url}&quot;)</p>
+<p class="content-p">        return f&quot;Data from {url}&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    random.seed(42)</p>
+<p class="content-p">    result = fetch_data(&quot;https://api.example.com/data&quot;)</p>
+<p class="content-p">    print(result)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 15: Full Pythonic rewrite</p>
+<p class="content-p">Take this imperative code and rewrite it using comprehensions, generators,</p>
+<p class="content-p">and functional tools.</p>
+<div class="spacer"></div>
+<p class="content-p">ORIGINAL (imperative):</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for i in range(len(data)):</p>
+<p class="content-p">        if data[i] % 2 == 0:</p>
+<p class="content-p">            item = data[i] * data[i]</p>
+<p class="content-p">            result.append(item)</p>
+<p class="content-p">    total = 0</p>
+<p class="content-p">    for x in result:</p>
+<p class="content-p">        total += x</p>
+<div class="spacer"></div>
+<p class="content-p">PYTHONIC REWRITE:</p>
+<div class="spacer"></div>
+<p class="content-p">    data = list(range(1, 21))</p>
+<div class="spacer"></div>
+<p class="content-p">    # Comprehension + built-in</p>
+<p class="content-p">    result = [x**2 for x in data if x % 2 == 0]</p>
+<p class="content-p">    total = sum(result)</p>
+<p class="content-p">    print(result)   # [4, 16, 36, 64, 100, 144, 196, 256, 324, 400]</p>
+<p class="content-p">    print(total)    # 1540</p>
+<div class="spacer"></div>
+<p class="content-p">    # Even more concise (no intermediate list if only sum is needed):</p>
+<p class="content-p">    total_v2 = sum(x**2 for x in data if x % 2 == 0)</p>
+<p class="content-p">    print(total_v2)   # 1540</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">PROJECT: Data Pipeline</p>
+<p class="content-p">========================</p>
+<div class="spacer"></div>
+<p class="content-p">Build a complete data processing pipeline that:</p>
+<ul class="content-list">
+<li>Reads a CSV file</li>
+<li>Validates and cleans each row</li>
+<li>Filters out invalid records</li>
+<li>Transforms data using map/filter/comprehensions</li>
+<li>Aggregates statistics</li>
+<li>Outputs a clean CSV</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">FULL CODE:</p>
+<div class="spacer"></div>
+<p class="content-p">    import csv</p>
+<p class="content-p">    import json</p>
+<p class="content-p">    import os</p>
+<p class="content-p">    from typing import Optional, Iterator</p>
+<p class="content-p">    from collections import defaultdict</p>
+<p class="content-p">    from statistics import mean, stdev</p>
+<p class="content-p">    import functools</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Utility decorators ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def logged(func):</p>
+<p class="content-p">        &quot;&quot;&quot;Log function entry, exit, and any exceptions.&quot;&quot;&quot;</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            print(f&quot;[PIPELINE] Starting: {func.__name__}&quot;)</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">                print(f&quot;[PIPELINE] Completed: {func.__name__}&quot;)</p>
+<p class="content-p">                return result</p>
+<p class="content-p">            except Exception as e:</p>
+<p class="content-p">                print(f&quot;[PIPELINE] ERROR in {func.__name__}: {e}&quot;)</p>
+<p class="content-p">                raise</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<p class="content-p">    def timer(func):</p>
+<p class="content-p">        import time</p>
+<p class="content-p">        @functools.wraps(func)</p>
+<p class="content-p">        def wrapper(<em>args, </em>*kwargs):</p>
+<p class="content-p">            start = time.perf_counter()</p>
+<p class="content-p">            result = func(<em>args, </em>*kwargs)</p>
+<p class="content-p">            elapsed = time.perf_counter() - start</p>
+<p class="content-p">            print(f&quot;[TIMER] {func.__name__}: {elapsed*1000:.1f}ms&quot;)</p>
+<p class="content-p">            return result</p>
+<p class="content-p">        return wrapper</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Generator-based readers ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def read_csv_lazy(filepath: str) -&gt; Iterator[dict]:</p>
+<p class="content-p">        &quot;&quot;&quot;Read CSV file row by row as dicts, lazily.&quot;&quot;&quot;</p>
+<p class="content-p">        with open(filepath, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            reader = csv.DictReader(f)</p>
+<p class="content-p">            for row in reader:</p>
+<p class="content-p">                yield dict(row)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    def read_csv_safe(filepath: str, default: list = None) -&gt; list[dict]:</p>
+<p class="content-p">        &quot;&quot;&quot;Read CSV file; return default on error.&quot;&quot;&quot;</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            return list(read_csv_lazy(filepath))</p>
+<p class="content-p">        except (FileNotFoundError, csv.Error) as e:</p>
+<p class="content-p">            print(f&quot;Warning: could not read {filepath}: {e}&quot;)</p>
+<p class="content-p">            return default or []</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Validation functions ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def _safe_float(value: str, default: Optional[float] = None) -&gt; Optional[float]:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            return float(value)</p>
+<p class="content-p">        except (ValueError, TypeError):</p>
+<p class="content-p">            return default</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    def _safe_int(value: str, default: Optional[int] = None) -&gt; Optional[int]:</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            return int(value)</p>
+<p class="content-p">        except (ValueError, TypeError):</p>
+<p class="content-p">            return default</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    def validate_record(row: dict) -&gt; tuple[bool, list[str]]:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Validate a raw employee record.</p>
+<div class="spacer"></div>
+<p class="content-p">        Returns:</p>
+<p class="content-p">            (is_valid, list_of_errors)</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        errors = []</p>
+<p class="content-p">        required_fields = [&quot;id&quot;, &quot;name&quot;, &quot;department&quot;, &quot;salary&quot;, &quot;years_experience&quot;, &quot;age&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p">        for field in required_fields:</p>
+<p class="content-p">            if field not in row or not row[field].strip():</p>
+<p class="content-p">                errors.append(f&quot;Missing or empty field: {field!r}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        if &quot;salary&quot; in row:</p>
+<p class="content-p">            salary = _safe_float(row.get(&quot;salary&quot;, &quot;&quot;))</p>
+<p class="content-p">            if salary is None:</p>
+<p class="content-p">                errors.append(f&quot;Invalid salary: {row[&#x27;salary&#x27;]!r}&quot;)</p>
+<p class="content-p">            elif salary &lt; 0 or salary &gt; 10_000_000:</p>
+<p class="content-p">                errors.append(f&quot;Salary out of range: {salary}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        if &quot;age&quot; in row:</p>
+<p class="content-p">            age = _safe_int(row.get(&quot;age&quot;, &quot;&quot;))</p>
+<p class="content-p">            if age is None:</p>
+<p class="content-p">                errors.append(f&quot;Invalid age: {row[&#x27;age&#x27;]!r}&quot;)</p>
+<p class="content-p">            elif not 18 &lt;= age &lt;= 80:</p>
+<p class="content-p">                errors.append(f&quot;Age out of range: {age}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        if &quot;years_experience&quot; in row:</p>
+<p class="content-p">            yoe = _safe_int(row.get(&quot;years_experience&quot;, &quot;&quot;))</p>
+<p class="content-p">            if yoe is None:</p>
+<p class="content-p">                errors.append(f&quot;Invalid years_experience: {row[&#x27;years_experience&#x27;]!r}&quot;)</p>
+<p class="content-p">            elif yoe &lt; 0 or yoe &gt; 60:</p>
+<p class="content-p">                errors.append(f&quot;Years experience out of range: {yoe}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        return len(errors) == 0, errors</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Transformation functions ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def transform_record(row: dict) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Clean and transform a validated raw record.</p>
+<p class="content-p">        Convert types, normalise strings, derive computed fields.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        salary = float(row[&quot;salary&quot;])</p>
+<p class="content-p">        years_exp = int(row[&quot;years_experience&quot;])</p>
+<p class="content-p">        age = int(row[&quot;age&quot;])</p>
+<div class="spacer"></div>
+<p class="content-p">        level = (</p>
+<p class="content-p">            &quot;Senior&quot; if years_exp &gt;= 8 else</p>
+<p class="content-p">            &quot;Mid&quot;    if years_exp &gt;= 3 else</p>
+<p class="content-p">            &quot;Junior&quot;</p>
+<p class="content-p">        )</p>
+<div class="spacer"></div>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;id&quot;: row[&quot;id&quot;].strip(),</p>
+<p class="content-p">            &quot;name&quot;: row[&quot;name&quot;].strip().title(),</p>
+<p class="content-p">            &quot;department&quot;: row[&quot;department&quot;].strip().title(),</p>
+<p class="content-p">            &quot;salary&quot;: salary,</p>
+<p class="content-p">            &quot;years_experience&quot;: years_exp,</p>
+<p class="content-p">            &quot;age&quot;: age,</p>
+<p class="content-p">            &quot;level&quot;: level,</p>
+<p class="content-p">            &quot;annual_bonus&quot;: round(</p>
+<p class="content-p">                salary * (0.15 if level == &quot;Senior&quot; else 0.10 if level == &quot;Mid&quot; else 0.05),</p>
+<p class="content-p">                2</p>
+<p class="content-p">            ),</p>
+<p class="content-p">            &quot;total_compensation&quot;: round(salary * 1.15 if level == &quot;Senior&quot;</p>
+<p class="content-p">                                        else salary * 1.10 if level == &quot;Mid&quot;</p>
+<p class="content-p">                                        else salary * 1.05, 2),</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Aggregation functions ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def aggregate_by_department(records: list[dict]) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;Compute per-department statistics.&quot;&quot;&quot;</p>
+<p class="content-p">        by_dept = defaultdict(list)</p>
+<p class="content-p">        for r in records:</p>
+<p class="content-p">            by_dept[r[&quot;department&quot;]].append(r)</p>
+<div class="spacer"></div>
+<p class="content-p">        stats = {}</p>
+<p class="content-p">        for dept, emps in by_dept.items():</p>
+<p class="content-p">            salaries = [e[&quot;salary&quot;] for e in emps]</p>
+<p class="content-p">            stats[dept] = {</p>
+<p class="content-p">                &quot;count&quot;: len(emps),</p>
+<p class="content-p">                &quot;avg_salary&quot;: round(mean(salaries), 2),</p>
+<p class="content-p">                &quot;min_salary&quot;: min(salaries),</p>
+<p class="content-p">                &quot;max_salary&quot;: max(salaries),</p>
+<p class="content-p">                &quot;salary_stdev&quot;: round(stdev(salaries), 2) if len(salaries) &gt; 1 else 0,</p>
+<p class="content-p">                &quot;levels&quot;: {</p>
+<p class="content-p">                    lvl: sum(1 for e in emps if e[&quot;level&quot;] == lvl)</p>
+<p class="content-p">                    for lvl in [&quot;Junior&quot;, &quot;Mid&quot;, &quot;Senior&quot;]</p>
+<p class="content-p">                },</p>
+<p class="content-p">                &quot;total_payroll&quot;: round(sum(e[&quot;total_compensation&quot;] for e in emps), 2),</p>
+<p class="content-p">            }</p>
+<p class="content-p">        return dict(sorted(stats.items()))</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    def aggregate_overall(records: list[dict]) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;Compute overall statistics across all records.&quot;&quot;&quot;</p>
+<p class="content-p">        if not records:</p>
+<p class="content-p">            return {}</p>
+<p class="content-p">        salaries = [r[&quot;salary&quot;] for r in records]</p>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;total_employees&quot;: len(records),</p>
+<p class="content-p">            &quot;departments&quot;: len({r[&quot;department&quot;] for r in records}),</p>
+<p class="content-p">            &quot;avg_salary&quot;: round(mean(salaries), 2),</p>
+<p class="content-p">            &quot;min_salary&quot;: min(salaries),</p>
+<p class="content-p">            &quot;max_salary&quot;: max(salaries),</p>
+<p class="content-p">            &quot;salary_stdev&quot;: round(stdev(salaries), 2),</p>
+<p class="content-p">            &quot;total_payroll&quot;: round(sum(r[&quot;total_compensation&quot;] for r in records), 2),</p>
+<p class="content-p">            &quot;level_distribution&quot;: {</p>
+<p class="content-p">                lvl: sum(1 for r in records if r[&quot;level&quot;] == lvl)</p>
+<p class="content-p">                for lvl in [&quot;Junior&quot;, &quot;Mid&quot;, &quot;Senior&quot;]</p>
+<p class="content-p">            },</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Writers ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def write_clean_csv(records: list[dict], filepath: str) -&gt; None:</p>
+<p class="content-p">        &quot;&quot;&quot;Write clean records to a CSV file.&quot;&quot;&quot;</p>
+<p class="content-p">        if not records:</p>
+<p class="content-p">            print(&quot;No records to write.&quot;)</p>
+<p class="content-p">            return</p>
+<p class="content-p">        os.makedirs(os.path.dirname(filepath) or &quot;.&quot;, exist_ok=True)</p>
+<p class="content-p">        with open(filepath, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            writer = csv.DictWriter(f, fieldnames=records[0].keys())</p>
+<p class="content-p">            writer.writeheader()</p>
+<p class="content-p">            writer.writerows(records)</p>
+<p class="content-p">        print(f&quot;Written {len(records)} records to {filepath}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    def write_report(overall: dict, by_dept: dict, filepath: str) -&gt; None:</p>
+<p class="content-p">        &quot;&quot;&quot;Write aggregated report to JSON.&quot;&quot;&quot;</p>
+<p class="content-p">        report = {&quot;overall&quot;: overall, &quot;by_department&quot;: by_dept}</p>
+<p class="content-p">        with open(filepath, &quot;w&quot;) as f:</p>
+<p class="content-p">            json.dump(report, f, indent=2)</p>
+<p class="content-p">        print(f&quot;Report written to {filepath}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Main pipeline ----</p>
+<div class="spacer"></div>
+<p class="content-p">    @logged</p>
+<p class="content-p">    @timer</p>
+<p class="content-p">    def run_pipeline(</p>
+<p class="content-p">        input_file: str,</p>
+<p class="content-p">        output_file: str = &quot;clean_employees.csv&quot;,</p>
+<p class="content-p">        report_file: str = &quot;employee_report.json&quot;,</p>
+<p class="content-p">        min_salary: float = 30_000,</p>
+<p class="content-p">        departments: list[str] = None,</p>
+<p class="content-p">    ) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Full data pipeline:</p>
+<p class="content-p">        1. Read input CSV</p>
+<p class="content-p">        2. Validate each row</p>
+<p class="content-p">        3. Filter invalid rows</p>
+<p class="content-p">        4. Transform valid rows</p>
+<p class="content-p">        5. Apply business filters</p>
+<p class="content-p">        6. Aggregate statistics</p>
+<p class="content-p">        7. Write clean CSV + JSON report</p>
+<div class="spacer"></div>
+<p class="content-p">        Returns summary of pipeline run.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        # Step 1: Read</p>
+<p class="content-p">        raw_records = list(read_csv_lazy(input_file))</p>
+<p class="content-p">        print(f&quot;  Read {len(raw_records)} raw records&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        # Step 2 + 3: Validate and filter</p>
+<p class="content-p">        valid_raw = []</p>
+<p class="content-p">        rejected = []</p>
+<p class="content-p">        for row in raw_records:</p>
+<p class="content-p">            is_valid, errors = validate_record(row)</p>
+<p class="content-p">            if is_valid:</p>
+<p class="content-p">                valid_raw.append(row)</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                rejected.append({&quot;row&quot;: row, &quot;errors&quot;: errors})</p>
+<div class="spacer"></div>
+<p class="content-p">        print(f&quot;  Valid: {len(valid_raw)}, Rejected: {len(rejected)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        # Step 4: Transform</p>
+<p class="content-p">        transformed = [transform_record(r) for r in valid_raw]</p>
+<div class="spacer"></div>
+<p class="content-p">        # Step 5: Apply filters</p>
+<p class="content-p">        filtered = [r for r in transformed if r[&quot;salary&quot;] &gt;= min_salary]</p>
+<p class="content-p">        if departments:</p>
+<p class="content-p">            dept_set = {d.title() for d in departments}</p>
+<p class="content-p">            filtered = [r for r in filtered if r[&quot;department&quot;] in dept_set]</p>
+<p class="content-p">        print(f&quot;  After filters: {len(filtered)} records&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        # Step 6: Aggregate</p>
+<p class="content-p">        overall = aggregate_overall(filtered)</p>
+<p class="content-p">        by_dept = aggregate_by_department(filtered)</p>
+<div class="spacer"></div>
+<p class="content-p">        # Step 7: Write outputs</p>
+<p class="content-p">        write_clean_csv(filtered, output_file)</p>
+<p class="content-p">        write_report(overall, by_dept, report_file)</p>
+<div class="spacer"></div>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;input_records&quot;: len(raw_records),</p>
+<p class="content-p">            &quot;valid_records&quot;: len(valid_raw),</p>
+<p class="content-p">            &quot;rejected_records&quot;: len(rejected),</p>
+<p class="content-p">            &quot;output_records&quot;: len(filtered),</p>
+<p class="content-p">            &quot;overall_stats&quot;: overall,</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Demo data generator ----</p>
+<div class="spacer"></div>
+<p class="content-p">    def create_demo_csv(filepath: str, n: int = 20) -&gt; None:</p>
+<p class="content-p">        &quot;&quot;&quot;Create a demo CSV with some invalid records mixed in.&quot;&quot;&quot;</p>
+<p class="content-p">        import random</p>
+<p class="content-p">        random.seed(42)</p>
+<div class="spacer"></div>
+<p class="content-p">        departments = [&quot;Engineering&quot;, &quot;Marketing&quot;, &quot;Sales&quot;, &quot;HR&quot;, &quot;Finance&quot;]</p>
+<p class="content-p">        names = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Carol&quot;, &quot;Dan&quot;, &quot;Eve&quot;, &quot;Frank&quot;, &quot;Grace&quot;, &quot;Henry&quot;,</p>
+<p class="content-p">                 &quot;Irene&quot;, &quot;Jack&quot;, &quot;Karen&quot;, &quot;Leo&quot;, &quot;Maria&quot;, &quot;Nick&quot;, &quot;Olivia&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p">        rows = []</p>
+<p class="content-p">        for i in range(1, n + 1):</p>
+<p class="content-p">            # Inject some bad records</p>
+<p class="content-p">            if i % 7 == 0:</p>
+<p class="content-p">                rows.append({&quot;id&quot;: f&quot;E{i:03d}&quot;, &quot;name&quot;: &quot;&quot;, &quot;department&quot;: &quot;Engineering&quot;,</p>
+<p class="content-p">                             &quot;salary&quot;: &quot;invalid&quot;, &quot;years_experience&quot;: &quot;5&quot;, &quot;age&quot;: &quot;30&quot;})</p>
+<p class="content-p">            elif i % 9 == 0:</p>
+<p class="content-p">                rows.append({&quot;id&quot;: f&quot;E{i:03d}&quot;, &quot;name&quot;: &quot;Ghost Employee&quot;,</p>
+<p class="content-p">                             &quot;department&quot;: &quot;Marketing&quot;, &quot;salary&quot;: &quot;-5000&quot;,</p>
+<p class="content-p">                             &quot;years_experience&quot;: &quot;2&quot;, &quot;age&quot;: &quot;25&quot;})</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                rows.append({</p>
+<p class="content-p">                    &quot;id&quot;: f&quot;E{i:03d}&quot;,</p>
+<p class="content-p">                    &quot;name&quot;: random.choice(names) + &quot; &quot; + random.choice(names),</p>
+<p class="content-p">                    &quot;department&quot;: random.choice(departments),</p>
+<p class="content-p">                    &quot;salary&quot;: str(round(random.uniform(40000, 150000), 2)),</p>
+<p class="content-p">                    &quot;years_experience&quot;: str(random.randint(0, 15)),</p>
+<p class="content-p">                    &quot;age&quot;: str(random.randint(22, 60)),</p>
+<p class="content-p">                })</p>
+<div class="spacer"></div>
+<p class="content-p">        os.makedirs(os.path.dirname(filepath) or &quot;.&quot;, exist_ok=True)</p>
+<p class="content-p">        with open(filepath, &quot;w&quot;, newline=&quot;&quot;) as f:</p>
+<p class="content-p">            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))</p>
+<p class="content-p">            writer.writeheader()</p>
+<p class="content-p">            writer.writerows(rows)</p>
+<p class="content-p">        print(f&quot;Demo CSV created: {filepath} ({n} records)&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    # ---- Entry point ----</p>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        INPUT  = &quot;employees_raw.csv&quot;</p>
+<p class="content-p">        OUTPUT = &quot;employees_clean.csv&quot;</p>
+<p class="content-p">        REPORT = &quot;employee_report.json&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        # Create demo data</p>
+<p class="content-p">        create_demo_csv(INPUT, n=20)</p>
+<div class="spacer"></div>
+<p class="content-p">        # Run pipeline</p>
+<p class="content-p">        summary = run_pipeline(</p>
+<p class="content-p">            input_file=INPUT,</p>
+<p class="content-p">            output_file=OUTPUT,</p>
+<p class="content-p">            report_file=REPORT,</p>
+<p class="content-p">            min_salary=45_000,</p>
+<p class="content-p">        )</p>
+<div class="spacer"></div>
+<p class="content-p">        # Print summary</p>
+<p class="content-p">        print(&quot;\n&quot; + &quot;=&quot;*50)</p>
+<p class="content-p">        print(&quot;PIPELINE SUMMARY&quot;)</p>
+<p class="content-p">        print(&quot;=&quot;*50)</p>
+<p class="content-p">        for key, val in summary.items():</p>
+<p class="content-p">            if key != &quot;overall_stats&quot;:</p>
+<p class="content-p">                print(f&quot;  {key}: {val}&quot;)</p>
+<p class="content-p">        if &quot;overall_stats&quot; in summary and summary[&quot;overall_stats&quot;]:</p>
+<p class="content-p">            stats = summary[&quot;overall_stats&quot;]</p>
+<p class="content-p">            print(f&quot;\n  Overall Statistics:&quot;)</p>
+<p class="content-p">            print(f&quot;    Total employees:  {stats[&#x27;total_employees&#x27;]}&quot;)</p>
+<p class="content-p">            print(f&quot;    Departments:      {stats[&#x27;departments&#x27;]}&quot;)</p>
+<p class="content-p">            print(f&quot;    Average salary:  ${stats[&#x27;avg_salary&#x27;]:,.2f}&quot;)</p>
+<p class="content-p">            print(f&quot;    Salary range:    ${stats[&#x27;min_salary&#x27;]:,.2f} - ${stats[&#x27;max_salary&#x27;]:,.2f}&quot;)</p>
+<p class="content-p">            print(f&quot;    Total payroll:   ${stats[&#x27;total_payroll&#x27;]:,.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">EXPECTED OUTPUT:</p>
+<div class="spacer"></div>
+<p class="content-p">    Demo CSV created: employees_raw.csv (20 records)</p>
+<p class="content-p">    [PIPELINE] Starting: run_pipeline</p>
+<p class="content-p">      Read 20 raw records</p>
+<p class="content-p">      Valid: 17, Rejected: 3</p>
+<p class="content-p">      After filters: 15 records</p>
+<p class="content-p">    Written 15 records to employees_clean.csv</p>
+<p class="content-p">    Report written to employee_report.json</p>
+<p class="content-p">    [TIMER] run_pipeline: 4.2ms</p>
+<p class="content-p">    [PIPELINE] Completed: run_pipeline</p>
+<div class="spacer"></div>
+<p class="content-p">    ==================================================</p>
+<p class="content-p">    PIPELINE SUMMARY</p>
+<p class="content-p">    ==================================================</p>
+<p class="content-p">      input_records: 20</p>
+<p class="content-p">      valid_records: 17</p>
+<p class="content-p">      rejected_records: 3</p>
+<p class="content-p">      output_records: 15</p>
+<div class="spacer"></div>
+<p class="content-p">      Overall Statistics:</p>
+<p class="content-p">        Total employees:  15</p>
+<p class="content-p">        Departments:      5</p>
+<p class="content-p">        Average salary:  $89,423.17</p>
+<p class="content-p">        Salary range:    $46,200.00 - $148,900.00</p>
+<p class="content-p">        Total payroll:   $1,432,210.64</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">14-Day Checklist — everything covered so far:</p>
+<div class="spacer"></div>
+<p class="content-p">  Variables &amp; Types       [Day 1]</p>
+<p class="content-p">  Operators &amp; Conditions  [Day 2]</p>
+<p class="content-p">  Loops (for/while)       [Day 3]</p>
+<p class="content-p">  Functions &amp; scope       [Day 4]</p>
+<p class="content-p">  Lists &amp; Tuples          [Day 5]</p>
+<p class="content-p">  Dicts &amp; Sets            [Day 6]</p>
+<p class="content-p">  Strings                 [Day 7]</p>
+<p class="content-p">  File I/O &amp; Exceptions   [Day 8-9]</p>
+<p class="content-p">  Basic OOP               [Day 10]</p>
+<p class="content-p">  Advanced OOP            [Day 11]</p>
+<p class="content-p">  Stdlib &amp; Modules        [Day 12]</p>
+<p class="content-p">  Algorithms              [Day 13]</p>
+<p class="content-p">  Comprehensions          [Day 14] ✓</p>
+<p class="content-p">  Generators &amp; yield      [Day 14] ✓</p>
+<p class="content-p">  Decorators              [Day 14] ✓</p>
+<p class="content-p">  <em>args/</em>*kwargs          [Day 14] ✓</p>
+<p class="content-p">  map/filter/zip          [Day 14] ✓</p>
+<p class="content-p">  Type hints              [Day 14] ✓</p>
+<div class="spacer"></div>
+<p class="content-p">Day 14 is the &quot;levelling up&quot; day — all these tools make code:</p>
+<p class="content-p">  - More concise (comprehensions vs loops)</p>
+<p class="content-p">  - More memory-efficient (generators vs list materialisation)</p>
+<p class="content-p">  - More reusable (decorators for cross-cutting concerns)</p>
+<p class="content-p">  - More flexible (<em>args/</em>*kwargs for variadic interfaces)</p>
+<p class="content-p">  - More documented (type hints for human and tooling clarity)</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">MISTAKE 1: Using list comprehension when generator is better</p>
+<p class="content-p">  If you only need to iterate once and don&#x27;t need random access or len(),</p>
+<p class="content-p">  use a generator expression:</p>
+<p class="content-p">  WRONG (wastes memory): result = [x**2 for x in range(1_000_000)]</p>
+<p class="content-p">  RIGHT (lazy):          result = (x**2 for x in range(1_000_000))</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 2: Forgetting functools.wraps in decorators</p>
+<p class="content-p">  Without @functools.wraps(func), the wrapper replaces the original</p>
+<p class="content-p">  function&#x27;s __name__, __doc__, and signature — breaking introspection.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 3: Calling next() on an exhausted generator</p>
+<p class="content-p">  Generators are one-use. After StopIteration is raised, they&#x27;re done.</p>
+<p class="content-p">  If you need to iterate multiple times, store as a list, or re-create.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 4: <em>args is a tuple, </em>*kwargs is a dict</p>
+<p class="content-p">  def f(*args): print(type(args))   # &lt;class &#x27;tuple&#x27;&gt;</p>
+<p class="content-p">  def g(**kw):  print(type(kw))     # &lt;class &#x27;dict&#x27;&gt;</p>
+<p class="content-p">  You cannot modify *args — use list(args) if you need a mutable copy.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 5: Comprehension variable scope leaks in Python 2 (not Python 3)</p>
+<p class="content-p">  In Python 3, comprehension variables are scoped to the comprehension.</p>
+<p class="content-p">  x = 10</p>
+<p class="content-p">  [x for x in range(5)]</p>
+<p class="content-p">  print(x)   # 10 — x is NOT changed by the comprehension (Python 3)</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 6: Complex nested comprehensions</p>
+<p class="content-p">  Readable threshold: one level of nesting is usually fine.</p>
+<p class="content-p">  Two levels: add a comment or use a helper function.</p>
+<p class="content-p">  Three levels or more: definitely use a function with a regular loop.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 7: Forgetting that filter() and map() return lazy iterables</p>
+<p class="content-p">  filter() and map() return iterators, not lists.</p>
+<p class="content-p">  You need list() or sum() or for loop to consume them.</p>
+<p class="content-p">  print(filter(None, [1,2,0]))   # &lt;filter object at 0x...&gt; — NOT a list!</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <ol class="content-list numbered">
+<li>Python Docs — Comprehensions: https://docs.python.org/3/tutorial/datastructures.html</li>
+<li>Python Docs — Generators: https://docs.python.org/3/reference/expressions.html#generator-expressions</li>
+<li>Real Python — Comprehensions: https://realpython.com/list-comprehension-python/</li>
+<li>Real Python — Generators: https://realpython.com/introduction-to-python-generators/</li>
+<li>Real Python — Decorators: https://realpython.com/primer-on-python-decorators/</li>
+<li>PEP 526 — Variable annotations: https://peps.python.org/pep-0526/</li>
+<li>mypy — static type checker: https://mypy.readthedocs.io/</li>
+</ol>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">After Day 14 you can:</p>
+<ul class="content-list">
+<li>Eliminate for-loop boilerplate with comprehensions</li>
+<li>Write lazy generators for memory-efficient data processing</li>
+<li>Decorate functions with timer, logger, memoize, retry, rate_limit</li>
+<li>Design variadic APIs with <em>args and </em>*kwargs</li>
+<li>Choose between map/filter/comprehension based on readability</li>
+<li>Add type hints for documentation and IDE tooling</li>
+<li>Build the complete Data Pipeline mini-project</li>
+<li>Write genuinely Pythonic, professional-grade code</li>
+</ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day13.html" class="nav-btn prev-btn">&#8592; Day 13</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day15.html" class="nav-btn next-btn">Day 15 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

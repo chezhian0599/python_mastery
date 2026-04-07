@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5: Lists & Tuples | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #0D9488;
+    --week-dark: #0F766E;
+    --week-light: #CCFBF1;
+    --week-bg: #F0FDFA;
+    --week-border: #99F6E4;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html" class="active"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#CCFBF1;color:#0F766E">Week 1: Foundations</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:33%;background:#0D9488"></div></div>
+        <span class="progress-label">5/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#0F766E,#0D9488)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 5</div>
+        <h1 class="day-title">Lists & Tuples</h1>
+        <p class="day-week">Week 1: Foundations</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 5, you will be able to:</p>
+<p class="content-p">  1. Create and manipulate lists with indexing, slicing, and built-in methods.</p>
+<p class="content-p">  2. Use all common list methods: append, pop, insert, remove, sort, reverse,</p>
+<p class="content-p">     index, count, extend, copy, clear.</p>
+<p class="content-p">  3. Write concise list comprehensions.</p>
+<p class="content-p">  4. Create tuples, understand their immutability, and when to prefer them.</p>
+<p class="content-p">  5. Pack and unpack tuples.</p>
+<p class="content-p">  6. Combine lists and functions for real data management.</p>
+<p class="content-p">  7. Build a student grade manager application.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">── 1. LISTS — CREATION AND BASICS ────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  A list is an ordered, mutable sequence of items.</p>
+<p class="content-p">  Items can be of any type, and a list can mix types.</p>
+<div class="spacer"></div>
+<p class="content-p">      empty    = []</p>
+<p class="content-p">      numbers  = [1, 2, 3, 4, 5]</p>
+<p class="content-p">      names    = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;]</p>
+<p class="content-p">      mixed    = [42, &quot;hello&quot;, True, 3.14, None]</p>
+<p class="content-p">      nested   = [[1, 2], [3, 4], [5, 6]]</p>
+<div class="spacer"></div>
+<p class="content-p">  Length:</p>
+<p class="content-p">      len(numbers)   → 5</p>
+<div class="spacer"></div>
+<p class="content-p">── 2. INDEXING AND SLICING ────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Python uses 0-based indexing.</p>
+<div class="spacer"></div>
+<p class="content-p">      fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;date&quot;, &quot;elderberry&quot;]</p>
+<p class="content-p">      #          0         1          2        3          4</p>
+<p class="content-p">      #         -5        -4         -3       -2         -1</p>
+<div class="spacer"></div>
+<p class="content-p">      fruits[0]     → &quot;apple&quot;</p>
+<p class="content-p">      fruits[-1]    → &quot;elderberry&quot;  (last item)</p>
+<p class="content-p">      fruits[1:3]   → [&quot;banana&quot;, &quot;cherry&quot;]  (index 1 up to not-including 3)</p>
+<p class="content-p">      fruits[:3]    → [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]   (from start)</p>
+<p class="content-p">      fruits[2:]    → [&quot;cherry&quot;, &quot;date&quot;, &quot;elderberry&quot;] (to end)</p>
+<p class="content-p">      fruits[::2]   → [&quot;apple&quot;, &quot;cherry&quot;, &quot;elderberry&quot;]  (every 2nd)</p>
+<p class="content-p">      fruits[::-1]  → reversed list</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT: Slicing never raises IndexError — it just returns empty [].</p>
+<p class="content-p">      fruits[10:20]   → []   (no error)</p>
+<p class="content-p">      fruits[2]       → IndexError if index ≥ len(fruits)</p>
+<div class="spacer"></div>
+<p class="content-p">── 3. LIST METHODS ────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Method                   What it does</p>
+<p class="content-p">  ─────────────────────    ─────────────────────────────────────────────────</p>
+<p class="content-p">  lst.append(x)            Add x to the end</p>
+<p class="content-p">  lst.insert(i, x)         Insert x at index i (shifts everything right)</p>
+<p class="content-p">  lst.extend([a, b, c])    Add all items from another iterable to end</p>
+<p class="content-p">  lst.remove(x)            Remove first occurrence of x (ValueError if absent)</p>
+<p class="content-p">  lst.pop()                Remove and return last item</p>
+<p class="content-p">  lst.pop(i)               Remove and return item at index i</p>
+<p class="content-p">  lst.sort()               Sort in place (ascending by default)</p>
+<p class="content-p">  lst.sort(reverse=True)   Sort in place (descending)</p>
+<p class="content-p">  lst.reverse()            Reverse in place</p>
+<p class="content-p">  lst.index(x)             Return index of first occurrence of x</p>
+<p class="content-p">  lst.count(x)             Count occurrences of x</p>
+<p class="content-p">  lst.copy()               Return a shallow copy</p>
+<p class="content-p">  lst.clear()              Remove all items</p>
+<p class="content-p">  x in lst                 True if x is in the list (membership test)</p>
+<div class="spacer"></div>
+<p class="content-p">  Examples:</p>
+<p class="content-p">      nums = [3, 1, 4, 1, 5, 9, 2, 6]</p>
+<div class="spacer"></div>
+<p class="content-p">      nums.append(7)          # [3,1,4,1,5,9,2,6,7]</p>
+<p class="content-p">      nums.insert(0, 0)       # [0,3,1,4,1,5,9,2,6,7]</p>
+<p class="content-p">      nums.remove(1)          # removes FIRST 1 → [0,3,4,1,5,9,2,6,7]</p>
+<p class="content-p">      popped = nums.pop()     # popped = 7, nums loses last element</p>
+<p class="content-p">      nums.sort()             # sorted ascending</p>
+<p class="content-p">      print(nums.count(1))    # 1</p>
+<p class="content-p">      print(nums.index(5))    # index of 5</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT: sort() vs sorted()</p>
+<p class="content-p">      lst.sort()         — sorts IN PLACE, returns None</p>
+<p class="content-p">      sorted(lst)        — returns a NEW sorted list, original unchanged</p>
+<div class="spacer"></div>
+<p class="content-p">      result = lst.sort()   # result is None — common mistake!</p>
+<p class="content-p">      result = sorted(lst)  # result is a new list — correct</p>
+<div class="spacer"></div>
+<p class="content-p">── 4. LIST COMPREHENSIONS ────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Compact syntax for building lists:</p>
+<div class="spacer"></div>
+<p class="content-p">  [expression  for  item  in  iterable]</p>
+<p class="content-p">  [expression  for  item  in  iterable  if  condition]</p>
+<div class="spacer"></div>
+<p class="content-p">      # Squares of 1–10</p>
+<p class="content-p">      squares = [x**2 for x in range(1, 11)]</p>
+<p class="content-p">      # [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</p>
+<div class="spacer"></div>
+<p class="content-p">      # Even numbers only</p>
+<p class="content-p">      evens = [x for x in range(20) if x % 2 == 0]</p>
+<div class="spacer"></div>
+<p class="content-p">      # Uppercase all words</p>
+<p class="content-p">      words = [&quot;hello&quot;, &quot;world&quot;, &quot;python&quot;]</p>
+<p class="content-p">      upper = [w.upper() for w in words]</p>
+<div class="spacer"></div>
+<p class="content-p">      # Flatten a nested list</p>
+<p class="content-p">      nested = [[1,2,3],[4,5],[6,7,8,9]]</p>
+<p class="content-p">      flat = [x for sub in nested for x in sub]</p>
+<p class="content-p">      # [1, 2, 3, 4, 5, 6, 7, 8, 9]</p>
+<div class="spacer"></div>
+<p class="content-p">  TIP: List comprehensions are faster than equivalent for-loops AND more</p>
+<p class="content-p">  Pythonic. Use them when the logic fits on one readable line.</p>
+<div class="spacer"></div>
+<p class="content-p">── 5. TUPLES ─────────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  A tuple is an ordered, IMMUTABLE sequence (cannot be changed after creation).</p>
+<p class="content-p">  Use parentheses () — or no brackets at all.</p>
+<div class="spacer"></div>
+<p class="content-p">      point    = (3, 7)</p>
+<p class="content-p">      rgb      = (255, 128, 0)</p>
+<p class="content-p">      single   = (42,)       # NOTE: trailing comma for single-element tuple</p>
+<p class="content-p">      nothing  = ()           # empty tuple</p>
+<div class="spacer"></div>
+<p class="content-p">      # Tuples without parentheses (packing):</p>
+<p class="content-p">      coord = 10, 20         # equivalent to (10, 20)</p>
+<div class="spacer"></div>
+<p class="content-p">  Indexing and slicing work exactly like lists.</p>
+<div class="spacer"></div>
+<p class="content-p">  Immutability:</p>
+<p class="content-p">      point[0] = 99    # TypeError: tuple object does not support item assignment</p>
+<div class="spacer"></div>
+<p class="content-p">  When to use tuples vs lists:</p>
+<p class="content-p">  • Tuple: fixed collection where order and structure matter (coordinates,</p>
+<p class="content-p">    RGB values, database rows, function return values).</p>
+<p class="content-p">  • List: collection that will grow, shrink, or change.</p>
+<div class="spacer"></div>
+<p class="content-p">  Packing and unpacking:</p>
+<p class="content-p">      # Pack</p>
+<p class="content-p">      person = (&quot;Alice&quot;, 25, &quot;NYC&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">      # Unpack</p>
+<p class="content-p">      name, age, city = person</p>
+<p class="content-p">      print(name, age, city)   # Alice 25 NYC</p>
+<div class="spacer"></div>
+<p class="content-p">      # Swap using tuple packing (you&#x27;ve already seen this!):</p>
+<p class="content-p">      a, b = 1, 2</p>
+<p class="content-p">      a, b = b, a</p>
+<div class="spacer"></div>
+<p class="content-p">      # Extended unpacking with *:</p>
+<p class="content-p">      first, *rest = [1, 2, 3, 4, 5]</p>
+<p class="content-p">      print(first)   # 1</p>
+<p class="content-p">      print(rest)    # [2, 3, 4, 5]</p>
+<div class="spacer"></div>
+<p class="content-p">  Useful tuple functions:</p>
+<p class="content-p">      t = (3, 1, 4, 1, 5, 9, 2, 6)</p>
+<p class="content-p">      len(t)       → 8</p>
+<p class="content-p">      min(t)       → 1</p>
+<p class="content-p">      max(t)       → 9</p>
+<p class="content-p">      sum(t)       → 31</p>
+<p class="content-p">      t.count(1)   → 2</p>
+<p class="content-p">      t.index(5)   → 4</p>
+<p class="content-p">      list(t)      → convert to list</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — List creation and indexing</p>
+<p class="content-p">  planets = [&quot;Mercury&quot;, &quot;Venus&quot;, &quot;Earth&quot;, &quot;Mars&quot;, &quot;Jupiter&quot;,</p>
+<p class="content-p">             &quot;Saturn&quot;, &quot;Uranus&quot;, &quot;Neptune&quot;]</p>
+<p class="content-p">  print(planets[0])     # Mercury</p>
+<p class="content-p">  print(planets[-1])    # Neptune</p>
+<p class="content-p">  print(planets[2:5])   # [&#x27;Earth&#x27;, &#x27;Mars&#x27;, &#x27;Jupiter&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 2 — List methods</p>
+<p class="content-p">  fruits = [&quot;banana&quot;, &quot;apple&quot;, &quot;cherry&quot;]</p>
+<p class="content-p">  fruits.append(&quot;date&quot;)</p>
+<p class="content-p">  fruits.insert(1, &quot;apricot&quot;)</p>
+<p class="content-p">  fruits.remove(&quot;banana&quot;)</p>
+<p class="content-p">  fruits.sort()</p>
+<p class="content-p">  print(fruits)   # [&#x27;apricot&#x27;, &#x27;apple&#x27;, &#x27;cherry&#x27;, &#x27;date&#x27;] — sorted</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 3 — Pop and index</p>
+<p class="content-p">  stack = [10, 20, 30, 40, 50]</p>
+<p class="content-p">  top = stack.pop()</p>
+<p class="content-p">  print(f&quot;Popped: {top}&quot;)     # 50</p>
+<p class="content-p">  print(f&quot;Stack : {stack}&quot;)   # [10, 20, 30, 40]</p>
+<p class="content-p">  print(f&quot;Index of 30: {stack.index(30)}&quot;)   # 2</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 4 — Sort vs sorted</p>
+<p class="content-p">  numbers = [5, 2, 8, 1, 9, 3]</p>
+<p class="content-p">  asc  = sorted(numbers)           # new list, original unchanged</p>
+<p class="content-p">  desc = sorted(numbers, reverse=True)</p>
+<p class="content-p">  print(f&quot;Original : {numbers}&quot;)</p>
+<p class="content-p">  print(f&quot;Ascending: {asc}&quot;)</p>
+<p class="content-p">  print(f&quot;Descending:{desc}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 5 — List comprehension: squares</p>
+<p class="content-p">  squares = [x**2 for x in range(1, 11)]</p>
+<p class="content-p">  print(squares)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 6 — List comprehension with condition</p>
+<p class="content-p">  # Words longer than 4 characters from a sentence</p>
+<p class="content-p">  sentence = &quot;the quick brown fox jumps over the lazy dog&quot;</p>
+<p class="content-p">  long_words = [w for w in sentence.split() if len(w) &gt; 4]</p>
+<p class="content-p">  print(long_words)   # [&#x27;quick&#x27;, &#x27;brown&#x27;, &#x27;jumps&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 7 — Reverse a list (three ways)</p>
+<p class="content-p">  lst = [1, 2, 3, 4, 5]</p>
+<p class="content-p">  print(lst[::-1])          # slicing — new list</p>
+<p class="content-p">  print(list(reversed(lst))) # reversed() iterator</p>
+<p class="content-p">  lst.reverse()              # in place</p>
+<p class="content-p">  print(lst)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 8 — Tuple unpacking</p>
+<p class="content-p">  student = (&quot;Alice&quot;, 22, 3.9, &quot;Computer Science&quot;)</p>
+<p class="content-p">  name, age, gpa, major = student</p>
+<p class="content-p">  print(f&quot;{name} is {age}, studying {major} with GPA {gpa}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 9 — Tuple as return value</p>
+<p class="content-p">  def min_max_avg(lst):</p>
+<p class="content-p">      return min(lst), max(lst), sum(lst) / len(lst)</p>
+<div class="spacer"></div>
+<p class="content-p">  lo, hi, avg = min_max_avg([4, 7, 1, 9, 3, 6, 2])</p>
+<p class="content-p">  print(f&quot;Min: {lo}  Max: {hi}  Avg: {avg:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 10 — Extended unpacking</p>
+<p class="content-p">  scores = [95, 87, 76, 65, 54, 43]</p>
+<p class="content-p">  best, *rest = scores</p>
+<p class="content-p">  *middle, worst = scores</p>
+<p class="content-p">  print(f&quot;Best   : {best}&quot;)</p>
+<p class="content-p">  print(f&quot;Worst  : {worst}&quot;)</p>
+<p class="content-p">  print(f&quot;Middle : {middle}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 11 — Remove duplicates (preserving order)</p>
+<p class="content-p">  def deduplicate(lst):</p>
+<p class="content-p">      seen = []</p>
+<p class="content-p">      for item in lst:</p>
+<p class="content-p">          if item not in seen:</p>
+<p class="content-p">              seen.append(item)</p>
+<p class="content-p">      return seen</p>
+<div class="spacer"></div>
+<p class="content-p">  print(deduplicate([1, 3, 2, 1, 5, 3, 4, 2]))   # [1, 3, 2, 5, 4]</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 12 — Flatten nested list</p>
+<p class="content-p">  nested = [[1, 2, 3], [4, 5], [6, 7, 8, 9]]</p>
+<p class="content-p">  flat = [item for sub in nested for item in sub]</p>
+<p class="content-p">  print(flat)   # [1, 2, 3, 4, 5, 6, 7, 8, 9]</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 13 — Rotate list left by k</p>
+<p class="content-p">  def rotate_left(lst, k):</p>
+<p class="content-p">      k = k % len(lst)</p>
+<p class="content-p">      return lst[k:] + lst[:k]</p>
+<div class="spacer"></div>
+<p class="content-p">  print(rotate_left([1,2,3,4,5], 2))   # [3, 4, 5, 1, 2]</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 14 — List of tuples sorting</p>
+<p class="content-p">  students = [(&quot;Bob&quot;, 78), (&quot;Alice&quot;, 92), (&quot;Charlie&quot;, 85), (&quot;Diana&quot;, 88)]</p>
+<p class="content-p">  by_grade = sorted(students, key=lambda s: s[1], reverse=True)</p>
+<p class="content-p">  for rank, (name, grade) in enumerate(by_grade, 1):</p>
+<p class="content-p">      print(f&quot;  {rank}. {name:10} {grade}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 15 — Mutable vs immutable comparison</p>
+<p class="content-p">  # List: mutable</p>
+<p class="content-p">  lst = [1, 2, 3]</p>
+<p class="content-p">  lst[0] = 99</p>
+<p class="content-p">  print(lst)   # [99, 2, 3]</p>
+<div class="spacer"></div>
+<p class="content-p">  # Tuple: immutable</p>
+<p class="content-p">  tup = (1, 2, 3)</p>
+<p class="content-p">  try:</p>
+<p class="content-p">      tup[0] = 99</p>
+<p class="content-p">  except TypeError as e:</p>
+<p class="content-p">      print(f&quot;Caught: {e}&quot;)   # tuple object does not support item assignment</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Find max without built-in (LeetCode #53 related)</p>
+<p class="content-p">  def my_max(lst):</p>
+<p class="content-p">      if not lst:</p>
+<p class="content-p">          raise ValueError(&quot;Empty list&quot;)</p>
+<p class="content-p">      result = lst[0]</p>
+<p class="content-p">      for item in lst[1:]:</p>
+<p class="content-p">          if item &gt; result:</p>
+<p class="content-p">              result = item</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(my_max([3, 1, 7, 4, 9, 2]))   # 9</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 2 — Find min without built-in</p>
+<p class="content-p">  def my_min(lst):</p>
+<p class="content-p">      result = lst[0]</p>
+<p class="content-p">      for item in lst[1:]:</p>
+<p class="content-p">          if item &lt; result:</p>
+<p class="content-p">              result = item</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(my_min([3, 1, 7, 4, 9, 2]))   # 1</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 3 — Reverse a list without slicing</p>
+<p class="content-p">  def reverse_list(lst):</p>
+<p class="content-p">      result = []</p>
+<p class="content-p">      for i in range(len(lst) - 1, -1, -1):</p>
+<p class="content-p">          result.append(lst[i])</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(reverse_list([1, 2, 3, 4, 5]))   # [5, 4, 3, 2, 1]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 4 — Remove duplicates with set (order not preserved)</p>
+<p class="content-p">  def unique_sorted(lst):</p>
+<p class="content-p">      return sorted(set(lst))</p>
+<div class="spacer"></div>
+<p class="content-p">  print(unique_sorted([4, 2, 7, 2, 4, 1, 9, 7]))   # [1, 2, 4, 7, 9]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 5 — LeetCode #1 — Two Sum (using list)</p>
+<p class="content-p">  def two_sum(nums, target):</p>
+<p class="content-p">      for i in range(len(nums)):</p>
+<p class="content-p">          for j in range(i + 1, len(nums)):</p>
+<p class="content-p">              if nums[i] + nums[j] == target:</p>
+<p class="content-p">                  return [i, j]</p>
+<p class="content-p">      return []</p>
+<div class="spacer"></div>
+<p class="content-p">  print(two_sum([2, 7, 11, 15], 9))    # [0, 1]</p>
+<p class="content-p">  print(two_sum([3, 2, 4], 6))         # [1, 2]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 6 — Rotate list right by k (LeetCode #189)</p>
+<p class="content-p">  def rotate_right(nums, k):</p>
+<p class="content-p">      n = len(nums)</p>
+<p class="content-p">      k = k % n</p>
+<p class="content-p">      return nums[-k:] + nums[:-k]</p>
+<div class="spacer"></div>
+<p class="content-p">  print(rotate_right([1,2,3,4,5,6,7], 3))   # [5, 6, 7, 1, 2, 3, 4]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 7 — Flatten deeply nested list</p>
+<p class="content-p">  def flatten(lst):</p>
+<p class="content-p">      result = []</p>
+<p class="content-p">      for item in lst:</p>
+<p class="content-p">          if isinstance(item, list):</p>
+<p class="content-p">              result.extend(flatten(item))</p>
+<p class="content-p">          else:</p>
+<p class="content-p">              result.append(item)</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(flatten([1, [2, [3, [4]], 5], 6]))   # [1, 2, 3, 4, 5, 6]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 8 — Second largest element</p>
+<p class="content-p">  def second_largest(lst):</p>
+<p class="content-p">      unique = list(set(lst))</p>
+<p class="content-p">      unique.sort(reverse=True)</p>
+<p class="content-p">      return unique[1] if len(unique) &gt;= 2 else None</p>
+<div class="spacer"></div>
+<p class="content-p">  print(second_largest([4, 2, 9, 7, 9, 1]))   # 7</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 9 — Move zeros to end (LeetCode #283)</p>
+<p class="content-p">  def move_zeros(nums):</p>
+<p class="content-p">      result = [x for x in nums if x != 0]</p>
+<p class="content-p">      result += [0] * (len(nums) - len(result))</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(move_zeros([0, 1, 0, 3, 12]))   # [1, 3, 12, 0, 0]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 10 — Count occurrences of each element</p>
+<p class="content-p">  def frequency(lst):</p>
+<p class="content-p">      freq = {}</p>
+<p class="content-p">      for item in lst:</p>
+<p class="content-p">          freq[item] = freq.get(item, 0) + 1</p>
+<p class="content-p">      return freq</p>
+<div class="spacer"></div>
+<p class="content-p">  print(frequency([1, 2, 3, 2, 1, 3, 3, 4]))</p>
+<p class="content-p">  # {1: 2, 2: 2, 3: 3, 4: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 11 — Check if list is sorted</p>
+<p class="content-p">  def is_sorted(lst):</p>
+<p class="content-p">      return all(lst[i] &lt;= lst[i+1] for i in range(len(lst)-1))</p>
+<div class="spacer"></div>
+<p class="content-p">  print(is_sorted([1, 2, 3, 4, 5]))   # True</p>
+<p class="content-p">  print(is_sorted([1, 3, 2, 4, 5]))   # False</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 12 — Intersection of two lists (without sets)</p>
+<p class="content-p">  def intersect(a, b):</p>
+<p class="content-p">      return [x for x in a if x in b]</p>
+<div class="spacer"></div>
+<p class="content-p">  print(intersect([1,2,3,4,5], [3,4,5,6,7]))   # [3, 4, 5]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 13 — Chunk list into sublists of size n</p>
+<p class="content-p">  def chunk(lst, n):</p>
+<p class="content-p">      return [lst[i:i+n] for i in range(0, len(lst), n)]</p>
+<div class="spacer"></div>
+<p class="content-p">  print(chunk([1,2,3,4,5,6,7,8,9], 3))</p>
+<p class="content-p">  # [[1, 2, 3], [4, 5, 6], [7, 8, 9]]</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 14 — Tuple coordinate distance</p>
+<p class="content-p">  def distance(p1, p2):</p>
+<p class="content-p">      import math</p>
+<p class="content-p">      return math.sqrt((p2[0]-p1[0])<strong>2 + (p2[1]-p1[1])</strong>2)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(f&quot;{distance((0,0),(3,4)):.4f}&quot;)   # 5.0000</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 15 — LeetCode #169 concept: Majority element</p>
+<p class="content-p">  def majority_element(nums):</p>
+<p class="content-p">      &quot;&quot;&quot;Return element that appears more than n//2 times.&quot;&quot;&quot;</p>
+<p class="content-p">      count = {}</p>
+<p class="content-p">      for n in nums:</p>
+<p class="content-p">          count[n] = count.get(n, 0) + 1</p>
+<p class="content-p">      threshold = len(nums) // 2</p>
+<p class="content-p">      for k, v in count.items():</p>
+<p class="content-p">          if v &gt; threshold:</p>
+<p class="content-p">              return k</p>
+<p class="content-p">      return None</p>
+<div class="spacer"></div>
+<p class="content-p">  print(majority_element([3,2,3]))         # 3</p>
+<p class="content-p">  print(majority_element([2,2,1,1,1,2,2])) # 2</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  PROJECT: Student Grade Manager</p>
+<p class="content-p">  ────────────────────────────────</p>
+<p class="content-p">  A terminal-based grade book. Menu options:</p>
+<p class="content-p">  1. Add a student and their grades.</p>
+<p class="content-p">  2. Display all students with averages.</p>
+<p class="content-p">  3. Find the top scorer.</p>
+<p class="content-p">  4. Display students sorted by average (descending).</p>
+<p class="content-p">  5. Quit.</p>
+<div class="spacer"></div>
+<p class="content-p">  # ── Student Grade Manager ───────────────────────────────</p>
+<p class="content-p">  def compute_average(grades):</p>
+<p class="content-p">      &quot;&quot;&quot;Return the average of a list of grades, or 0 if empty.&quot;&quot;&quot;</p>
+<p class="content-p">      return round(sum(grades) / len(grades), 2) if grades else 0</p>
+<div class="spacer"></div>
+<p class="content-p">  def letter_grade(avg):</p>
+<p class="content-p">      &quot;&quot;&quot;Return letter grade from average.&quot;&quot;&quot;</p>
+<p class="content-p">      if avg &gt;= 90: return &quot;A&quot;</p>
+<p class="content-p">      elif avg &gt;= 80: return &quot;B&quot;</p>
+<p class="content-p">      elif avg &gt;= 70: return &quot;C&quot;</p>
+<p class="content-p">      elif avg &gt;= 60: return &quot;D&quot;</p>
+<p class="content-p">      else: return &quot;F&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  def display_all(students):</p>
+<p class="content-p">      &quot;&quot;&quot;Print a table of all students.&quot;&quot;&quot;</p>
+<p class="content-p">      if not students:</p>
+<p class="content-p">          print(&quot;  No students yet.&quot;)</p>
+<p class="content-p">          return</p>
+<p class="content-p">      print(f&quot;\n  {&#x27;Name&#x27;:&lt;15} {&#x27;Grades&#x27;:&lt;30} {&#x27;Avg&#x27;:&gt;6}  Grade&quot;)</p>
+<p class="content-p">      print(&quot;  &quot; + &quot;─&quot; * 58)</p>
+<p class="content-p">      for name, grades in students:</p>
+<p class="content-p">          avg = compute_average(grades)</p>
+<p class="content-p">          grade_str = &quot;, &quot;.join(map(str, grades))</p>
+<p class="content-p">          print(f&quot;  {name:&lt;15} {grade_str:&lt;30} {avg:&gt;6.2f}   {letter_grade(avg)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  def top_scorer(students):</p>
+<p class="content-p">      &quot;&quot;&quot;Return the student with the highest average.&quot;&quot;&quot;</p>
+<p class="content-p">      if not students:</p>
+<p class="content-p">          return None, 0</p>
+<p class="content-p">      best = max(students, key=lambda s: compute_average(s[1]))</p>
+<p class="content-p">      return best[0], compute_average(best[1])</p>
+<div class="spacer"></div>
+<p class="content-p">  MENU = &quot;&quot;&quot;</p>
+<p class="content-p">  ─────────────────────────────────</p>
+<p class="content-p">    STUDENT GRADE MANAGER</p>
+<p class="content-p">  ─────────────────────────────────</p>
+<p class="content-p">   1. Add student</p>
+<p class="content-p">   2. Show all students</p>
+<p class="content-p">   3. Top scorer</p>
+<p class="content-p">   4. Sorted by average</p>
+<p class="content-p">   5. Quit</p>
+<p class="content-p">  ─────────────────────────────────&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  students = []   # list of (name, [grades]) tuples</p>
+<div class="spacer"></div>
+<p class="content-p">  while True:</p>
+<p class="content-p">      print(MENU)</p>
+<p class="content-p">      choice = input(&quot;  Choice: &quot;).strip()</p>
+<div class="spacer"></div>
+<p class="content-p">      if choice == &quot;1&quot;:</p>
+<p class="content-p">          name = input(&quot;  Student name: &quot;).strip()</p>
+<p class="content-p">          if not name:</p>
+<p class="content-p">              print(&quot;  Name cannot be empty.&quot;)</p>
+<p class="content-p">              continue</p>
+<p class="content-p">          raw = input(&quot;  Enter grades (comma-separated): &quot;)</p>
+<p class="content-p">          try:</p>
+<p class="content-p">              grades = [float(g.strip()) for g in raw.split(&quot;,&quot;)]</p>
+<p class="content-p">              if any(g &lt; 0 or g &gt; 100 for g in grades):</p>
+<p class="content-p">                  print(&quot;  Grades must be between 0 and 100.&quot;)</p>
+<p class="content-p">                  continue</p>
+<p class="content-p">              students.append((name, grades))</p>
+<p class="content-p">              print(f&quot;  Added {name} with average {compute_average(grades):.2f}.&quot;)</p>
+<p class="content-p">          except ValueError:</p>
+<p class="content-p">              print(&quot;  Invalid input — enter numbers separated by commas.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">      elif choice == &quot;2&quot;:</p>
+<p class="content-p">          display_all(students)</p>
+<div class="spacer"></div>
+<p class="content-p">      elif choice == &quot;3&quot;:</p>
+<p class="content-p">          name, avg = top_scorer(students)</p>
+<p class="content-p">          if name:</p>
+<p class="content-p">              print(f&quot;\n  Top scorer: {name}  ({avg:.2f} — {letter_grade(avg)})&quot;)</p>
+<p class="content-p">          else:</p>
+<p class="content-p">              print(&quot;  No students yet.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">      elif choice == &quot;4&quot;:</p>
+<p class="content-p">          if not students:</p>
+<p class="content-p">              print(&quot;  No students yet.&quot;)</p>
+<p class="content-p">          else:</p>
+<p class="content-p">              sorted_students = sorted(students,</p>
+<p class="content-p">                                       key=lambda s: compute_average(s[1]),</p>
+<p class="content-p">                                       reverse=True)</p>
+<p class="content-p">              print(&quot;\n  Ranked by average:&quot;)</p>
+<p class="content-p">              display_all(sorted_students)</p>
+<div class="spacer"></div>
+<p class="content-p">      elif choice == &quot;5&quot;:</p>
+<p class="content-p">          print(&quot;  Goodbye!&quot;)</p>
+<p class="content-p">          break</p>
+<div class="spacer"></div>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(&quot;  Invalid choice. Enter 1–5.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Days 1–4 Flash Recap:</p>
+<p class="content-p">  Q1. What is the difference between / and //?</p>
+<p class="content-p">  Q2. Write a for loop that prints 10, 8, 6, 4, 2.</p>
+<p class="content-p">  Q3. Write a lambda that squares a number.</p>
+<p class="content-p">  Q4. What does *args give you inside a function?</p>
+<p class="content-p">  Q5. What is the result of bool([])? And bool([0])?</p>
+<div class="spacer"></div>
+<p class="content-p">Day 5 New Quiz:</p>
+<p class="content-p">  Q1. What is the difference between lst.sort() and sorted(lst)?</p>
+<p class="content-p">  Q2. What does lst[1:4] return for lst = [10, 20, 30, 40, 50]?</p>
+<p class="content-p">  Q3. Can you change a tuple element after creation?</p>
+<p class="content-p">  Q4. Write a list comprehension for all even numbers from 0 to 20.</p>
+<p class="content-p">  Q5. What does lst.pop() do (no argument)?</p>
+<div class="spacer"></div>
+<p class="content-p">  Answers (Day 5):</p>
+<p class="content-p">  A1. lst.sort() sorts in place and returns None.</p>
+<p class="content-p">      sorted(lst) returns a new sorted list; original is unchanged.</p>
+<p class="content-p">  A2. [20, 30, 40]</p>
+<p class="content-p">  A3. No — tuples are immutable. Attempting raises TypeError.</p>
+<p class="content-p">  A4. [x for x in range(21) if x % 2 == 0]</p>
+<p class="content-p">  A5. Removes and returns the last element of the list.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Assigning the result of sort() to a variable</p>
+<p class="content-p">        sorted_list = my_list.sort()   # sorted_list is None!</p>
+<p class="content-p">    Fix: sorted_list = sorted(my_list)</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Modifying a list while iterating over it</p>
+<p class="content-p">        for item in lst:</p>
+<p class="content-p">            if item &lt; 0:</p>
+<p class="content-p">                lst.remove(item)   # skips elements — unpredictable!</p>
+<p class="content-p">    Fix: iterate over a copy: for item in lst[:]:  ...</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Confusing append and extend</p>
+<p class="content-p">        lst.append([4, 5])    # adds one item: [1, 2, 3, [4, 5]]</p>
+<p class="content-p">        lst.extend([4, 5])    # adds two items: [1, 2, 3, 4, 5]</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Single-element tuple missing trailing comma</p>
+<p class="content-p">        t = (42)    # This is just the integer 42, not a tuple!</p>
+<p class="content-p">    Fix: t = (42,)  # The comma makes it a tuple.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Index out of range</p>
+<p class="content-p">        lst = [1, 2, 3]</p>
+<p class="content-p">        lst[5]   # IndexError</p>
+<p class="content-p">    Fix: check len(lst) first, or use slicing for safety.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Forgetting that list operations may return None</p>
+<p class="content-p">    append(), insert(), sort(), reverse() all return None.</p>
+<p class="content-p">    They modify the list IN PLACE.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Shallow copy pitfall with nested lists</p>
+<p class="content-p">        a = [[1, 2], [3, 4]]</p>
+<p class="content-p">        b = a.copy()</p>
+<p class="content-p">        b[0][0] = 99</p>
+<p class="content-p">        print(a)   # [[99, 2], [3, 4]] — a was ALSO changed!</p>
+<p class="content-p">    Fix: import copy; b = copy.deepcopy(a)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  • Python Docs — Lists:</p>
+<p class="content-p">    https://docs.python.org/3/tutorial/datastructures.html#more-on-lists</p>
+<p class="content-p">  • Python Docs — Tuples:</p>
+<p class="content-p">    https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences</p>
+<p class="content-p">  • Real Python — Python Lists and Tuples:</p>
+<p class="content-p">    https://realpython.com/python-lists-tuples/</p>
+<p class="content-p">  • Real Python — List Comprehensions:</p>
+<p class="content-p">    https://realpython.com/list-comprehension-python/</p>
+<p class="content-p">  • HackerRank — Python Lists challenge:</p>
+<p class="content-p">    https://www.hackerrank.com/challenges/python-lists</p>
+<p class="content-p">  • HackerRank — Python Tuples challenge:</p>
+<p class="content-p">    https://www.hackerrank.com/challenges/python-tuples</p>
+<p class="content-p">  • LeetCode — Easy problems using arrays (filter by Array tag):</p>
+<p class="content-p">    https://leetcode.com/problemset/all/?difficulty=Easy&amp;topicSlugs=array</p>
+<p class="content-p">  • Bro Code — Python Lists (YouTube):</p>
+<p class="content-p">    https://www.youtube.com/watch?v=yF9Uw_9HKNI</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  By the end of Day 5 you can:</p>
+<p class="content-p">  → Create, access, and modify lists using indexing, slicing, and all</p>
+<p class="content-p">    standard methods.</p>
+<p class="content-p">  → Write clean, concise list comprehensions with optional filtering.</p>
+<p class="content-p">  → Understand and use tuples for immutable, structured data.</p>
+<p class="content-p">  → Pack and unpack tuples including extended unpacking with *.</p>
+<p class="content-p">  → Choose between lists and tuples based on mutability requirements.</p>
+<p class="content-p">  → Implement common list algorithms: max/min without builtins, rotate,</p>
+<p class="content-p">    flatten, deduplication, and Two Sum.</p>
+<p class="content-p">  → Build a complete student grade manager using lists, functions, tuples,</p>
+<p class="content-p">    sorting, and comprehensions together.</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">################################################################################</p>
+<p class="content-p">#                       END OF DAYS 1–5 CONTENT                               #</p>
+<p class="content-p">################################################################################</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day4.html" class="nav-btn prev-btn">&#8592; Day 4</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day6.html" class="nav-btn next-btn">Day 6 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

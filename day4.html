@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4: Functions & Scope | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #0D9488;
+    --week-dark: #0F766E;
+    --week-light: #CCFBF1;
+    --week-bg: #F0FDFA;
+    --week-border: #99F6E4;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html" class="active"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#CCFBF1;color:#0F766E">Week 1: Foundations</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:27%;background:#0D9488"></div></div>
+        <span class="progress-label">4/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#0F766E,#0D9488)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 4</div>
+        <h1 class="day-title">Functions & Scope</h1>
+        <p class="day-week">Week 1: Foundations</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 4, you will be able to:</p>
+<p class="content-p">  1. Define and call functions with def and return.</p>
+<p class="content-p">  2. Distinguish parameters (definition) from arguments (call).</p>
+<p class="content-p">  3. Use default parameter values.</p>
+<p class="content-p">  4. Handle arbitrary arguments with <em>args and </em>*kwargs.</p>
+<p class="content-p">  5. Write anonymous one-liner functions with lambda.</p>
+<p class="content-p">  6. Understand local vs global scope (and the global keyword).</p>
+<p class="content-p">  7. Document functions with docstrings.</p>
+<p class="content-p">  8. Write simple recursive functions (factorial, Fibonacci).</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">── 1. DEFINING AND CALLING FUNCTIONS ─────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  def function_name(parameter1, parameter2):</p>
+<p class="content-p">      &quot;&quot;&quot;Docstring: brief description of what the function does.&quot;&quot;&quot;</p>
+<p class="content-p">      # body</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  Rules:</p>
+<p class="content-p">  • def starts the definition. Indented body follows.</p>
+<p class="content-p">  • return sends a value back to the caller.</p>
+<p class="content-p">  • A function without return implicitly returns None.</p>
+<div class="spacer"></div>
+<p class="content-p">  Example:</p>
+<p class="content-p">      def greet(name):</p>
+<p class="content-p">          &quot;&quot;&quot;Return a greeting string.&quot;&quot;&quot;</p>
+<p class="content-p">          return f&quot;Hello, {name}!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">      message = greet(&quot;Alice&quot;)</p>
+<p class="content-p">      print(message)    # Hello, Alice!</p>
+<div class="spacer"></div>
+<p class="content-p">      # Multiple returns</p>
+<p class="content-p">      def min_max(a, b):</p>
+<p class="content-p">          return min(a, b), max(a, b)</p>
+<div class="spacer"></div>
+<p class="content-p">      lo, hi = min_max(7, 3)</p>
+<p class="content-p">      print(lo, hi)    # 3 7</p>
+<div class="spacer"></div>
+<p class="content-p">── 2. PARAMETERS AND ARGUMENTS ───────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Parameters  — names in the function definition: def add(a, b)</p>
+<p class="content-p">  Arguments   — actual values passed at call time:  add(3, 5)</p>
+<div class="spacer"></div>
+<p class="content-p">  Types of arguments:</p>
+<p class="content-p">  • Positional: add(3, 5) — order matters</p>
+<p class="content-p">  • Keyword:    add(b=5, a=3) — order doesn&#x27;t matter if named</p>
+<p class="content-p">  • Default:    def power(base, exp=2): — exp defaults to 2</p>
+<div class="spacer"></div>
+<p class="content-p">      def describe(name, age, city=&quot;Unknown&quot;):</p>
+<p class="content-p">          print(f&quot;{name}, {age}, from {city}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">      describe(&quot;Bob&quot;, 30)             # Bob, 30, from Unknown</p>
+<p class="content-p">      describe(&quot;Eve&quot;, 25, &quot;London&quot;)   # Eve, 25, from London</p>
+<p class="content-p">      describe(&quot;Sam&quot;, city=&quot;Tokyo&quot;, age=22)  # keyword args</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT — mutable default arguments are a well-known Python trap:</p>
+<p class="content-p">      # Bug: the list is shared across all calls!</p>
+<p class="content-p">      def append_item(item, lst=[]):</p>
+<p class="content-p">          lst.append(item)</p>
+<p class="content-p">          return lst</p>
+<div class="spacer"></div>
+<p class="content-p">      print(append_item(1))   # [1]</p>
+<p class="content-p">      print(append_item(2))   # [1, 2]  ← unexpected!</p>
+<div class="spacer"></div>
+<p class="content-p">      # Fix: use None as default, create fresh list inside:</p>
+<p class="content-p">      def append_item(item, lst=None):</p>
+<p class="content-p">          if lst is None:</p>
+<p class="content-p">              lst = []</p>
+<p class="content-p">          lst.append(item)</p>
+<p class="content-p">          return lst</p>
+<div class="spacer"></div>
+<p class="content-p">── 3. <em>ARGS AND </em>*KWARGS ─────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  *args — collects extra positional arguments as a tuple</p>
+<p class="content-p">      def add_all(*args):</p>
+<p class="content-p">          return sum(args)</p>
+<div class="spacer"></div>
+<p class="content-p">      print(add_all(1, 2, 3, 4, 5))   # 15</p>
+<div class="spacer"></div>
+<p class="content-p">  **kwargs — collects extra keyword arguments as a dictionary</p>
+<p class="content-p">      def show_info(**kwargs):</p>
+<p class="content-p">          for key, value in kwargs.items():</p>
+<p class="content-p">              print(f&quot;  {key}: {value}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">      show_info(name=&quot;Alice&quot;, age=25, city=&quot;NYC&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  Combined signature: def func(a, b, <em>args, </em>*kwargs)</p>
+<div class="spacer"></div>
+<p class="content-p">── 4. LAMBDA FUNCTIONS ────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  A lambda is a short anonymous function for simple expressions.</p>
+<div class="spacer"></div>
+<p class="content-p">  lambda parameters: expression</p>
+<div class="spacer"></div>
+<p class="content-p">      square = lambda x: x ** 2</p>
+<p class="content-p">      print(square(5))    # 25</p>
+<div class="spacer"></div>
+<p class="content-p">      add = lambda a, b: a + b</p>
+<p class="content-p">      print(add(3, 7))    # 10</p>
+<div class="spacer"></div>
+<p class="content-p">  Commonly used with sorted(), map(), filter():</p>
+<p class="content-p">      names = [&quot;Charlie&quot;, &quot;Alice&quot;, &quot;Bob&quot;]</p>
+<p class="content-p">      sorted_names = sorted(names, key=lambda n: len(n))</p>
+<p class="content-p">      print(sorted_names)   # [&#x27;Bob&#x27;, &#x27;Alice&#x27;, &#x27;Charlie&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">  TIP: Use lambda only for short throwaway functions. For anything more</p>
+<p class="content-p">  complex, use a named def function.</p>
+<div class="spacer"></div>
+<p class="content-p">── 5. SCOPE: LOCAL AND GLOBAL ────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Local  — variable created inside a function; exists only there.</p>
+<p class="content-p">  Global — variable created outside all functions; accessible everywhere.</p>
+<div class="spacer"></div>
+<p class="content-p">      x = 10   # global</p>
+<div class="spacer"></div>
+<p class="content-p">      def show():</p>
+<p class="content-p">          x = 99   # local — does NOT change global x</p>
+<p class="content-p">          print(x)  # 99</p>
+<div class="spacer"></div>
+<p class="content-p">      show()</p>
+<p class="content-p">      print(x)   # 10 — unchanged</p>
+<div class="spacer"></div>
+<p class="content-p">  To modify a global variable inside a function, use the global keyword:</p>
+<p class="content-p">      count = 0</p>
+<div class="spacer"></div>
+<p class="content-p">      def increment():</p>
+<p class="content-p">          global count</p>
+<p class="content-p">          count += 1</p>
+<div class="spacer"></div>
+<p class="content-p">      increment()</p>
+<p class="content-p">      increment()</p>
+<p class="content-p">      print(count)   # 2</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ Overusing global makes code hard to debug. Prefer returning values.</p>
+<div class="spacer"></div>
+<p class="content-p">── 6. DOCSTRINGS ──────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  A docstring is the first string in a function body, enclosed in triple quotes.</p>
+<p class="content-p">  It documents purpose, parameters, and return value.</p>
+<div class="spacer"></div>
+<p class="content-p">      def celsius_to_fahrenheit(c):</p>
+<p class="content-p">          &quot;&quot;&quot;</p>
+<p class="content-p">          Convert Celsius to Fahrenheit.</p>
+<div class="spacer"></div>
+<p class="content-p">          Args:</p>
+<p class="content-p">              c (float): Temperature in Celsius.</p>
+<div class="spacer"></div>
+<p class="content-p">          Returns:</p>
+<p class="content-p">              float: Temperature in Fahrenheit.</p>
+<p class="content-p">          &quot;&quot;&quot;</p>
+<p class="content-p">          return (c * 9 / 5) + 32</p>
+<div class="spacer"></div>
+<p class="content-p">      help(celsius_to_fahrenheit)   # displays the docstring</p>
+<div class="spacer"></div>
+<p class="content-p">── 7. RECURSION ────────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  A function that calls itself. Every recursive function needs:</p>
+<p class="content-p">  1. A base case — the condition that stops recursion.</p>
+<p class="content-p">  2. A recursive case — where it calls itself with a smaller input.</p>
+<div class="spacer"></div>
+<p class="content-p">      def factorial(n):</p>
+<p class="content-p">          &quot;&quot;&quot;Return n! recursively.&quot;&quot;&quot;</p>
+<p class="content-p">          if n == 0 or n == 1:   # base case</p>
+<p class="content-p">              return 1</p>
+<p class="content-p">          return n * factorial(n - 1)   # recursive case</p>
+<div class="spacer"></div>
+<p class="content-p">      print(factorial(5))   # 120  (5×4×3×2×1)</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ Without a base case, recursion hits Python&#x27;s default limit (~1000)</p>
+<p class="content-p">  and raises RecursionError.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Simple function</p>
+<p class="content-p">  def square(n):</p>
+<p class="content-p">      &quot;&quot;&quot;Return n squared.&quot;&quot;&quot;</p>
+<p class="content-p">      return n ** 2</p>
+<div class="spacer"></div>
+<p class="content-p">  print(square(7))   # 49</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 2 — Function with default argument</p>
+<p class="content-p">  def greet(name, greeting=&quot;Hello&quot;):</p>
+<p class="content-p">      return f&quot;{greeting}, {name}!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  print(greet(&quot;Alice&quot;))             # Hello, Alice!</p>
+<p class="content-p">  print(greet(&quot;Bob&quot;, &quot;Good day&quot;))   # Good day, Bob!</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 3 — Return multiple values</p>
+<p class="content-p">  def stats(a, b, c):</p>
+<p class="content-p">      return min(a, b, c), max(a, b, c), (a + b + c) / 3</p>
+<div class="spacer"></div>
+<p class="content-p">  lo, hi, avg = stats(4, 7, 1)</p>
+<p class="content-p">  print(f&quot;Min: {lo}, Max: {hi}, Avg: {avg:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 4 — *args summation</p>
+<p class="content-p">  def total(*nums):</p>
+<p class="content-p">      return sum(nums)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(total(1, 2, 3))        # 6</p>
+<p class="content-p">  print(total(10, 20, 30, 40)) # 100</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 5 — **kwargs profile</p>
+<p class="content-p">  def profile(**info):</p>
+<p class="content-p">      for k, v in info.items():</p>
+<p class="content-p">          print(f&quot;  {k:12}: {v}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  profile(name=&quot;Alice&quot;, age=25, city=&quot;Paris&quot;, job=&quot;Engineer&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 6 — Lambda: absolute value</p>
+<p class="content-p">  absolute = lambda x: x if x &gt;= 0 else -x</p>
+<p class="content-p">  print(absolute(-7))   # 7</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 7 — Scope demonstration</p>
+<p class="content-p">  value = 100</p>
+<div class="spacer"></div>
+<p class="content-p">  def double():</p>
+<p class="content-p">      value = 200    # local shadow — does NOT change outer value</p>
+<p class="content-p">      return value</p>
+<div class="spacer"></div>
+<p class="content-p">  print(double())   # 200</p>
+<p class="content-p">  print(value)      # 100 — unchanged</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 8 — Global keyword</p>
+<p class="content-p">  total = 0</p>
+<div class="spacer"></div>
+<p class="content-p">  def add_to_total(n):</p>
+<p class="content-p">      global total</p>
+<p class="content-p">      total += n</p>
+<div class="spacer"></div>
+<p class="content-p">  add_to_total(5)</p>
+<p class="content-p">  add_to_total(10)</p>
+<p class="content-p">  print(total)   # 15</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 9 — Recursive countdown</p>
+<p class="content-p">  def countdown(n):</p>
+<p class="content-p">      if n &lt;= 0:</p>
+<p class="content-p">          print(&quot;Go!&quot;)</p>
+<p class="content-p">          return</p>
+<p class="content-p">      print(n)</p>
+<p class="content-p">      countdown(n - 1)</p>
+<div class="spacer"></div>
+<p class="content-p">  countdown(5)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 10 — Fibonacci (recursive)</p>
+<p class="content-p">  def fib(n):</p>
+<p class="content-p">      &quot;&quot;&quot;Return nth Fibonacci number (0-indexed).&quot;&quot;&quot;</p>
+<p class="content-p">      if n &lt;= 1:</p>
+<p class="content-p">          return n</p>
+<p class="content-p">      return fib(n - 1) + fib(n - 2)</p>
+<div class="spacer"></div>
+<p class="content-p">  for i in range(10):</p>
+<p class="content-p">      print(fib(i), end=&quot; &quot;)   # 0 1 1 2 3 5 8 13 21 34</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 11 — Is palindrome (function)</p>
+<p class="content-p">  def is_palindrome(s):</p>
+<p class="content-p">      &quot;&quot;&quot;Return True if s is a palindrome.&quot;&quot;&quot;</p>
+<p class="content-p">      s = s.lower().replace(&quot; &quot;, &quot;&quot;)</p>
+<p class="content-p">      return s == s[::-1]</p>
+<div class="spacer"></div>
+<p class="content-p">  print(is_palindrome(&quot;racecar&quot;))     # True</p>
+<p class="content-p">  print(is_palindrome(&quot;A man a plan a canal Panama&quot;))  # True</p>
+<p class="content-p">  print(is_palindrome(&quot;hello&quot;))       # False</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 12 — Power without ** (iterative)</p>
+<p class="content-p">  def power(base, exp):</p>
+<p class="content-p">      &quot;&quot;&quot;Return base raised to exp (non-negative integer exp).&quot;&quot;&quot;</p>
+<p class="content-p">      result = 1</p>
+<p class="content-p">      for _ in range(exp):</p>
+<p class="content-p">          result *= base</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(power(2, 10))   # 1024</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 13 — Lambda with sorted</p>
+<p class="content-p">  students = [(&quot;Alice&quot;, 85), (&quot;Bob&quot;, 92), (&quot;Charlie&quot;, 78)]</p>
+<p class="content-p">  by_score = sorted(students, key=lambda s: s[1], reverse=True)</p>
+<p class="content-p">  for rank, (name, score) in enumerate(by_score, 1):</p>
+<p class="content-p">      print(f&quot;  {rank}. {name}: {score}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 14 — Docstring demonstration</p>
+<p class="content-p">  def circle_area(radius):</p>
+<p class="content-p">      &quot;&quot;&quot;</p>
+<p class="content-p">      Compute area of a circle.</p>
+<div class="spacer"></div>
+<p class="content-p">      Args:</p>
+<p class="content-p">          radius (float): Radius of the circle.</p>
+<p class="content-p">      Returns:</p>
+<p class="content-p">          float: Area rounded to 4 decimal places.</p>
+<p class="content-p">      &quot;&quot;&quot;</p>
+<p class="content-p">      import math</p>
+<p class="content-p">      return round(math.pi <em> radius </em>* 2, 4)</p>
+<div class="spacer"></div>
+<p class="content-p">  help(circle_area)</p>
+<p class="content-p">  print(circle_area(5))   # 78.5398</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 15 — Tower of Hanoi (recursive)</p>
+<p class="content-p">  def hanoi(n, source=&quot;A&quot;, target=&quot;C&quot;, aux=&quot;B&quot;):</p>
+<p class="content-p">      &quot;&quot;&quot;Print moves to solve Tower of Hanoi with n disks.&quot;&quot;&quot;</p>
+<p class="content-p">      if n == 1:</p>
+<p class="content-p">          print(f&quot;  Move disk 1: {source} → {target}&quot;)</p>
+<p class="content-p">          return</p>
+<p class="content-p">      hanoi(n - 1, source, aux, target)</p>
+<p class="content-p">      print(f&quot;  Move disk {n}: {source} → {target}&quot;)</p>
+<p class="content-p">      hanoi(n - 1, aux, target, source)</p>
+<div class="spacer"></div>
+<p class="content-p">  hanoi(3)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Iterative factorial</p>
+<p class="content-p">  def factorial(n):</p>
+<p class="content-p">      result = 1</p>
+<p class="content-p">      for i in range(2, n + 1):</p>
+<p class="content-p">          result *= i</p>
+<p class="content-p">      return result</p>
+<div class="spacer"></div>
+<p class="content-p">  print(factorial(int(input(&quot;n: &quot;))))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 2 — Fibonacci (iterative, efficient)</p>
+<p class="content-p">  def fibonacci(n):</p>
+<p class="content-p">      &quot;&quot;&quot;Return list of first n Fibonacci numbers.&quot;&quot;&quot;</p>
+<p class="content-p">      if n &lt;= 0: return []</p>
+<p class="content-p">      if n == 1: return [0]</p>
+<p class="content-p">      seq = [0, 1]</p>
+<p class="content-p">      for _ in range(2, n):</p>
+<p class="content-p">          seq.append(seq[-1] + seq[-2])</p>
+<p class="content-p">      return seq</p>
+<div class="spacer"></div>
+<p class="content-p">  n = int(input(&quot;Terms: &quot;))</p>
+<p class="content-p">  print(fibonacci(n))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 3 — String reversal function</p>
+<p class="content-p">  def reverse_string(s):</p>
+<p class="content-p">      return s[::-1]</p>
+<div class="spacer"></div>
+<p class="content-p">  print(reverse_string(input(&quot;String: &quot;)))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 4 — Count vowels (function version)</p>
+<p class="content-p">  def count_vowels(text):</p>
+<p class="content-p">      return sum(1 for ch in text.lower() if ch in &quot;aeiou&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(count_vowels(input(&quot;Text: &quot;)))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 5 — Check if prime (function)</p>
+<p class="content-p">  def is_prime(n):</p>
+<p class="content-p">      if n &lt; 2: return False</p>
+<p class="content-p">      for i in range(2, int(n**0.5) + 1):</p>
+<p class="content-p">          if n % i == 0:</p>
+<p class="content-p">              return False</p>
+<p class="content-p">      return True</p>
+<div class="spacer"></div>
+<p class="content-p">  n = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">  print(f&quot;{n} is {&#x27;prime&#x27; if is_prime(n) else &#x27;not prime&#x27;}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 6 — Recursive sum of digits</p>
+<p class="content-p">  def digit_sum(n):</p>
+<p class="content-p">      n = abs(n)</p>
+<p class="content-p">      if n &lt; 10:</p>
+<p class="content-p">          return n</p>
+<p class="content-p">      return n % 10 + digit_sum(n // 10)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(digit_sum(int(input(&quot;Number: &quot;))))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 7 — LeetCode #344 — Reverse String (in-place concept)</p>
+<p class="content-p">  def reverse_chars(chars):</p>
+<p class="content-p">      left, right = 0, len(chars) - 1</p>
+<p class="content-p">      while left &lt; right:</p>
+<p class="content-p">          chars[left], chars[right] = chars[right], chars[left]</p>
+<p class="content-p">          left += 1; right -= 1</p>
+<p class="content-p">      return chars</p>
+<div class="spacer"></div>
+<p class="content-p">  s = list(input(&quot;String: &quot;))</p>
+<p class="content-p">  print(&quot;&quot;.join(reverse_chars(s)))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 8 — GCD and LCM functions</p>
+<p class="content-p">  def gcd(a, b):</p>
+<p class="content-p">      while b:</p>
+<p class="content-p">          a, b = b, a % b</p>
+<p class="content-p">      return a</p>
+<div class="spacer"></div>
+<p class="content-p">  def lcm(a, b):</p>
+<p class="content-p">      return abs(a * b) // gcd(a, b)</p>
+<div class="spacer"></div>
+<p class="content-p">  a = int(input(&quot;a: &quot;)); b = int(input(&quot;b: &quot;))</p>
+<p class="content-p">  print(f&quot;GCD: {gcd(a, b)}  LCM: {lcm(a, b)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 9 — LeetCode #509 — Fibonacci Number (memoised)</p>
+<p class="content-p">  from functools import lru_cache</p>
+<div class="spacer"></div>
+<p class="content-p">  @lru_cache(maxsize=None)</p>
+<p class="content-p">  def fib(n):</p>
+<p class="content-p">      if n &lt;= 1: return n</p>
+<p class="content-p">      return fib(n-1) + fib(n-2)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(fib(int(input(&quot;n: &quot;))))</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 10 — Max of three (without built-in)</p>
+<p class="content-p">  def max3(a, b, c):</p>
+<p class="content-p">      m = a</p>
+<p class="content-p">      if b &gt; m: m = b</p>
+<p class="content-p">      if c &gt; m: m = c</p>
+<p class="content-p">      return m</p>
+<div class="spacer"></div>
+<p class="content-p">  a, b, c = (int(input(f&quot;n{i}: &quot;)) for i in range(1, 4))</p>
+<p class="content-p">  print(f&quot;Max: {max3(a, b, c)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 11 — LeetCode concept: Power function (LeetCode #50 — Pow(x, n))</p>
+<p class="content-p">  def my_pow(x, n):</p>
+<p class="content-p">      if n == 0: return 1</p>
+<p class="content-p">      if n &lt; 0: return 1 / my_pow(x, -n)</p>
+<p class="content-p">      if n % 2 == 0:</p>
+<p class="content-p">          half = my_pow(x, n // 2)</p>
+<p class="content-p">          return half * half</p>
+<p class="content-p">      return x * my_pow(x, n - 1)</p>
+<div class="spacer"></div>
+<p class="content-p">  x = float(input(&quot;x: &quot;)); n = int(input(&quot;n: &quot;))</p>
+<p class="content-p">  print(f&quot;{x}^{n} = {my_pow(x, n)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 12 — Lambda: filter even numbers</p>
+<p class="content-p">  nums = list(range(1, 21))</p>
+<p class="content-p">  evens = list(filter(lambda x: x % 2 == 0, nums))</p>
+<p class="content-p">  doubled = list(map(lambda x: x * 2, evens))</p>
+<p class="content-p">  print(f&quot;Evens   : {evens}&quot;)</p>
+<p class="content-p">  print(f&quot;Doubled : {doubled}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 13 — Nested function (closure concept introduction)</p>
+<p class="content-p">  def make_multiplier(factor):</p>
+<p class="content-p">      &quot;&quot;&quot;Return a function that multiplies by factor.&quot;&quot;&quot;</p>
+<p class="content-p">      def multiplier(n):</p>
+<p class="content-p">          return n * factor</p>
+<p class="content-p">      return multiplier</p>
+<div class="spacer"></div>
+<p class="content-p">  triple = make_multiplier(3)</p>
+<p class="content-p">  print(triple(7))    # 21</p>
+<p class="content-p">  print(triple(10))   # 30</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 14 — Scope quiz function</p>
+<p class="content-p">  x = &quot;global&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  def outer():</p>
+<p class="content-p">      x = &quot;outer&quot;</p>
+<p class="content-p">      def inner():</p>
+<p class="content-p">          x = &quot;inner&quot;</p>
+<p class="content-p">          print(x)   # inner</p>
+<p class="content-p">      inner()</p>
+<p class="content-p">      print(x)       # outer</p>
+<div class="spacer"></div>
+<p class="content-p">  outer()</p>
+<p class="content-p">  print(x)           # global</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 15 — Recursive binary search</p>
+<p class="content-p">  def binary_search(arr, target, low=0, high=None):</p>
+<p class="content-p">      if high is None: high = len(arr) - 1</p>
+<p class="content-p">      if low &gt; high: return -1</p>
+<p class="content-p">      mid = (low + high) // 2</p>
+<p class="content-p">      if arr[mid] == target: return mid</p>
+<p class="content-p">      elif arr[mid] &lt; target: return binary_search(arr, target, mid+1, high)</p>
+<p class="content-p">      else: return binary_search(arr, target, low, mid-1)</p>
+<div class="spacer"></div>
+<p class="content-p">  data = list(range(0, 100, 5))   # [0, 5, 10, ..., 95]</p>
+<p class="content-p">  target = int(input(f&quot;Search in {data[:5]}...{data[-3:]}: &quot;))</p>
+<p class="content-p">  idx = binary_search(data, target)</p>
+<p class="content-p">  print(f&quot;Found at index {idx}&quot; if idx != -1 else &quot;Not found&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  PROJECT: Unit Converter</p>
+<p class="content-p">  ──────────────────────────</p>
+<p class="content-p">  A menu-driven converter with functions for:</p>
+<p class="content-p">  km ↔ miles, kg ↔ lbs, Celsius ↔ Fahrenheit.</p>
+<p class="content-p">  Each conversion lives in its own function with a docstring.</p>
+<div class="spacer"></div>
+<p class="content-p">  # ── Unit Converter ─────────────────────────────────────</p>
+<p class="content-p">  def km_to_miles(km):</p>
+<p class="content-p">      &quot;&quot;&quot;Convert kilometres to miles.&quot;&quot;&quot;</p>
+<p class="content-p">      return km * 0.621371</p>
+<div class="spacer"></div>
+<p class="content-p">  def miles_to_km(mi):</p>
+<p class="content-p">      &quot;&quot;&quot;Convert miles to kilometres.&quot;&quot;&quot;</p>
+<p class="content-p">      return mi / 0.621371</p>
+<div class="spacer"></div>
+<p class="content-p">  def kg_to_lbs(kg):</p>
+<p class="content-p">      &quot;&quot;&quot;Convert kilograms to pounds.&quot;&quot;&quot;</p>
+<p class="content-p">      return kg * 2.20462</p>
+<div class="spacer"></div>
+<p class="content-p">  def lbs_to_kg(lbs):</p>
+<p class="content-p">      &quot;&quot;&quot;Convert pounds to kilograms.&quot;&quot;&quot;</p>
+<p class="content-p">      return lbs / 2.20462</p>
+<div class="spacer"></div>
+<p class="content-p">  def celsius_to_fahrenheit(c):</p>
+<p class="content-p">      &quot;&quot;&quot;Convert Celsius to Fahrenheit.&quot;&quot;&quot;</p>
+<p class="content-p">      return (c * 9 / 5) + 32</p>
+<div class="spacer"></div>
+<p class="content-p">  def fahrenheit_to_celsius(f):</p>
+<p class="content-p">      &quot;&quot;&quot;Convert Fahrenheit to Celsius.&quot;&quot;&quot;</p>
+<p class="content-p">      return (f - 32) * 5 / 9</p>
+<div class="spacer"></div>
+<p class="content-p">  MENU = &quot;&quot;&quot;</p>
+<p class="content-p">  =============================</p>
+<p class="content-p">       UNIT CONVERTER v1.0</p>
+<p class="content-p">  =============================</p>
+<p class="content-p">  1. Kilometres  → Miles</p>
+<p class="content-p">  2. Miles       → Kilometres</p>
+<p class="content-p">  3. Kilograms   → Pounds</p>
+<p class="content-p">  4. Pounds      → Kilograms</p>
+<p class="content-p">  5. Celsius     → Fahrenheit</p>
+<p class="content-p">  6. Fahrenheit  → Celsius</p>
+<p class="content-p">  7. Quit</p>
+<p class="content-p">  =============================&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  CONVERTERS = {</p>
+<p class="content-p">      &quot;1&quot;: (km_to_miles,             &quot;km&quot;,  &quot;miles&quot;),</p>
+<p class="content-p">      &quot;2&quot;: (miles_to_km,             &quot;mi&quot;,  &quot;km&quot;),</p>
+<p class="content-p">      &quot;3&quot;: (kg_to_lbs,               &quot;kg&quot;,  &quot;lbs&quot;),</p>
+<p class="content-p">      &quot;4&quot;: (lbs_to_kg,               &quot;lbs&quot;, &quot;kg&quot;),</p>
+<p class="content-p">      &quot;5&quot;: (celsius_to_fahrenheit,   &quot;°C&quot;,  &quot;°F&quot;),</p>
+<p class="content-p">      &quot;6&quot;: (fahrenheit_to_celsius,   &quot;°F&quot;,  &quot;°C&quot;),</p>
+<p class="content-p">  }</p>
+<div class="spacer"></div>
+<p class="content-p">  while True:</p>
+<p class="content-p">      print(MENU)</p>
+<p class="content-p">      choice = input(&quot;Select option: &quot;).strip()</p>
+<p class="content-p">      if choice == &quot;7&quot;:</p>
+<p class="content-p">          print(&quot;Goodbye!&quot;)</p>
+<p class="content-p">          break</p>
+<p class="content-p">      if choice not in CONVERTERS:</p>
+<p class="content-p">          print(&quot;Invalid option. Try again.&quot;)</p>
+<p class="content-p">          continue</p>
+<p class="content-p">      fn, from_unit, to_unit = CONVERTERS[choice]</p>
+<p class="content-p">      try:</p>
+<p class="content-p">          value = float(input(f&quot;Enter value in {from_unit}: &quot;))</p>
+<p class="content-p">          result = fn(value)</p>
+<p class="content-p">          print(f&quot;  {value:.4f} {from_unit}  =  {result:.4f} {to_unit}\n&quot;)</p>
+<p class="content-p">      except ValueError:</p>
+<p class="content-p">          print(&quot;Please enter a valid number.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Days 1–3 Flash Recap:</p>
+<p class="content-p">  Q1. What does 2 ** 8 produce?                        (A: 256)</p>
+<p class="content-p">  Q2. Write range() for odd numbers from 1 to 19.     (A: range(1, 20, 2))</p>
+<p class="content-p">  Q3. What is the purpose of break in a loop?</p>
+<p class="content-p">  Q4. Which loop is best when you don&#x27;t know iteration count in advance?</p>
+<p class="content-p">  Q5. What does the loop else clause do?</p>
+<div class="spacer"></div>
+<p class="content-p">Day 4 New Quiz:</p>
+<p class="content-p">  Q1. What is the difference between a parameter and an argument?</p>
+<p class="content-p">  Q2. Write a lambda that returns True if a number is even.</p>
+<p class="content-p">  Q3. What does *args give you inside a function?</p>
+<p class="content-p">  Q4. Why is using a mutable default argument a bug?</p>
+<p class="content-p">  Q5. What does a function return if there is no return statement?</p>
+<div class="spacer"></div>
+<p class="content-p">  Answers (Day 4):</p>
+<p class="content-p">  A1. Parameter = name in def statement. Argument = value passed at call.</p>
+<p class="content-p">  A2. is_even = lambda x: x % 2 == 0</p>
+<p class="content-p">  A3. A tuple of all extra positional arguments.</p>
+<p class="content-p">  A4. The same mutable object is shared across all calls — state persists.</p>
+<p class="content-p">  A5. None</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Calling a function before defining it</p>
+<p class="content-p">        print(add(2, 3))   # NameError if def add comes after</p>
+<p class="content-p">    Fix: always define functions before calling them (or use if __name__ == &quot;__main__&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Missing return — assuming the result is automatic</p>
+<p class="content-p">        def square(n):</p>
+<p class="content-p">            n ** 2          # computes but throws away result!</p>
+<p class="content-p">    Fix: return n ** 2</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Mutable default argument (the classic Python gotcha)</p>
+<p class="content-p">        def add_item(x, lst=[]):   # lst shared across calls</p>
+<p class="content-p">    Fix: def add_item(x, lst=None):</p>
+<p class="content-p">              if lst is None: lst = []</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Shadowing built-ins</p>
+<p class="content-p">        list = [1, 2, 3]   # now list() built-in is shadowed!</p>
+<p class="content-p">        list(range(5))     # TypeError</p>
+<p class="content-p">    Fix: don&#x27;t name variables after built-ins (list, str, input, print, etc.)</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Infinite recursion (no base case)</p>
+<p class="content-p">        def count(n):</p>
+<p class="content-p">            print(n)</p>
+<p class="content-p">            count(n - 1)   # never stops → RecursionError</p>
+<p class="content-p">    Fix: add if n &lt;= 0: return</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Unexpected None from print inside function</p>
+<p class="content-p">        def greet(name):</p>
+<p class="content-p">            print(f&quot;Hello, {name}&quot;)   # no return</p>
+<div class="spacer"></div>
+<p class="content-p">        msg = greet(&quot;Alice&quot;)</p>
+<p class="content-p">        print(msg)   # None — greet returned nothing</p>
+<p class="content-p">    Fix: use return instead of print inside functions.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  • Python Docs — Defining Functions:</p>
+<p class="content-p">    https://docs.python.org/3/tutorial/controlflow.html#defining-functions</p>
+<p class="content-p">  • Python Docs — <em>args and </em>*kwargs:</p>
+<p class="content-p">    https://docs.python.org/3/glossary.html#term-parameter</p>
+<p class="content-p">  • Real Python — Python Functions:</p>
+<p class="content-p">    https://realpython.com/defining-your-own-python-function/</p>
+<p class="content-p">  • Real Python — Scope in Python:</p>
+<p class="content-p">    https://realpython.com/python-scope-legb-rule/</p>
+<p class="content-p">  • Real Python — Recursion:</p>
+<p class="content-p">    https://realpython.com/python-thinking-recursively/</p>
+<p class="content-p">  • HackerRank — Functions in Python:</p>
+<p class="content-p">    https://www.hackerrank.com/challenges/python-functions</p>
+<p class="content-p">  • Bro Code — Python Functions (YouTube):</p>
+<p class="content-p">    https://www.youtube.com/watch?v=u-OmVr_fT4s</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  By the end of Day 4 you can:</p>
+<p class="content-p">  → Break code into reusable, testable functions.</p>
+<p class="content-p">  → Use positional, keyword, default, <em>args, and </em>*kwargs parameters.</p>
+<p class="content-p">  → Write concise lambda expressions for simple transformations.</p>
+<p class="content-p">  → Understand variable scope and when to use the global keyword.</p>
+<p class="content-p">  → Write self-documenting code with docstrings.</p>
+<p class="content-p">  → Implement recursive solutions for factorial, Fibonacci, and binary search.</p>
+<p class="content-p">  → Build a complete menu-driven unit converter powered entirely by functions.</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">################################################################################</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day3.html" class="nav-btn prev-btn">&#8592; Day 3</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day5.html" class="nav-btn next-btn">Day 5 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

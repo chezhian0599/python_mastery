@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2: Conditional Statements | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #0D9488;
+    --week-dark: #0F766E;
+    --week-light: #CCFBF1;
+    --week-bg: #F0FDFA;
+    --week-border: #99F6E4;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html" class="active"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#CCFBF1;color:#0F766E">Week 1: Foundations</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:13%;background:#0D9488"></div></div>
+        <span class="progress-label">2/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#0F766E,#0D9488)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 2</div>
+        <h1 class="day-title">Conditional Statements</h1>
+        <p class="day-week">Week 1: Foundations</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 2, you will be able to:</p>
+<p class="content-p">  1. Control program flow using if, elif, and else.</p>
+<p class="content-p">  2. Write nested conditionals for multi-level decisions.</p>
+<p class="content-p">  3. Combine conditions with logical operators: and, or, not.</p>
+<p class="content-p">  4. Compare values with ==, !=, &lt;, &gt;, &lt;=, &gt;=.</p>
+<p class="content-p">  5. Understand Python&#x27;s concept of truthy and falsy values.</p>
+<p class="content-p">  6. Write concise one-line conditions with the ternary operator.</p>
+<p class="content-p">  7. Solve real-world decision problems: grade systems, login, leap year, FizzBuzz.</p>
+<p class="content-p">  8. Build a Smart BMI Calculator with personalised health advice.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">── 1. IF / ELIF / ELSE ────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Syntax:</p>
+<p class="content-p">      if condition:</p>
+<p class="content-p">          # runs if condition is True</p>
+<p class="content-p">      elif another_condition:</p>
+<p class="content-p">          # runs if first was False, this is True</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          # runs if ALL above were False</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ Python uses INDENTATION (4 spaces) to define blocks — NOT curly braces!</p>
+<p class="content-p">  Missing or inconsistent indentation causes IndentationError.</p>
+<div class="spacer"></div>
+<p class="content-p">  Example — simple grade:</p>
+<p class="content-p">      score = 78</p>
+<p class="content-p">      if score &gt;= 90:</p>
+<p class="content-p">          grade = &quot;A&quot;</p>
+<p class="content-p">      elif score &gt;= 80:</p>
+<p class="content-p">          grade = &quot;B&quot;</p>
+<p class="content-p">      elif score &gt;= 70:</p>
+<p class="content-p">          grade = &quot;C&quot;</p>
+<p class="content-p">      elif score &gt;= 60:</p>
+<p class="content-p">          grade = &quot;D&quot;</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          grade = &quot;F&quot;</p>
+<p class="content-p">      print(f&quot;Grade: {grade}&quot;)   # Grade: C</p>
+<div class="spacer"></div>
+<p class="content-p">  Key rule: Python checks each condition top-to-bottom and executes only</p>
+<p class="content-p">  the FIRST matching block, then skips the rest.</p>
+<div class="spacer"></div>
+<p class="content-p">── 2. COMPARISON OPERATORS ───────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Operator  Meaning                 Example          Result</p>
+<p class="content-p">  --------  ----------------------  ---------------  ------</p>
+<p class="content-p">  ==        Equal to                5 == 5           True</p>
+<p class="content-p">  !=        Not equal to            5 != 3           True</p>
+<p class="content-p">  &gt;         Greater than            7 &gt; 3            True</p>
+<p class="content-p">  &lt;         Less than               2 &lt; 1            False</p>
+<p class="content-p">  &gt;=        Greater than or equal   5 &gt;= 5           True</p>
+<p class="content-p">  &lt;=        Less than or equal      4 &lt;= 6           True</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT: == compares values; = assigns. Never confuse them.</p>
+<p class="content-p">      if x = 5:    # SyntaxError!</p>
+<p class="content-p">      if x == 5:   # Correct</p>
+<div class="spacer"></div>
+<p class="content-p">── 3. LOGICAL OPERATORS ──────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  and   — both sides must be True</p>
+<p class="content-p">  or    — at least one side must be True</p>
+<p class="content-p">  not   — flips True to False, False to True</p>
+<div class="spacer"></div>
+<p class="content-p">  age = 20</p>
+<p class="content-p">  has_id = True</p>
+<div class="spacer"></div>
+<p class="content-p">  if age &gt;= 18 and has_id:</p>
+<p class="content-p">      print(&quot;Entry allowed&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  is_weekend = True</p>
+<p class="content-p">  is_holiday = False</p>
+<p class="content-p">  if is_weekend or is_holiday:</p>
+<p class="content-p">      print(&quot;Day off!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  logged_in = False</p>
+<p class="content-p">  if not logged_in:</p>
+<p class="content-p">      print(&quot;Please log in.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  Short-circuit evaluation:</p>
+<p class="content-p">  • In A and B: if A is False, B is never evaluated.</p>
+<p class="content-p">  • In A or B:  if A is True, B is never evaluated.</p>
+<div class="spacer"></div>
+<p class="content-p">── 4. NESTED CONDITIONALS ─────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  if outer_condition:</p>
+<p class="content-p">      if inner_condition:</p>
+<p class="content-p">          ...</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          ...</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      ...</p>
+<div class="spacer"></div>
+<p class="content-p">  Example — ticket pricing:</p>
+<p class="content-p">      age = 15</p>
+<p class="content-p">      has_student_card = True</p>
+<p class="content-p">      if age &lt; 18:</p>
+<p class="content-p">          if has_student_card:</p>
+<p class="content-p">              price = 5</p>
+<p class="content-p">          else:</p>
+<p class="content-p">              price = 8</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          price = 12</p>
+<p class="content-p">      print(f&quot;Ticket: ${price}&quot;)   # Ticket: $5</p>
+<div class="spacer"></div>
+<p class="content-p">  TIP: Deep nesting gets hard to read. Often you can flatten with</p>
+<p class="content-p">       logical operators:</p>
+<p class="content-p">       if age &lt; 18 and has_student_card:</p>
+<p class="content-p">           price = 5</p>
+<div class="spacer"></div>
+<p class="content-p">── 5. TRUTHY AND FALSY VALUES ────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Falsy values in Python (evaluate to False in a boolean context):</p>
+<p class="content-p">      False, 0, 0.0, 0j, &quot;&quot;, [], {}, set(), None, range(0)</p>
+<div class="spacer"></div>
+<p class="content-p">  Everything else is truthy.</p>
+<div class="spacer"></div>
+<p class="content-p">      name = &quot;&quot;</p>
+<p class="content-p">      if name:               # False — empty string is falsy</p>
+<p class="content-p">          print(&quot;Hi&quot;, name)</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(&quot;No name given&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">      count = 0</p>
+<p class="content-p">      if count:              # False</p>
+<p class="content-p">          print(&quot;Items found&quot;)</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(&quot;No items&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">── 6. TERNARY (CONDITIONAL) EXPRESSION ───────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  value_if_true  if  condition  else  value_if_false</p>
+<div class="spacer"></div>
+<p class="content-p">  age = 20</p>
+<p class="content-p">  status = &quot;adult&quot; if age &gt;= 18 else &quot;minor&quot;</p>
+<p class="content-p">  print(status)   # adult</p>
+<div class="spacer"></div>
+<p class="content-p">  # Equivalent to:</p>
+<p class="content-p">  if age &gt;= 18:</p>
+<p class="content-p">      status = &quot;adult&quot;</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      status = &quot;minor&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  Use for simple one-liners. Avoid chaining ternaries — they hurt readability.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Positive, negative, or zero</p>
+<p class="content-p">  n = int(input(&quot;Enter a number: &quot;))</p>
+<p class="content-p">  if n &gt; 0:</p>
+<p class="content-p">      print(&quot;Positive&quot;)</p>
+<p class="content-p">  elif n &lt; 0:</p>
+<p class="content-p">      print(&quot;Negative&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Zero&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 2 — Even or odd</p>
+<p class="content-p">  n = int(input(&quot;Enter a number: &quot;))</p>
+<p class="content-p">  print(&quot;Even&quot; if n % 2 == 0 else &quot;Odd&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 3 — Largest of two numbers</p>
+<p class="content-p">  a = float(input(&quot;a: &quot;))</p>
+<p class="content-p">  b = float(input(&quot;b: &quot;))</p>
+<p class="content-p">  if a &gt; b:</p>
+<p class="content-p">      print(f&quot;{a} is larger&quot;)</p>
+<p class="content-p">  elif b &gt; a:</p>
+<p class="content-p">      print(f&quot;{b} is larger&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;They are equal&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 4 — Largest of three numbers</p>
+<p class="content-p">  a = float(input(&quot;a: &quot;))</p>
+<p class="content-p">  b = float(input(&quot;b: &quot;))</p>
+<p class="content-p">  c = float(input(&quot;c: &quot;))</p>
+<p class="content-p">  if a &gt;= b and a &gt;= c:</p>
+<p class="content-p">      print(f&quot;Largest: {a}&quot;)</p>
+<p class="content-p">  elif b &gt;= a and b &gt;= c:</p>
+<p class="content-p">      print(f&quot;Largest: {b}&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(f&quot;Largest: {c}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 5 — Grade classifier</p>
+<p class="content-p">  score = int(input(&quot;Score (0-100): &quot;))</p>
+<p class="content-p">  if score &lt; 0 or score &gt; 100:</p>
+<p class="content-p">      print(&quot;Invalid score&quot;)</p>
+<p class="content-p">  elif score &gt;= 90:</p>
+<p class="content-p">      print(&quot;A — Excellent!&quot;)</p>
+<p class="content-p">  elif score &gt;= 80:</p>
+<p class="content-p">      print(&quot;B — Good&quot;)</p>
+<p class="content-p">  elif score &gt;= 70:</p>
+<p class="content-p">      print(&quot;C — Average&quot;)</p>
+<p class="content-p">  elif score &gt;= 60:</p>
+<p class="content-p">      print(&quot;D — Below Average&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;F — Fail&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 6 — Leap year</p>
+<p class="content-p">  year = int(input(&quot;Year: &quot;))</p>
+<p class="content-p">  if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):</p>
+<p class="content-p">      print(f&quot;{year} is a leap year.&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(f&quot;{year} is not a leap year.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 7 — FizzBuzz (single number)</p>
+<p class="content-p">  n = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">  if n % 15 == 0:</p>
+<p class="content-p">      print(&quot;FizzBuzz&quot;)</p>
+<p class="content-p">  elif n % 3 == 0:</p>
+<p class="content-p">      print(&quot;Fizz&quot;)</p>
+<p class="content-p">  elif n % 5 == 0:</p>
+<p class="content-p">      print(&quot;Buzz&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(n)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 8 — Voting eligibility</p>
+<p class="content-p">  age = int(input(&quot;Your age: &quot;))</p>
+<p class="content-p">  citizen = input(&quot;Are you a citizen? (yes/no): &quot;).strip().lower()</p>
+<p class="content-p">  if age &gt;= 18 and citizen == &quot;yes&quot;:</p>
+<p class="content-p">      print(&quot;You are eligible to vote.&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;You are not eligible to vote.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 9 — Login validator</p>
+<p class="content-p">  stored_user = &quot;admin&quot;</p>
+<p class="content-p">  stored_pass = &quot;python123&quot;</p>
+<p class="content-p">  username = input(&quot;Username: &quot;)</p>
+<p class="content-p">  password = input(&quot;Password: &quot;)</p>
+<p class="content-p">  if username == stored_user and password == stored_pass:</p>
+<p class="content-p">      print(&quot;Login successful! Welcome back.&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Invalid credentials. Access denied.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 10 — Triangle type</p>
+<p class="content-p">  a = float(input(&quot;Side a: &quot;))</p>
+<p class="content-p">  b = float(input(&quot;Side b: &quot;))</p>
+<p class="content-p">  c = float(input(&quot;Side c: &quot;))</p>
+<p class="content-p">  if a == b == c:</p>
+<p class="content-p">      print(&quot;Equilateral triangle&quot;)</p>
+<p class="content-p">  elif a == b or b == c or a == c:</p>
+<p class="content-p">      print(&quot;Isosceles triangle&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Scalene triangle&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 11 — Divisibility check</p>
+<p class="content-p">  n = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">  if n % 2 == 0 and n % 3 == 0:</p>
+<p class="content-p">      print(&quot;Divisible by both 2 and 3&quot;)</p>
+<p class="content-p">  elif n % 2 == 0:</p>
+<p class="content-p">      print(&quot;Divisible by 2 only&quot;)</p>
+<p class="content-p">  elif n % 3 == 0:</p>
+<p class="content-p">      print(&quot;Divisible by 3 only&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Divisible by neither 2 nor 3&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 12 — Discount calculator</p>
+<p class="content-p">  price    = float(input(&quot;Item price: $&quot;))</p>
+<p class="content-p">  quantity = int(input(&quot;Quantity: &quot;))</p>
+<p class="content-p">  total    = price * quantity</p>
+<p class="content-p">  if total &gt;= 500:</p>
+<p class="content-p">      discount = 0.20</p>
+<p class="content-p">  elif total &gt;= 200:</p>
+<p class="content-p">      discount = 0.10</p>
+<p class="content-p">  elif total &gt;= 100:</p>
+<p class="content-p">      discount = 0.05</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      discount = 0</p>
+<p class="content-p">  final = total * (1 - discount)</p>
+<p class="content-p">  print(f&quot;Subtotal : ${total:.2f}&quot;)</p>
+<p class="content-p">  print(f&quot;Discount : {discount * 100:.0f}%&quot;)</p>
+<p class="content-p">  print(f&quot;Total    : ${final:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 13 — Ternary practice</p>
+<p class="content-p">  x = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">  result = &quot;divisible by 7&quot; if x % 7 == 0 else &quot;not divisible by 7&quot;</p>
+<p class="content-p">  print(f&quot;{x} is {result}.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 14 — Season detector</p>
+<p class="content-p">  month = int(input(&quot;Month (1-12): &quot;))</p>
+<p class="content-p">  if month in [12, 1, 2]:</p>
+<p class="content-p">      season = &quot;Winter&quot;</p>
+<p class="content-p">  elif month in [3, 4, 5]:</p>
+<p class="content-p">      season = &quot;Spring&quot;</p>
+<p class="content-p">  elif month in [6, 7, 8]:</p>
+<p class="content-p">      season = &quot;Summer&quot;</p>
+<p class="content-p">  elif month in [9, 10, 11]:</p>
+<p class="content-p">      season = &quot;Autumn&quot;</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      season = &quot;Invalid month&quot;</p>
+<p class="content-p">  print(f&quot;Season: {season}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 15 — Nested: age + membership tier</p>
+<p class="content-p">  age        = int(input(&quot;Age: &quot;))</p>
+<p class="content-p">  is_premium = input(&quot;Premium member? (yes/no): &quot;).strip().lower() == &quot;yes&quot;</p>
+<p class="content-p">  if age &gt;= 60:</p>
+<p class="content-p">      base = 5</p>
+<p class="content-p">  elif age &gt;= 18:</p>
+<p class="content-p">      base = 10</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      base = 7</p>
+<p class="content-p">  ticket = base * (0.8 if is_premium else 1.0)</p>
+<p class="content-p">  print(f&quot;Ticket price: ${ticket:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Staircase parity (HackerRank Python)</p>
+<p class="content-p">  Link: https://www.hackerrank.com/challenges/python-if-else</p>
+<p class="content-p">  Task: If n is odd, print &quot;Weird&quot;. If n is even and in [2,5], print</p>
+<p class="content-p">        &quot;Not Weird&quot;. If n is even and in [6,20], print &quot;Weird&quot;. If n is</p>
+<p class="content-p">        even and &gt; 20, print &quot;Not Weird&quot;.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input())</p>
+<p class="content-p">  if n % 2 != 0:</p>
+<p class="content-p">      print(&quot;Weird&quot;)</p>
+<p class="content-p">  elif 2 &lt;= n &lt;= 5:</p>
+<p class="content-p">      print(&quot;Not Weird&quot;)</p>
+<p class="content-p">  elif 6 &lt;= n &lt;= 20:</p>
+<p class="content-p">      print(&quot;Weird&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Not Weird&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 2 — FizzBuzz (LeetCode #412, classic)</p>
+<p class="content-p">  Task: Print 1 to 100. Multiples of 3 → &quot;Fizz&quot;, multiples of 5 → &quot;Buzz&quot;,</p>
+<p class="content-p">        both → &quot;FizzBuzz&quot;, otherwise the number.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  for i in range(1, 101):</p>
+<p class="content-p">      if i % 15 == 0:</p>
+<p class="content-p">          print(&quot;FizzBuzz&quot;)</p>
+<p class="content-p">      elif i % 3 == 0:</p>
+<p class="content-p">          print(&quot;Fizz&quot;)</p>
+<p class="content-p">      elif i % 5 == 0:</p>
+<p class="content-p">          print(&quot;Buzz&quot;)</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(i)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 3 — Tax bracket calculator</p>
+<p class="content-p">  Task: Compute income tax.</p>
+<p class="content-p">        $0–$10k: 0%, $10k–$40k: 12%, $40k–$85k: 22%, above $85k: 32%</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  income = float(input(&quot;Annual income: $&quot;))</p>
+<p class="content-p">  if income &lt;= 10000:</p>
+<p class="content-p">      tax = 0</p>
+<p class="content-p">  elif income &lt;= 40000:</p>
+<p class="content-p">      tax = (income - 10000) * 0.12</p>
+<p class="content-p">  elif income &lt;= 85000:</p>
+<p class="content-p">      tax = 30000 <em> 0.12 + (income - 40000) </em> 0.22</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      tax = 30000 <em> 0.12 + 45000 </em> 0.22 + (income - 85000) * 0.32</p>
+<p class="content-p">  print(f&quot;Income : ${income:,.2f}&quot;)</p>
+<p class="content-p">  print(f&quot;Tax    : ${tax:,.2f}&quot;)</p>
+<p class="content-p">  print(f&quot;Net    : ${income - tax:,.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 4 — Valid triangle checker</p>
+<p class="content-p">  Task: Given three sides, check if they can form a triangle.</p>
+<p class="content-p">        (Sum of any two sides must be greater than the third.)</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  a, b, c = (float(input(f&quot;Side {i+1}: &quot;)) for i in range(3))</p>
+<p class="content-p">  if a + b &gt; c and a + c &gt; b and b + c &gt; a:</p>
+<p class="content-p">      print(&quot;Valid triangle&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Not a valid triangle&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 5 — Password strength checker</p>
+<p class="content-p">  Task: A password is Strong if ≥ 8 chars, has a digit, and has an uppercase.</p>
+<p class="content-p">        Medium if only two conditions. Weak otherwise.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  pw = input(&quot;Password: &quot;)</p>
+<p class="content-p">  has_digit = any(c.isdigit() for c in pw)</p>
+<p class="content-p">  has_upper = any(c.isupper() for c in pw)</p>
+<p class="content-p">  long_enough = len(pw) &gt;= 8</p>
+<p class="content-p">  score = sum([has_digit, has_upper, long_enough])</p>
+<p class="content-p">  if score == 3:</p>
+<p class="content-p">      print(&quot;Strong&quot;)</p>
+<p class="content-p">  elif score == 2:</p>
+<p class="content-p">      print(&quot;Medium&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Weak&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 6 — ATM machine</p>
+<p class="content-p">  Task: Balance = 1000. User enters amount to withdraw. Check: multiple of 10,</p>
+<p class="content-p">        not exceeding balance, positive. Deduct and show new balance.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  balance = 1000</p>
+<p class="content-p">  amount = int(input(&quot;Withdraw: $&quot;))</p>
+<p class="content-p">  if amount &lt;= 0:</p>
+<p class="content-p">      print(&quot;Invalid amount&quot;)</p>
+<p class="content-p">  elif amount % 10 != 0:</p>
+<p class="content-p">      print(&quot;Amount must be a multiple of 10&quot;)</p>
+<p class="content-p">  elif amount &gt; balance:</p>
+<p class="content-p">      print(&quot;Insufficient funds&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      balance -= amount</p>
+<p class="content-p">      print(f&quot;Dispensing ${amount}. Remaining balance: ${balance}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 7 — Electricity bill</p>
+<p class="content-p">  Task: Units ≤ 100: $0.50/unit; 101–300: $0.75/unit; &gt; 300: $1.20/unit</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  units = int(input(&quot;Units consumed: &quot;))</p>
+<p class="content-p">  if units &lt;= 100:</p>
+<p class="content-p">      bill = units * 0.50</p>
+<p class="content-p">  elif units &lt;= 300:</p>
+<p class="content-p">      bill = 100 <em> 0.50 + (units - 100) </em> 0.75</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      bill = 100 <em> 0.50 + 200 </em> 0.75 + (units - 300) * 1.20</p>
+<p class="content-p">  print(f&quot;Electricity bill: ${bill:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 8 — Rock, Paper, Scissors (one round, no loop)</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  import random</p>
+<p class="content-p">  choices = [&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;]</p>
+<p class="content-p">  player = input(&quot;Your choice (rock/paper/scissors): &quot;).strip().lower()</p>
+<p class="content-p">  computer = random.choice(choices)</p>
+<p class="content-p">  print(f&quot;Computer chose: {computer}&quot;)</p>
+<p class="content-p">  if player == computer:</p>
+<p class="content-p">      print(&quot;Draw!&quot;)</p>
+<p class="content-p">  elif (player == &quot;rock&quot; and computer == &quot;scissors&quot;) or \</p>
+<p class="content-p">       (player == &quot;paper&quot; and computer == &quot;rock&quot;) or \</p>
+<p class="content-p">       (player == &quot;scissors&quot; and computer == &quot;paper&quot;):</p>
+<p class="content-p">      print(&quot;You win!&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Computer wins!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 9 — Quadrant identifier</p>
+<p class="content-p">  Task: Given (x, y) determine which quadrant (I, II, III, IV) or axis.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  x = float(input(&quot;x: &quot;))</p>
+<p class="content-p">  y = float(input(&quot;y: &quot;))</p>
+<p class="content-p">  if x == 0 and y == 0:</p>
+<p class="content-p">      print(&quot;Origin&quot;)</p>
+<p class="content-p">  elif x == 0:</p>
+<p class="content-p">      print(&quot;Y-axis&quot;)</p>
+<p class="content-p">  elif y == 0:</p>
+<p class="content-p">      print(&quot;X-axis&quot;)</p>
+<p class="content-p">  elif x &gt; 0 and y &gt; 0:</p>
+<p class="content-p">      print(&quot;Quadrant I&quot;)</p>
+<p class="content-p">  elif x &lt; 0 and y &gt; 0:</p>
+<p class="content-p">      print(&quot;Quadrant II&quot;)</p>
+<p class="content-p">  elif x &lt; 0 and y &lt; 0:</p>
+<p class="content-p">      print(&quot;Quadrant III&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Quadrant IV&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 10 — Vending machine</p>
+<p class="content-p">  Task: Items: A=1.00, B=1.50, C=2.00. User selects item and inserts money.</p>
+<p class="content-p">        Dispense or show &quot;Insufficient funds&quot; / &quot;Invalid choice&quot;.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  prices = {&quot;A&quot;: 1.00, &quot;B&quot;: 1.50, &quot;C&quot;: 2.00}</p>
+<p class="content-p">  choice = input(&quot;Select item (A/B/C): &quot;).upper()</p>
+<p class="content-p">  if choice not in prices:</p>
+<p class="content-p">      print(&quot;Invalid choice&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      inserted = float(input(f&quot;Insert money (item costs ${prices[choice]:.2f}): $&quot;))</p>
+<p class="content-p">      if inserted &gt;= prices[choice]:</p>
+<p class="content-p">          change = inserted - prices[choice]</p>
+<p class="content-p">          print(f&quot;Dispensing item {choice}. Change: ${change:.2f}&quot;)</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(f&quot;Insufficient funds. Need ${prices[choice] - inserted:.2f} more.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 11 — Number sign with not operator</p>
+<p class="content-p">  Task: Read a number. If it is not positive, print &quot;Non-positive&quot;.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = float(input(&quot;Number: &quot;))</p>
+<p class="content-p">  if not (n &gt; 0):</p>
+<p class="content-p">      print(&quot;Non-positive&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Positive&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 12 — Eligibility (multiple conditions)</p>
+<p class="content-p">  Task: To apply for a loan: age 21–60, income &gt; 30000, no existing loans.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  age     = int(input(&quot;Age: &quot;))</p>
+<p class="content-p">  income  = float(input(&quot;Annual income: $&quot;))</p>
+<p class="content-p">  has_loan = input(&quot;Existing loan? (yes/no): &quot;).strip().lower() == &quot;yes&quot;</p>
+<p class="content-p">  if 21 &lt;= age &lt;= 60 and income &gt; 30000 and not has_loan:</p>
+<p class="content-p">      print(&quot;Eligible for loan&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Not eligible&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 13 — LeetCode #1 concept: Two numbers summing to target</p>
+<p class="content-p">  Task: Read four numbers. Check if any two sum to a target.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  nums   = [int(input(f&quot;num{i+1}: &quot;)) for i in range(4)]</p>
+<p class="content-p">  target = int(input(&quot;Target: &quot;))</p>
+<p class="content-p">  found  = False</p>
+<p class="content-p">  for i in range(len(nums)):</p>
+<p class="content-p">      for j in range(i + 1, len(nums)):</p>
+<p class="content-p">          if nums[i] + nums[j] == target:</p>
+<p class="content-p">              print(f&quot;Found: {nums[i]} + {nums[j]} = {target}&quot;)</p>
+<p class="content-p">              found = True</p>
+<p class="content-p">              break</p>
+<p class="content-p">  if not found:</p>
+<p class="content-p">      print(&quot;No pair found&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 14 — Speed fine calculator</p>
+<p class="content-p">  Task: Speed limit 60 km/h. Up to 70: warning. 71–90: $150 fine.</p>
+<p class="content-p">        91–120: $400 fine. &gt;120: licence suspension.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  speed = int(input(&quot;Speed (km/h): &quot;))</p>
+<p class="content-p">  if speed &lt;= 60:</p>
+<p class="content-p">      print(&quot;Driving within limit.&quot;)</p>
+<p class="content-p">  elif speed &lt;= 70:</p>
+<p class="content-p">      print(&quot;Warning: slightly over the limit.&quot;)</p>
+<p class="content-p">  elif speed &lt;= 90:</p>
+<p class="content-p">      print(&quot;Fine: $150&quot;)</p>
+<p class="content-p">  elif speed &lt;= 120:</p>
+<p class="content-p">      print(&quot;Fine: $400&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;Licence suspension&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 15 — Truthy default value</p>
+<p class="content-p">  Task: Read a name. If blank, use &quot;Guest&quot;. Print greeting.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  name = input(&quot;Enter your name (or press Enter): &quot;).strip()</p>
+<p class="content-p">  name = name if name else &quot;Guest&quot;</p>
+<p class="content-p">  print(f&quot;Hello, {name}!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  PROJECT: Smart BMI Calculator</p>
+<p class="content-p">  ──────────────────────────────</p>
+<p class="content-p">  Takes weight and height as input. Computes BMI. Classifies the result</p>
+<p class="content-p">  and prints a personalised health recommendation.</p>
+<div class="spacer"></div>
+<p class="content-p">  # ── Smart BMI Calculator ───────────────────────────────</p>
+<p class="content-p">  print(&quot;=&quot; * 50)</p>
+<p class="content-p">  print(&quot;          SMART BMI CALCULATOR&quot;)</p>
+<p class="content-p">  print(&quot;=&quot; * 50)</p>
+<div class="spacer"></div>
+<p class="content-p">  weight = float(input(&quot;Weight (kg) : &quot;))</p>
+<p class="content-p">  height = float(input(&quot;Height (cm) : &quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">  height_m = height / 100</p>
+<p class="content-p">  bmi = weight / height_m ** 2</p>
+<div class="spacer"></div>
+<p class="content-p">  print(f&quot;\nYour BMI: {bmi:.2f}&quot;)</p>
+<p class="content-p">  print(&quot;─&quot; * 50)</p>
+<div class="spacer"></div>
+<p class="content-p">  if bmi &lt; 16:</p>
+<p class="content-p">      category = &quot;Severely Underweight&quot;</p>
+<p class="content-p">      advice   = (&quot;Seek medical attention immediately. &quot;</p>
+<p class="content-p">                  &quot;Focus on calorie-rich, nutritious foods.&quot;)</p>
+<p class="content-p">  elif bmi &lt; 18.5:</p>
+<p class="content-p">      category = &quot;Underweight&quot;</p>
+<p class="content-p">      advice   = (&quot;Increase calorie intake with healthy foods. &quot;</p>
+<p class="content-p">                  &quot;Consider consulting a nutritionist.&quot;)</p>
+<p class="content-p">  elif bmi &lt; 25:</p>
+<p class="content-p">      category = &quot;Normal weight&quot;</p>
+<p class="content-p">      advice   = (&quot;Great work! Maintain your current &quot;</p>
+<p class="content-p">                  &quot;diet and exercise routine.&quot;)</p>
+<p class="content-p">  elif bmi &lt; 30:</p>
+<p class="content-p">      category = &quot;Overweight&quot;</p>
+<p class="content-p">      advice   = (&quot;Try moderate exercise (30 min/day) &quot;</p>
+<p class="content-p">                  &quot;and reduce processed foods.&quot;)</p>
+<p class="content-p">  elif bmi &lt; 35:</p>
+<p class="content-p">      category = &quot;Obese (Class I)&quot;</p>
+<p class="content-p">      advice   = (&quot;Consult a doctor. Structured diet and &quot;</p>
+<p class="content-p">                  &quot;supervised exercise recommended.&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      category = &quot;Obese (Class II+)&quot;</p>
+<p class="content-p">      advice   = (&quot;Medical intervention advised. &quot;</p>
+<p class="content-p">                  &quot;Please see a healthcare professional.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(f&quot;Category : {category}&quot;)</p>
+<p class="content-p">  print(f&quot;Advice   : {advice}&quot;)</p>
+<p class="content-p">  print(&quot;=&quot; * 50)</p>
+<div class="spacer"></div>
+<p class="content-p">  # Healthy BMI range for reference</p>
+<p class="content-p">  min_healthy = 18.5 <em> height_m </em>* 2</p>
+<p class="content-p">  max_healthy = 24.9 <em> height_m </em>* 2</p>
+<p class="content-p">  if bmi &lt; 18.5 or bmi &gt;= 25:</p>
+<p class="content-p">      print(f&quot;\nHealthy weight range for your height: &quot;</p>
+<p class="content-p">            f&quot;{min_healthy:.1f} kg – {max_healthy:.1f} kg&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1 Recap — 5-Question Flash Quiz:</p>
+<p class="content-p">  Q1. What is the output of: print(10 % 3)?</p>
+<p class="content-p">  Q2. Convert the string &quot;99&quot; to an integer and add 1.</p>
+<p class="content-p">  Q3. Write an f-string printing: &quot;7 squared is 49&quot;  (use a variable n=7).</p>
+<p class="content-p">  Q4. Why does int(&quot;abc&quot;) raise ValueError?</p>
+<p class="content-p">  Q5. What does input() return?</p>
+<div class="spacer"></div>
+<p class="content-p">Day 2 New Quiz:</p>
+<p class="content-p">  Q1. What is the difference between = and ==?</p>
+<p class="content-p">  Q2. Is the empty string &quot;&quot; truthy or falsy?</p>
+<p class="content-p">  Q3. What does <code class="inline-code">not (3 &gt; 5)</code> evaluate to?</p>
+<p class="content-p">  Q4. Write a ternary expression: x = 10, label = &quot;big&quot; if &gt; 5 else &quot;small&quot;.</p>
+<p class="content-p">  Q5. A year is a leap year if... (complete the rule).</p>
+<div class="spacer"></div>
+<p class="content-p">  Answers (Day 2):</p>
+<p class="content-p">  A1. = assigns; == compares.</p>
+<p class="content-p">  A2. Falsy.</p>
+<p class="content-p">  A3. True (because 3 &gt; 5 is False; not False = True).</p>
+<p class="content-p">  A4. label = &quot;big&quot; if x &gt; 5 else &quot;small&quot;</p>
+<p class="content-p">  A5. Divisible by 4 AND (not divisible by 100 OR divisible by 400).</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Using = instead of == in conditions</p>
+<p class="content-p">        if age = 18:    # SyntaxError</p>
+<p class="content-p">    Fix: if age == 18:</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Forgetting colons after if/elif/else</p>
+<p class="content-p">        if x &gt; 0      # SyntaxError</p>
+<p class="content-p">    Fix: if x &gt; 0:</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Misaligned indentation</p>
+<p class="content-p">        if True:</p>
+<p class="content-p">        print(&quot;oops&quot;)    # IndentationError</p>
+<p class="content-p">    Fix: if True:</p>
+<p class="content-p">              print(&quot;ok&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Order of elif matters — catches the wrong case</p>
+<p class="content-p">      # Bug: 85 will match &gt;= 80 before it can match &gt;= 90</p>
+<p class="content-p">      if score &gt;= 80: grade = &quot;B&quot;</p>
+<p class="content-p">      elif score &gt;= 90: grade = &quot;A&quot;  # unreachable for 90-100!</p>
+<p class="content-p">    Fix: always put the most restrictive condition FIRST.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Checking string equality with wrong case</p>
+<p class="content-p">        if country == &quot;usa&quot;:   # fails if user typed &quot;USA&quot;</p>
+<p class="content-p">    Fix: if country.lower() == &quot;usa&quot;:   # normalise first</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Chaining comparisons incorrectly</p>
+<p class="content-p">        if 10 &lt; x &lt; 20:    # Pythonic and CORRECT</p>
+<p class="content-p">        if x &gt; 10 and x &lt; 20:  # Also correct but verbose</p>
+<p class="content-p">        if 10 &lt; x and x &lt; 20:  # Equivalent, verbose</p>
+<p class="content-p">      Python allows chained comparisons — use them!</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  • Python Docs — if Statements:</p>
+<p class="content-p">    https://docs.python.org/3/tutorial/controlflow.html#if-statements</p>
+<p class="content-p">  • HackerRank — Python If-Else challenge:</p>
+<p class="content-p">    https://www.hackerrank.com/challenges/python-if-else</p>
+<p class="content-p">  • W3Schools — Python Conditions:</p>
+<p class="content-p">    https://www.w3schools.com/python/python_conditions.asp</p>
+<p class="content-p">  • Bro Code — Python Conditionals (YouTube):</p>
+<p class="content-p">    https://www.youtube.com/watch?v=DZwmZ8Usvnk</p>
+<p class="content-p">  • Real Python — Conditional Statements:</p>
+<p class="content-p">    https://realpython.com/python-conditional-statements/</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  By the end of Day 2 you can:</p>
+<p class="content-p">  → Control program execution paths with if / elif / else.</p>
+<p class="content-p">  → Combine multiple conditions with and, or, not.</p>
+<p class="content-p">  → Understand why condition order matters in if-elif chains.</p>
+<p class="content-p">  → Write compact conditional expressions with the ternary operator.</p>
+<p class="content-p">  → Solve real-world problems: grade systems, leaps years, tax brackets,</p>
+<p class="content-p">    login validators, and FizzBuzz.</p>
+<p class="content-p">  → Build an intelligent BMI calculator with health advice.</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">################################################################################</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day1.html" class="nav-btn prev-btn">&#8592; Day 1</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day3.html" class="nav-btn next-btn">Day 3 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

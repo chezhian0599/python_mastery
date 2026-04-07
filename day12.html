@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 12: Modules & Standard Library | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #EA580C;
+    --week-dark: #C2410C;
+    --week-light: #FFEDD5;
+    --week-bg: #FFF7ED;
+    --week-border: #FDBA74;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html" class="active"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#FFEDD5;color:#C2410C">Week 3: Advanced Python</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:80%;background:#EA580C"></div></div>
+        <span class="progress-label">12/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#C2410C,#EA580C)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 12</div>
+        <h1 class="day-title">Modules & Standard Library</h1>
+        <p class="day-week">Week 3: Advanced Python</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 12, you will be able to:</p>
+<ol class="content-list numbered">
+<li>Import modules using import, from...import, and as aliases correctly</li>
+<li>Create and organise your own Python modules and packages</li>
+<li>Use __name__ == &#x27;__main__&#x27; idiom properly</li>
+<li>Work fluently with key standard library modules: math, random, datetime,</li>
+<p class="content-p">   os, sys, json, pathlib</p>
+<li>Use collections.Counter, defaultdict, OrderedDict, deque effectively</li>
+<li>Apply itertools basics: chain, product, combinations, permutations, islice</li>
+<li>Parse and generate JSON data for configuration and data exchange</li>
+<li>Build the Random Quiz Generator mini-project end-to-end</li>
+</ol>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 1: import, from...import, as alias</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Three import styles:</p>
+<div class="spacer"></div>
+<p class="content-p">    # Style 1: import the module — access via module.name</p>
+<p class="content-p">    import math</p>
+<p class="content-p">    print(math.sqrt(16))      # 4.0</p>
+<p class="content-p">    print(math.pi)            # 3.141592653589793</p>
+<div class="spacer"></div>
+<p class="content-p">    # Style 2: import specific names — access directly</p>
+<p class="content-p">    from math import sqrt, pi, floor, ceil</p>
+<p class="content-p">    print(sqrt(25))           # 5.0</p>
+<p class="content-p">    print(floor(3.7))         # 3</p>
+<div class="spacer"></div>
+<p class="content-p">    # Style 3: alias — useful for long names or collisions</p>
+<p class="content-p">    import datetime as dt</p>
+<p class="content-p">    import collections as col</p>
+<p class="content-p">    from collections import defaultdict as ddict</p>
+<div class="spacer"></div>
+<p class="content-p">    today = dt.date.today()</p>
+<p class="content-p">    print(today)              # 2024-06-15 (example)</p>
+<div class="spacer"></div>
+<p class="content-p">RULES:</p>
+<ul class="content-list">
+<li>Never use &quot;from module import *&quot; in production code — pollutes namespace</li>
+<li>Prefer specific imports (Style 2) for readability inside functions</li>
+<li>Use alias (Style 3) for long module names you use frequently</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 2: Creating Your Own Modules</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">A module is simply a .py file. Any .py file can be imported.</p>
+<div class="spacer"></div>
+<p class="content-p">File: mymath.py</p>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<p class="content-p">    mymath.py — custom math utilities.</p>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def factorial(n: int) -&gt; int:</p>
+<p class="content-p">        &quot;&quot;&quot;Return n! (n factorial). Raises ValueError for n &lt; 0.&quot;&quot;&quot;</p>
+<p class="content-p">        if n &lt; 0:</p>
+<p class="content-p">            raise ValueError(&quot;Factorial undefined for negative numbers.&quot;)</p>
+<p class="content-p">        if n == 0:</p>
+<p class="content-p">            return 1</p>
+<p class="content-p">        return n * factorial(n - 1)</p>
+<div class="spacer"></div>
+<p class="content-p">    def is_prime(n: int) -&gt; bool:</p>
+<p class="content-p">        &quot;&quot;&quot;Return True if n is a prime number.&quot;&quot;&quot;</p>
+<p class="content-p">        if n &lt; 2:</p>
+<p class="content-p">            return False</p>
+<p class="content-p">        for i in range(2, int(n**0.5) + 1):</p>
+<p class="content-p">            if n % i == 0:</p>
+<p class="content-p">                return False</p>
+<p class="content-p">        return True</p>
+<div class="spacer"></div>
+<p class="content-p">    PI = 3.141592653589793</p>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        # This block ONLY runs when the file is executed directly,</p>
+<p class="content-p">        # NOT when it is imported.</p>
+<p class="content-p">        print(f&quot;5! = {factorial(5)}&quot;)</p>
+<p class="content-p">        print(f&quot;Is 17 prime? {is_prime(17)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Using it in another file:</p>
+<p class="content-p">    import mymath</p>
+<p class="content-p">    print(mymath.factorial(6))   # 720</p>
+<p class="content-p">    print(mymath.is_prime(13))   # True</p>
+<p class="content-p">    print(mymath.PI)             # 3.141592653589793</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 3: __name__ == &#x27;__main__&#x27;</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">When Python runs a file, it sets __name__ = &#x27;__main__&#x27; for the entry file.</p>
+<p class="content-p">Imported files get __name__ = their module name.</p>
+<div class="spacer"></div>
+<p class="content-p">This idiom protects test/demo code from running on import:</p>
+<div class="spacer"></div>
+<p class="content-p">    # utils.py</p>
+<p class="content-p">    def add(a, b):</p>
+<p class="content-p">        return a + b</p>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        # Only runs when: python utils.py</p>
+<p class="content-p">        # Does NOT run when: import utils</p>
+<p class="content-p">        print(add(3, 4))   # 7</p>
+<div class="spacer"></div>
+<p class="content-p">Best practice: always wrap your script entry code in this guard.</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 4: math module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import math</p>
+<div class="spacer"></div>
+<p class="content-p">    print(math.sqrt(144))        # 12.0</p>
+<p class="content-p">    print(math.pow(2, 10))       # 1024.0</p>
+<p class="content-p">    print(math.floor(3.9))       # 3</p>
+<p class="content-p">    print(math.ceil(3.1))        # 4</p>
+<p class="content-p">    print(math.fabs(-5.5))       # 5.5  (float absolute value)</p>
+<p class="content-p">    print(math.log(math.e))      # 1.0</p>
+<p class="content-p">    print(math.log10(1000))      # 3.0</p>
+<p class="content-p">    print(math.log2(8))          # 3.0</p>
+<p class="content-p">    print(math.pi)               # 3.141592653589793</p>
+<p class="content-p">    print(math.e)                # 2.718281828459045</p>
+<p class="content-p">    print(math.inf)              # inf</p>
+<p class="content-p">    print(math.isnan(float(&#x27;nan&#x27;)))  # True</p>
+<p class="content-p">    print(math.isinf(math.inf))      # True</p>
+<p class="content-p">    print(math.gcd(48, 18))      # 6</p>
+<p class="content-p">    print(math.lcm(4, 6))        # 12  (Python 3.9+)</p>
+<p class="content-p">    print(math.factorial(10))    # 3628800</p>
+<p class="content-p">    print(math.comb(10, 3))      # 120  (10 choose 3)</p>
+<p class="content-p">    print(math.perm(10, 3))      # 720  (10 permute 3)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Trigonometry (radians)</p>
+<p class="content-p">    print(math.sin(math.pi / 2))   # 1.0</p>
+<p class="content-p">    print(math.cos(0))             # 1.0</p>
+<p class="content-p">    print(math.degrees(math.pi))   # 180.0</p>
+<p class="content-p">    print(math.radians(90))        # 1.5707963267948966</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 5: random module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import random</p>
+<div class="spacer"></div>
+<p class="content-p">    # Integer in range [a, b] inclusive</p>
+<p class="content-p">    print(random.randint(1, 6))         # 1-6 (dice roll)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Float in [0.0, 1.0)</p>
+<p class="content-p">    print(random.random())              # e.g. 0.7342</p>
+<div class="spacer"></div>
+<p class="content-p">    # Float in [a, b]</p>
+<p class="content-p">    print(random.uniform(1.0, 5.0))    # e.g. 3.21</p>
+<div class="spacer"></div>
+<p class="content-p">    # Choose one item from a sequence</p>
+<p class="content-p">    colours = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]</p>
+<p class="content-p">    print(random.choice(colours))       # e.g. &quot;green&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    # Choose multiple items (without replacement)</p>
+<p class="content-p">    print(random.sample(range(100), 5)) # [12, 45, 3, 78, 61] (example)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Shuffle a list in-place</p>
+<p class="content-p">    deck = list(range(1, 53))</p>
+<p class="content-p">    random.shuffle(deck)</p>
+<p class="content-p">    print(deck[:5])     # random order</p>
+<div class="spacer"></div>
+<p class="content-p">    # Reproducible randomness: seed</p>
+<p class="content-p">    random.seed(42)</p>
+<p class="content-p">    print(random.randint(1, 100))    # always 52 with seed 42</p>
+<div class="spacer"></div>
+<p class="content-p">    # Weighted choice</p>
+<p class="content-p">    items = [&quot;common&quot;, &quot;rare&quot;, &quot;legendary&quot;]</p>
+<p class="content-p">    weights = [70, 25, 5]</p>
+<p class="content-p">    print(random.choices(items, weights=weights, k=10))</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 6: datetime module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    # Current date and time</p>
+<p class="content-p">    now = datetime.datetime.now()</p>
+<p class="content-p">    print(now)                          # 2024-06-15 14:32:10.123456</p>
+<div class="spacer"></div>
+<p class="content-p">    today = datetime.date.today()</p>
+<p class="content-p">    print(today)                        # 2024-06-15</p>
+<div class="spacer"></div>
+<p class="content-p">    # Create specific dates</p>
+<p class="content-p">    birthday = datetime.date(1990, 3, 25)</p>
+<p class="content-p">    print(birthday)                     # 1990-03-25</p>
+<div class="spacer"></div>
+<p class="content-p">    # Date arithmetic with timedelta</p>
+<p class="content-p">    one_week = datetime.timedelta(days=7)</p>
+<p class="content-p">    next_week = today + one_week</p>
+<p class="content-p">    print(next_week)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Difference between dates</p>
+<p class="content-p">    delta = today - birthday</p>
+<p class="content-p">    print(delta.days)                   # number of days since birth</p>
+<p class="content-p">    print(delta.days // 365)            # approximate age in years</p>
+<div class="spacer"></div>
+<p class="content-p">    # Formatting</p>
+<p class="content-p">    print(now.strftime(&quot;%d %B %Y, %H:%M&quot;))   # &quot;15 June 2024, 14:32&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    # Parsing strings to datetime</p>
+<p class="content-p">    dt_str = &quot;25-12-2024 09:00&quot;</p>
+<p class="content-p">    dt_obj = datetime.datetime.strptime(dt_str, &quot;%d-%m-%Y %H:%M&quot;)</p>
+<p class="content-p">    print(dt_obj)                       # 2024-12-25 09:00:00</p>
+<div class="spacer"></div>
+<p class="content-p">    # Useful attributes</p>
+<p class="content-p">    print(today.year, today.month, today.day)    # 2024 6 15</p>
+<p class="content-p">    print(today.weekday())    # 0=Mon ... 6=Sun</p>
+<p class="content-p">    print(today.strftime(&quot;%A&quot;))   # &quot;Saturday&quot; etc.</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 7: os module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import os</p>
+<div class="spacer"></div>
+<p class="content-p">    # Current working directory</p>
+<p class="content-p">    print(os.getcwd())           # /home/user/projects</p>
+<div class="spacer"></div>
+<p class="content-p">    # List directory contents</p>
+<p class="content-p">    print(os.listdir(&quot;.&quot;))       # [&#x27;file1.py&#x27;, &#x27;subdir&#x27;, ...]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Check if path exists</p>
+<p class="content-p">    print(os.path.exists(&quot;data.txt&quot;))   # True/False</p>
+<div class="spacer"></div>
+<p class="content-p">    # Path manipulation</p>
+<p class="content-p">    path = os.path.join(&quot;data&quot;, &quot;users&quot;, &quot;alice.json&quot;)</p>
+<p class="content-p">    print(path)   # data/users/alice.json (OS-appropriate separator)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Split path</p>
+<p class="content-p">    directory, filename = os.path.split(path)</p>
+<p class="content-p">    name, extension = os.path.splitext(filename)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Make directories</p>
+<p class="content-p">    os.makedirs(&quot;output/reports&quot;, exist_ok=True)  # no error if exists</p>
+<div class="spacer"></div>
+<p class="content-p">    # Rename/delete files</p>
+<p class="content-p">    # os.rename(&quot;old.txt&quot;, &quot;new.txt&quot;)</p>
+<p class="content-p">    # os.remove(&quot;file.txt&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Environment variables</p>
+<p class="content-p">    home = os.environ.get(&quot;HOME&quot;, &quot;/home/user&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Walk directory tree</p>
+<p class="content-p">    for root, dirs, files in os.walk(&quot;.&quot;):</p>
+<p class="content-p">        for f in files:</p>
+<p class="content-p">            print(os.path.join(root, f))</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 8: json module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<div class="spacer"></div>
+<p class="content-p">    # Python dict -&gt; JSON string (serialisation)</p>
+<p class="content-p">    data = {</p>
+<p class="content-p">        &quot;name&quot;: &quot;Alice&quot;,</p>
+<p class="content-p">        &quot;age&quot;: 30,</p>
+<p class="content-p">        &quot;scores&quot;: [95, 87, 92],</p>
+<p class="content-p">        &quot;active&quot;: True,</p>
+<p class="content-p">        &quot;address&quot;: None,</p>
+<p class="content-p">    }</p>
+<p class="content-p">    json_str = json.dumps(data, indent=2)</p>
+<p class="content-p">    print(json_str)</p>
+<p class="content-p">    # {</p>
+<p class="content-p">    #   &quot;name&quot;: &quot;Alice&quot;,</p>
+<p class="content-p">    #   &quot;age&quot;: 30,</p>
+<p class="content-p">    #   &quot;scores&quot;: [95, 87, 92],</p>
+<p class="content-p">    #   &quot;active&quot;: true,</p>
+<p class="content-p">    #   &quot;address&quot;: null</p>
+<p class="content-p">    # }</p>
+<div class="spacer"></div>
+<p class="content-p">    # JSON string -&gt; Python dict (deserialisation)</p>
+<p class="content-p">    restored = json.loads(json_str)</p>
+<p class="content-p">    print(restored[&quot;name&quot;])   # Alice</p>
+<p class="content-p">    print(type(restored))     # &lt;class &#x27;dict&#x27;&gt;</p>
+<div class="spacer"></div>
+<p class="content-p">    # Write JSON to file</p>
+<p class="content-p">    with open(&quot;config.json&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">        json.dump(data, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Read JSON from file</p>
+<p class="content-p">    with open(&quot;config.json&quot;, &quot;r&quot;) as f:</p>
+<p class="content-p">        config = json.load(f)</p>
+<div class="spacer"></div>
+<p class="content-p">    # JSON type mapping:</p>
+<p class="content-p">    # Python str      -&gt; JSON string</p>
+<p class="content-p">    # Python int/float -&gt; JSON number</p>
+<p class="content-p">    # Python True/False -&gt; JSON true/false</p>
+<p class="content-p">    # Python None     -&gt; JSON null</p>
+<p class="content-p">    # Python list     -&gt; JSON array</p>
+<p class="content-p">    # Python dict     -&gt; JSON object</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 9: collections module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    from collections import Counter, defaultdict, deque, OrderedDict, namedtuple</p>
+<div class="spacer"></div>
+<p class="content-p">    # --- Counter ---</p>
+<p class="content-p">    text = &quot;mississippi&quot;</p>
+<p class="content-p">    c = Counter(text)</p>
+<p class="content-p">    print(c)                        # Counter({&#x27;s&#x27;: 4, &#x27;i&#x27;: 4, &#x27;p&#x27;: 2, &#x27;m&#x27;: 1})</p>
+<p class="content-p">    print(c.most_common(2))         # [(&#x27;s&#x27;, 4), (&#x27;i&#x27;, 4)]</p>
+<p class="content-p">    print(c[&#x27;s&#x27;])                   # 4</p>
+<p class="content-p">    print(c[&#x27;z&#x27;])                   # 0 (missing keys return 0, not KeyError!)</p>
+<div class="spacer"></div>
+<p class="content-p">    words = [&quot;apple&quot;, &quot;banana&quot;, &quot;apple&quot;, &quot;cherry&quot;, &quot;banana&quot;, &quot;apple&quot;]</p>
+<p class="content-p">    wc = Counter(words)</p>
+<p class="content-p">    print(wc.most_common(2))        # [(&#x27;apple&#x27;, 3), (&#x27;banana&#x27;, 2)]</p>
+<div class="spacer"></div>
+<p class="content-p">    # Counter arithmetic</p>
+<p class="content-p">    c1 = Counter(a=3, b=2)</p>
+<p class="content-p">    c2 = Counter(a=1, b=4)</p>
+<p class="content-p">    print(c1 + c2)   # Counter({&#x27;b&#x27;: 6, &#x27;a&#x27;: 4})</p>
+<p class="content-p">    print(c1 - c2)   # Counter({&#x27;a&#x27;: 2})</p>
+<div class="spacer"></div>
+<p class="content-p">    # --- defaultdict ---</p>
+<p class="content-p">    # Like a dict but provides a default value for missing keys</p>
+<p class="content-p">    # No KeyError — it creates the default automatically</p>
+<div class="spacer"></div>
+<p class="content-p">    word_lengths = defaultdict(list)</p>
+<p class="content-p">    for word in [&quot;apple&quot;, &quot;ant&quot;, &quot;bat&quot;, &quot;banana&quot;, &quot;cat&quot;]:</p>
+<p class="content-p">        word_lengths[len(word)].append(word)</p>
+<p class="content-p">    print(dict(word_lengths))</p>
+<p class="content-p">    # {5: [&#x27;apple&#x27;], 3: [&#x27;ant&#x27;, &#x27;bat&#x27;, &#x27;cat&#x27;], 6: [&#x27;banana&#x27;]}</p>
+<div class="spacer"></div>
+<p class="content-p">    count = defaultdict(int)</p>
+<p class="content-p">    for ch in &quot;hello&quot;:</p>
+<p class="content-p">        count[ch] += 1   # no need to check if key exists first</p>
+<p class="content-p">    print(dict(count))   # {&#x27;h&#x27;: 1, &#x27;e&#x27;: 1, &#x27;l&#x27;: 2, &#x27;o&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">    # --- deque (double-ended queue) ---</p>
+<p class="content-p">    from collections import deque</p>
+<div class="spacer"></div>
+<p class="content-p">    dq = deque([1, 2, 3, 4, 5])</p>
+<p class="content-p">    dq.appendleft(0)    # O(1) — fast left insert</p>
+<p class="content-p">    dq.append(6)        # O(1) — fast right insert</p>
+<p class="content-p">    dq.popleft()        # O(1) — fast left remove</p>
+<p class="content-p">    dq.pop()            # O(1) — fast right remove</p>
+<p class="content-p">    print(dq)           # deque([1, 2, 3, 4, 5])</p>
+<div class="spacer"></div>
+<p class="content-p">    # Maxlen: acts as sliding window</p>
+<p class="content-p">    recent = deque(maxlen=3)</p>
+<p class="content-p">    for i in range(6):</p>
+<p class="content-p">        recent.append(i)</p>
+<p class="content-p">        print(list(recent))</p>
+<p class="content-p">    # [0]</p>
+<p class="content-p">    # [0, 1]</p>
+<p class="content-p">    # [0, 1, 2]</p>
+<p class="content-p">    # [1, 2, 3]</p>
+<p class="content-p">    # [2, 3, 4]</p>
+<p class="content-p">    # [3, 4, 5]</p>
+<div class="spacer"></div>
+<p class="content-p">    # --- namedtuple ---</p>
+<p class="content-p">    Point = namedtuple(&quot;Point&quot;, [&quot;x&quot;, &quot;y&quot;])</p>
+<p class="content-p">    p = Point(3, 7)</p>
+<p class="content-p">    print(p.x, p.y)     # 3 7</p>
+<p class="content-p">    print(p)            # Point(x=3, y=7)</p>
+<p class="content-p">    x, y = p            # unpack like regular tuple</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 10: itertools basics</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import itertools</p>
+<div class="spacer"></div>
+<p class="content-p">    # chain — flatten multiple iterables into one</p>
+<p class="content-p">    result = list(itertools.chain([1,2,3], [4,5], [6]))</p>
+<p class="content-p">    print(result)   # [1, 2, 3, 4, 5, 6]</p>
+<div class="spacer"></div>
+<p class="content-p">    # combinations — all r-length combos, no repetition</p>
+<p class="content-p">    print(list(itertools.combinations(&quot;ABC&quot;, 2)))</p>
+<p class="content-p">    # [(&#x27;A&#x27;, &#x27;B&#x27;), (&#x27;A&#x27;, &#x27;C&#x27;), (&#x27;B&#x27;, &#x27;C&#x27;)]</p>
+<div class="spacer"></div>
+<p class="content-p">    # permutations — all ordered arrangements</p>
+<p class="content-p">    print(list(itertools.permutations(&quot;ABC&quot;, 2)))</p>
+<p class="content-p">    # [(&#x27;A&#x27;, &#x27;B&#x27;), (&#x27;A&#x27;, &#x27;C&#x27;), (&#x27;B&#x27;, &#x27;A&#x27;), (&#x27;B&#x27;, &#x27;C&#x27;), (&#x27;C&#x27;, &#x27;A&#x27;), (&#x27;C&#x27;, &#x27;B&#x27;)]</p>
+<div class="spacer"></div>
+<p class="content-p">    # product — Cartesian product (like nested loops)</p>
+<p class="content-p">    print(list(itertools.product([1,2], [&quot;a&quot;,&quot;b&quot;])))</p>
+<p class="content-p">    # [(1, &#x27;a&#x27;), (1, &#x27;b&#x27;), (2, &#x27;a&#x27;), (2, &#x27;b&#x27;)]</p>
+<div class="spacer"></div>
+<p class="content-p">    # islice — lazy slice of any iterable</p>
+<p class="content-p">    gen = (x**2 for x in itertools.count(1))  # infinite generator: 1, 4, 9, ...</p>
+<p class="content-p">    first_10_squares = list(itertools.islice(gen, 10))</p>
+<p class="content-p">    print(first_10_squares)</p>
+<p class="content-p">    # [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</p>
+<div class="spacer"></div>
+<p class="content-p">    # groupby — group consecutive items by a key function</p>
+<p class="content-p">    data = [(&quot;A&quot;, 1), (&quot;A&quot;, 2), (&quot;B&quot;, 3), (&quot;B&quot;, 4), (&quot;C&quot;, 5)]</p>
+<p class="content-p">    for key, group in itertools.groupby(data, key=lambda x: x[0]):</p>
+<p class="content-p">        print(key, list(group))</p>
+<p class="content-p">    # A [(&#x27;A&#x27;, 1), (&#x27;A&#x27;, 2)]</p>
+<p class="content-p">    # B [(&#x27;B&#x27;, 3), (&#x27;B&#x27;, 4)]</p>
+<p class="content-p">    # C [(&#x27;C&#x27;, 5)]</p>
+<div class="spacer"></div>
+<p class="content-p">-------------------------------------------------------------------</p>
+<p class="content-p">CONCEPT 11: sys module</p>
+<p class="content-p">-------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">    import sys</p>
+<div class="spacer"></div>
+<p class="content-p">    # Python version</p>
+<p class="content-p">    print(sys.version)            # 3.12.2 (...)</p>
+<p class="content-p">    print(sys.version_info)       # sys.version_info(major=3, minor=12, ...)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Command-line arguments</p>
+<p class="content-p">    # If run as: python script.py arg1 arg2</p>
+<p class="content-p">    print(sys.argv)               # [&#x27;script.py&#x27;, &#x27;arg1&#x27;, &#x27;arg2&#x27;]</p>
+<p class="content-p">    print(sys.argv[0])            # script name</p>
+<div class="spacer"></div>
+<p class="content-p">    # Exit the program</p>
+<p class="content-p">    # sys.exit(0)     # 0 = success</p>
+<p class="content-p">    # sys.exit(1)     # non-zero = error</p>
+<div class="spacer"></div>
+<p class="content-p">    # Standard streams</p>
+<p class="content-p">    sys.stdout.write(&quot;Hello\n&quot;)  # same as print(&quot;Hello&quot;)</p>
+<p class="content-p">    sys.stderr.write(&quot;Error!\n&quot;) # write to stderr</p>
+<div class="spacer"></div>
+<p class="content-p">    # Python path (where Python looks for modules)</p>
+<p class="content-p">    print(sys.path)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Platform</p>
+<p class="content-p">    print(sys.platform)          # &#x27;linux&#x27;, &#x27;darwin&#x27;, &#x27;win32&#x27;</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">EXERCISE 1: Using math for geometry</p>
+<p class="content-p">Calculate: area of a circle, hypotenuse of right triangle, and</p>
+<p class="content-p">circumference.</p>
+<div class="spacer"></div>
+<p class="content-p">    import math</p>
+<div class="spacer"></div>
+<p class="content-p">    def circle_area(radius: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Return area of circle with given radius.&quot;&quot;&quot;</p>
+<p class="content-p">        return math.pi <em> radius </em>* 2</p>
+<div class="spacer"></div>
+<p class="content-p">    def hypotenuse(a: float, b: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Return hypotenuse of right triangle.&quot;&quot;&quot;</p>
+<p class="content-p">        return math.sqrt(a<strong>2 + b</strong>2)</p>
+<div class="spacer"></div>
+<p class="content-p">    def circumference(radius: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Return circumference of circle.&quot;&quot;&quot;</p>
+<p class="content-p">        return 2 <em> math.pi </em> radius</p>
+<div class="spacer"></div>
+<p class="content-p">    print(f&quot;Area: {circle_area(5):.4f}&quot;)       # 78.5398</p>
+<p class="content-p">    print(f&quot;Hypotenuse: {hypotenuse(3, 4)}&quot;)   # 5.0</p>
+<p class="content-p">    print(f&quot;Circumference: {circumference(5):.4f}&quot;)  # 31.4159</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 2: Dice roller simulation</p>
+<p class="content-p">Simulate rolling two dice 1000 times and report frequency of each sum.</p>
+<div class="spacer"></div>
+<p class="content-p">    import random</p>
+<p class="content-p">    from collections import Counter</p>
+<div class="spacer"></div>
+<p class="content-p">    def roll_dice(sides: int = 6) -&gt; int:</p>
+<p class="content-p">        &quot;&quot;&quot;Roll one die.&quot;&quot;&quot;</p>
+<p class="content-p">        return random.randint(1, sides)</p>
+<div class="spacer"></div>
+<p class="content-p">    def simulate_rolls(n: int = 1000) -&gt; Counter:</p>
+<p class="content-p">        &quot;&quot;&quot;Roll two 6-sided dice n times, count sums.&quot;&quot;&quot;</p>
+<p class="content-p">        results = Counter()</p>
+<p class="content-p">        for _ in range(n):</p>
+<p class="content-p">            total = roll_dice() + roll_dice()</p>
+<p class="content-p">            results[total] += 1</p>
+<p class="content-p">        return results</p>
+<div class="spacer"></div>
+<p class="content-p">    random.seed(42)</p>
+<p class="content-p">    freq = simulate_rolls(10000)</p>
+<p class="content-p">    print(&quot;Sum | Count | Bar&quot;)</p>
+<p class="content-p">    for s in range(2, 13):</p>
+<p class="content-p">        bar = &quot;#&quot; * (freq[s] // 50)</p>
+<p class="content-p">        print(f&quot;  {s:2d} | {freq[s]:5d} | {bar}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 3: Age calculator using datetime</p>
+<p class="content-p">Write a function that takes a birthdate string (&quot;YYYY-MM-DD&quot;) and returns</p>
+<p class="content-p">the person&#x27;s age in years and days.</p>
+<div class="spacer"></div>
+<p class="content-p">    import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    def calculate_age(birthdate_str: str) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Calculate age from a birthdate string.</p>
+<div class="spacer"></div>
+<p class="content-p">        Args:</p>
+<p class="content-p">            birthdate_str: Date in &#x27;YYYY-MM-DD&#x27; format.</p>
+<div class="spacer"></div>
+<p class="content-p">        Returns:</p>
+<p class="content-p">            Dict with &#x27;years&#x27;, &#x27;months&#x27;, &#x27;days_total&#x27;.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        birthdate = datetime.date.fromisoformat(birthdate_str)</p>
+<p class="content-p">        today = datetime.date.today()</p>
+<p class="content-p">        if birthdate &gt; today:</p>
+<p class="content-p">            raise ValueError(&quot;Birthdate cannot be in the future.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        years = today.year - birthdate.year</p>
+<p class="content-p">        # Adjust if birthday hasn&#x27;t occurred yet this year</p>
+<p class="content-p">        if (today.month, today.day) &lt; (birthdate.month, birthdate.day):</p>
+<p class="content-p">            years -= 1</p>
+<div class="spacer"></div>
+<p class="content-p">        delta = today - birthdate</p>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;years&quot;: years,</p>
+<p class="content-p">            &quot;months&quot;: years * 12 + (today.month - birthdate.month),</p>
+<p class="content-p">            &quot;days_total&quot;: delta.days,</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<p class="content-p">    age = calculate_age(&quot;1995-07-14&quot;)</p>
+<p class="content-p">    print(f&quot;Age: {age[&#x27;years&#x27;]} years ({age[&#x27;days_total&#x27;]} days)&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 4: JSON config reader/writer</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<p class="content-p">    import os</p>
+<div class="spacer"></div>
+<p class="content-p">    def load_config(filepath: str, defaults: dict = None) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Load JSON config. Returns defaults if file doesn&#x27;t exist.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        if defaults is None:</p>
+<p class="content-p">            defaults = {}</p>
+<p class="content-p">        if not os.path.exists(filepath):</p>
+<p class="content-p">            return defaults.copy()</p>
+<p class="content-p">        with open(filepath, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                return json.load(f)</p>
+<p class="content-p">            except json.JSONDecodeError as e:</p>
+<p class="content-p">                raise ValueError(f&quot;Invalid JSON in {filepath}: {e}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def save_config(filepath: str, config: dict) -&gt; None:</p>
+<p class="content-p">        &quot;&quot;&quot;Save config dict to JSON file.&quot;&quot;&quot;</p>
+<p class="content-p">        os.makedirs(os.path.dirname(filepath) or &quot;.&quot;, exist_ok=True)</p>
+<p class="content-p">        with open(filepath, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:</p>
+<p class="content-p">            json.dump(config, f, indent=2)</p>
+<p class="content-p">        print(f&quot;Config saved to {filepath}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Demo</p>
+<p class="content-p">    config = {</p>
+<p class="content-p">        &quot;theme&quot;: &quot;dark&quot;,</p>
+<p class="content-p">        &quot;font_size&quot;: 14,</p>
+<p class="content-p">        &quot;show_line_numbers&quot;: True,</p>
+<p class="content-p">        &quot;recent_files&quot;: [],</p>
+<p class="content-p">    }</p>
+<p class="content-p">    save_config(&quot;settings.json&quot;, config)</p>
+<p class="content-p">    loaded = load_config(&quot;settings.json&quot;)</p>
+<p class="content-p">    print(loaded[&quot;theme&quot;])   # dark</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 5: Counter — word frequency</p>
+<p class="content-p">Count word frequency in a paragraph and print the top 5 words.</p>
+<div class="spacer"></div>
+<p class="content-p">    from collections import Counter</p>
+<p class="content-p">    import re</p>
+<div class="spacer"></div>
+<p class="content-p">    def word_frequency(text: str, top_n: int = 5) -&gt; list[tuple[str, int]]:</p>
+<p class="content-p">        &quot;&quot;&quot;Return top_n most common words (case-insensitive, no punctuation).&quot;&quot;&quot;</p>
+<p class="content-p">        words = re.findall(r&#x27;\b[a-z]+\b&#x27;, text.lower())</p>
+<p class="content-p">        c = Counter(words)</p>
+<p class="content-p">        return c.most_common(top_n)</p>
+<div class="spacer"></div>
+<p class="content-p">    paragraph = &quot;&quot;&quot;</p>
+<p class="content-p">    Python is an amazing language. Python is used for web development,</p>
+<p class="content-p">    data science, automation, and machine learning. Python is easy to</p>
+<p class="content-p">    learn and Python is very powerful. Many developers love Python.</p>
+<p class="content-p">    &quot;&quot;&quot;</p>
+<p class="content-p">    for word, count in word_frequency(paragraph):</p>
+<p class="content-p">        print(f&quot;  {word:&lt;15} {count}&quot;)</p>
+<p class="content-p">    # python          5</p>
+<p class="content-p">    # is              4</p>
+<p class="content-p">    # and             2</p>
+<p class="content-p">    # ...</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 6: defaultdict — grouping</p>
+<p class="content-p">Group a list of (student, subject, grade) tuples by student using defaultdict.</p>
+<div class="spacer"></div>
+<p class="content-p">    from collections import defaultdict</p>
+<div class="spacer"></div>
+<p class="content-p">    grades = [</p>
+<p class="content-p">        (&quot;Alice&quot;, &quot;Math&quot;, 92), (&quot;Bob&quot;, &quot;Math&quot;, 78),</p>
+<p class="content-p">        (&quot;Alice&quot;, &quot;Science&quot;, 88), (&quot;Bob&quot;, &quot;Science&quot;, 85),</p>
+<p class="content-p">        (&quot;Alice&quot;, &quot;English&quot;, 95), (&quot;Charlie&quot;, &quot;Math&quot;, 90),</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    def group_by_student(records):</p>
+<p class="content-p">        &quot;&quot;&quot;Return dict mapping student -&gt; list of (subject, grade).&quot;&quot;&quot;</p>
+<p class="content-p">        grouped = defaultdict(list)</p>
+<p class="content-p">        for student, subject, grade in records:</p>
+<p class="content-p">            grouped[student].append((subject, grade))</p>
+<p class="content-p">        return dict(grouped)</p>
+<div class="spacer"></div>
+<p class="content-p">    result = group_by_student(grades)</p>
+<p class="content-p">    for student, subjects in result.items():</p>
+<p class="content-p">        avg = sum(g for _, g in subjects) / len(subjects)</p>
+<p class="content-p">        print(f&quot;{student}: avg={avg:.1f}, subjects={subjects}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 7: deque as a queue</p>
+<p class="content-p">Implement a bounded task queue (max 5 items) using deque.</p>
+<div class="spacer"></div>
+<p class="content-p">    from collections import deque</p>
+<div class="spacer"></div>
+<p class="content-p">    class TaskQueue:</p>
+<p class="content-p">        &quot;&quot;&quot;FIFO task queue with a maximum size.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, max_size: int = 5) -&gt; None:</p>
+<p class="content-p">            self._queue: deque = deque(maxlen=max_size)</p>
+<div class="spacer"></div>
+<p class="content-p">        def enqueue(self, task: str) -&gt; None:</p>
+<p class="content-p">            self._queue.append(task)</p>
+<div class="spacer"></div>
+<p class="content-p">        def dequeue(self) -&gt; str:</p>
+<p class="content-p">            if not self._queue:</p>
+<p class="content-p">                raise IndexError(&quot;Queue is empty.&quot;)</p>
+<p class="content-p">            return self._queue.popleft()</p>
+<div class="spacer"></div>
+<p class="content-p">        def peek(self) -&gt; str:</p>
+<p class="content-p">            if not self._queue:</p>
+<p class="content-p">                raise IndexError(&quot;Queue is empty.&quot;)</p>
+<p class="content-p">            return self._queue[0]</p>
+<div class="spacer"></div>
+<p class="content-p">        def __len__(self) -&gt; int:</p>
+<p class="content-p">            return len(self._queue)</p>
+<div class="spacer"></div>
+<p class="content-p">        def __repr__(self) -&gt; str:</p>
+<p class="content-p">            return f&quot;TaskQueue({list(self._queue)!r})&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    q = TaskQueue(3)</p>
+<p class="content-p">    q.enqueue(&quot;Task A&quot;)</p>
+<p class="content-p">    q.enqueue(&quot;Task B&quot;)</p>
+<p class="content-p">    q.enqueue(&quot;Task C&quot;)</p>
+<p class="content-p">    q.enqueue(&quot;Task D&quot;)   # drops &quot;Task A&quot; (maxlen=3)</p>
+<p class="content-p">    print(q)              # TaskQueue([&#x27;Task B&#x27;, &#x27;Task C&#x27;, &#x27;Task D&#x27;])</p>
+<p class="content-p">    print(q.dequeue())    # Task B</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 8: os — file listing utility</p>
+<p class="content-p">Write a function that lists all .txt and .py files in a given directory</p>
+<p class="content-p">recursively.</p>
+<div class="spacer"></div>
+<p class="content-p">    import os</p>
+<div class="spacer"></div>
+<p class="content-p">    def find_files(directory: str, extensions: tuple = (&quot;.py&quot;, &quot;.txt&quot;)) -&gt; list[str]:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Return all files with given extensions under directory.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        found = []</p>
+<p class="content-p">        for root, dirs, files in os.walk(directory):</p>
+<p class="content-p">            # Skip hidden directories</p>
+<p class="content-p">            dirs[:] = [d for d in dirs if not d.startswith(&quot;.&quot;)]</p>
+<p class="content-p">            for fname in files:</p>
+<p class="content-p">                if fname.endswith(extensions):</p>
+<p class="content-p">                    found.append(os.path.join(root, fname))</p>
+<p class="content-p">        return sorted(found)</p>
+<div class="spacer"></div>
+<p class="content-p">    # files = find_files(&quot;.&quot;)</p>
+<p class="content-p">    # for f in files:</p>
+<p class="content-p">    #     print(f)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 9: random — password generator</p>
+<p class="content-p">Generate a random password of given length with at least one uppercase,</p>
+<p class="content-p">one lowercase, one digit, one special character.</p>
+<div class="spacer"></div>
+<p class="content-p">    import random</p>
+<p class="content-p">    import string</p>
+<div class="spacer"></div>
+<p class="content-p">    def generate_password(length: int = 12) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Generate a secure random password.</p>
+<div class="spacer"></div>
+<p class="content-p">        Guarantees at least one of: uppercase, lowercase, digit, special char.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        if length &lt; 8:</p>
+<p class="content-p">            raise ValueError(&quot;Password must be at least 8 characters.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        uppercase = string.ascii_uppercase</p>
+<p class="content-p">        lowercase = string.ascii_lowercase</p>
+<p class="content-p">        digits = string.digits</p>
+<p class="content-p">        special = &quot;!@#$%^&amp;*()_+-=[]{}|;:,.&lt;&gt;?&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        # Ensure at least one of each required type</p>
+<p class="content-p">        required = [</p>
+<p class="content-p">            random.choice(uppercase),</p>
+<p class="content-p">            random.choice(lowercase),</p>
+<p class="content-p">            random.choice(digits),</p>
+<p class="content-p">            random.choice(special),</p>
+<p class="content-p">        ]</p>
+<div class="spacer"></div>
+<p class="content-p">        all_chars = uppercase + lowercase + digits + special</p>
+<p class="content-p">        rest = [random.choice(all_chars) for _ in range(length - 4)]</p>
+<p class="content-p">        pwd_list = required + rest</p>
+<p class="content-p">        random.shuffle(pwd_list)</p>
+<p class="content-p">        return &quot;&quot;.join(pwd_list)</p>
+<div class="spacer"></div>
+<p class="content-p">    for _ in range(3):</p>
+<p class="content-p">        print(generate_password(12))</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 10: datetime — countdown to event</p>
+<p class="content-p">Calculate days/hours/minutes until a future event.</p>
+<div class="spacer"></div>
+<p class="content-p">    import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    def countdown(event_date_str: str, event_name: str = &quot;Event&quot;) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;Return a formatted countdown string to an event.&quot;&quot;&quot;</p>
+<p class="content-p">        event_date = datetime.datetime.strptime(event_date_str, &quot;%Y-%m-%d&quot;)</p>
+<p class="content-p">        now = datetime.datetime.now()</p>
+<p class="content-p">        if event_date &lt; now:</p>
+<p class="content-p">            return f&quot;{event_name} has already passed.&quot;</p>
+<p class="content-p">        delta = event_date - now</p>
+<p class="content-p">        days = delta.days</p>
+<p class="content-p">        hours, rem = divmod(delta.seconds, 3600)</p>
+<p class="content-p">        minutes = rem // 60</p>
+<p class="content-p">        return f&quot;{event_name}: {days}d {hours}h {minutes}m remaining&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    print(countdown(&quot;2025-01-01&quot;, &quot;New Year&quot;))</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 11: itertools.combinations for lottery</p>
+<p class="content-p">Generate all possible 6-number combinations from 1-49 and count them.</p>
+<p class="content-p">(Don&#x27;t print them all — just count.)</p>
+<div class="spacer"></div>
+<p class="content-p">    import itertools</p>
+<p class="content-p">    import math</p>
+<div class="spacer"></div>
+<p class="content-p">    total = sum(1 for _ in itertools.combinations(range(1, 50), 6))</p>
+<p class="content-p">    expected = math.comb(49, 6)</p>
+<p class="content-p">    print(f&quot;Total combinations: {total}&quot;)         # 13983816</p>
+<p class="content-p">    print(f&quot;math.comb confirms: {expected}&quot;)      # 13983816</p>
+<p class="content-p">    # Your odds of winning: 1 in 13,983,816</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 12: Creating a package structure</p>
+<p class="content-p">Describe and implement a package called &#x27;utilities&#x27;:</p>
+<div class="spacer"></div>
+<p class="content-p">    utilities/</p>
+<p class="content-p">        __init__.py</p>
+<p class="content-p">        string_utils.py</p>
+<p class="content-p">        math_utils.py</p>
+<p class="content-p">        file_utils.py</p>
+<div class="spacer"></div>
+<p class="content-p">    # utilities/__init__.py</p>
+<p class="content-p">    &quot;&quot;&quot;Utilities package.&quot;&quot;&quot;</p>
+<p class="content-p">    from .string_utils import truncate, slugify</p>
+<p class="content-p">    from .math_utils import clamp, lerp</p>
+<div class="spacer"></div>
+<p class="content-p">    # utilities/string_utils.py</p>
+<p class="content-p">    def truncate(text: str, max_len: int, suffix: str = &quot;...&quot;) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;Truncate text to max_len characters.&quot;&quot;&quot;</p>
+<p class="content-p">        if len(text) &lt;= max_len:</p>
+<p class="content-p">            return text</p>
+<p class="content-p">        return text[:max_len - len(suffix)] + suffix</p>
+<div class="spacer"></div>
+<p class="content-p">    def slugify(text: str) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;Convert text to URL-friendly slug.&quot;&quot;&quot;</p>
+<p class="content-p">        import re</p>
+<p class="content-p">        text = text.lower().strip()</p>
+<p class="content-p">        text = re.sub(r&#x27;[^\w\s-]&#x27;, &#x27;&#x27;, text)</p>
+<p class="content-p">        text = re.sub(r&#x27;[\s_-]+&#x27;, &#x27;-&#x27;, text)</p>
+<p class="content-p">        return text</p>
+<div class="spacer"></div>
+<p class="content-p">    # utilities/math_utils.py</p>
+<p class="content-p">    def clamp(value: float, min_val: float, max_val: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Clamp value between min and max.&quot;&quot;&quot;</p>
+<p class="content-p">        return max(min_val, min(max_val, value))</p>
+<div class="spacer"></div>
+<p class="content-p">    def lerp(a: float, b: float, t: float) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;Linear interpolation between a and b at position t (0-1).&quot;&quot;&quot;</p>
+<p class="content-p">        return a + t * (b - a)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Usage from outside the package:</p>
+<p class="content-p">    # from utilities import truncate, clamp</p>
+<p class="content-p">    # print(truncate(&quot;Hello World&quot;, 8))   # &quot;Hello...&quot;</p>
+<p class="content-p">    # print(clamp(15, 0, 10))             # 10</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 13: sys.argv argument parser</p>
+<p class="content-p">Write a script that accepts command-line arguments and handles them cleanly.</p>
+<div class="spacer"></div>
+<p class="content-p">    import sys</p>
+<div class="spacer"></div>
+<p class="content-p">    def main():</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Usage: python script.py &lt;name&gt; &lt;age&gt;</p>
+<p class="content-p">        Example: python script.py Alice 30</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        if len(sys.argv) != 3:</p>
+<p class="content-p">            print(f&quot;Usage: python {sys.argv[0]} &lt;name&gt; &lt;age&gt;&quot;)</p>
+<p class="content-p">            sys.exit(1)</p>
+<div class="spacer"></div>
+<p class="content-p">        name = sys.argv[1]</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            age = int(sys.argv[2])</p>
+<p class="content-p">        except ValueError:</p>
+<p class="content-p">            print(f&quot;Error: age must be an integer, got {sys.argv[2]!r}&quot;)</p>
+<p class="content-p">            sys.exit(1)</p>
+<div class="spacer"></div>
+<p class="content-p">        if age &lt; 0 or age &gt; 150:</p>
+<p class="content-p">            print(f&quot;Error: age {age} is not realistic.&quot;)</p>
+<p class="content-p">            sys.exit(1)</p>
+<div class="spacer"></div>
+<p class="content-p">        print(f&quot;Hello, {name}! You are {age} years old.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        main()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 14: JSON-based student records</p>
+<p class="content-p">Save a list of student dicts to JSON and reload them.</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<div class="spacer"></div>
+<p class="content-p">    students = [</p>
+<p class="content-p">        {&quot;id&quot;: &quot;S001&quot;, &quot;name&quot;: &quot;Alice&quot;, &quot;grade&quot;: &quot;A&quot;, &quot;score&quot;: 95},</p>
+<p class="content-p">        {&quot;id&quot;: &quot;S002&quot;, &quot;name&quot;: &quot;Bob&quot;,   &quot;grade&quot;: &quot;B&quot;, &quot;score&quot;: 82},</p>
+<p class="content-p">        {&quot;id&quot;: &quot;S003&quot;, &quot;name&quot;: &quot;Carol&quot;, &quot;grade&quot;: &quot;A&quot;, &quot;score&quot;: 91},</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    def save_students(filename: str, students: list) -&gt; None:</p>
+<p class="content-p">        with open(filename, &quot;w&quot;) as f:</p>
+<p class="content-p">            json.dump(students, f, indent=2)</p>
+<p class="content-p">        print(f&quot;Saved {len(students)} students to {filename}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def load_students(filename: str) -&gt; list:</p>
+<p class="content-p">        with open(filename, &quot;r&quot;) as f:</p>
+<p class="content-p">            return json.load(f)</p>
+<div class="spacer"></div>
+<p class="content-p">    def top_students(students: list, min_score: int = 90) -&gt; list:</p>
+<p class="content-p">        return [s for s in students if s[&quot;score&quot;] &gt;= min_score]</p>
+<div class="spacer"></div>
+<p class="content-p">    save_students(&quot;students.json&quot;, students)</p>
+<p class="content-p">    loaded = load_students(&quot;students.json&quot;)</p>
+<p class="content-p">    top = top_students(loaded)</p>
+<p class="content-p">    print(&quot;Top students:&quot;, [s[&quot;name&quot;] for s in top])   # [&#x27;Alice&#x27;, &#x27;Carol&#x27;]</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">EXERCISE 15: Comprehensive stdlib demo</p>
+<p class="content-p">Use math, random, datetime, json, os together in one script.</p>
+<div class="spacer"></div>
+<p class="content-p">    import math, random, datetime, json, os</p>
+<div class="spacer"></div>
+<p class="content-p">    def generate_report(n_students: int = 5) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;Generate a fake class report.&quot;&quot;&quot;</p>
+<p class="content-p">        random.seed(100)</p>
+<p class="content-p">        students = []</p>
+<p class="content-p">        for i in range(1, n_students + 1):</p>
+<p class="content-p">            score = random.uniform(50, 100)</p>
+<p class="content-p">            students.append({</p>
+<p class="content-p">                &quot;id&quot;: f&quot;S{i:03d}&quot;,</p>
+<p class="content-p">                &quot;score&quot;: round(score, 2),</p>
+<p class="content-p">                &quot;grade&quot;: &quot;A&quot; if score &gt;= 90 else &quot;B&quot; if score &gt;= 80 else &quot;C&quot;,</p>
+<p class="content-p">            })</p>
+<p class="content-p">        avg = sum(s[&quot;score&quot;] for s in students) / len(students)</p>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;generated&quot;: datetime.datetime.now().isoformat(),</p>
+<p class="content-p">            &quot;students&quot;: students,</p>
+<p class="content-p">            &quot;average&quot;: round(avg, 2),</p>
+<p class="content-p">            &quot;std_dev&quot;: round(math.sqrt(</p>
+<p class="content-p">                sum((s[&quot;score&quot;] - avg)**2 for s in students) / len(students)</p>
+<p class="content-p">            ), 2),</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<p class="content-p">    report = generate_report()</p>
+<p class="content-p">    print(json.dumps(report, indent=2))</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">PROBLEM 1: Dice simulator with statistics</p>
+<p class="content-p">Simulate 100,000 rolls of N dice. Report mean sum, mode sum, histogram.</p>
+<div class="spacer"></div>
+<p class="content-p">    import random</p>
+<p class="content-p">    from collections import Counter</p>
+<p class="content-p">    import math</p>
+<div class="spacer"></div>
+<p class="content-p">    def dice_stats(num_dice: int = 2, sides: int = 6, rolls: int = 100_000) -&gt; dict:</p>
+<p class="content-p">        random.seed(0)</p>
+<p class="content-p">        results = Counter()</p>
+<p class="content-p">        for _ in range(rolls):</p>
+<p class="content-p">            total = sum(random.randint(1, sides) for _ in range(num_dice))</p>
+<p class="content-p">            results[total] += 1</p>
+<div class="spacer"></div>
+<p class="content-p">        mean = sum(k * v for k, v in results.items()) / rolls</p>
+<p class="content-p">        mode = results.most_common(1)[0][0]</p>
+<p class="content-p">        variance = sum((k - mean)<em>*2 </em> v for k, v in results.items()) / rolls</p>
+<p class="content-p">        std_dev = math.sqrt(variance)</p>
+<div class="spacer"></div>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;num_dice&quot;: num_dice, &quot;sides&quot;: sides, &quot;rolls&quot;: rolls,</p>
+<p class="content-p">            &quot;mean&quot;: round(mean, 3), &quot;mode&quot;: mode,</p>
+<p class="content-p">            &quot;std_dev&quot;: round(std_dev, 3),</p>
+<p class="content-p">            &quot;distribution&quot;: dict(sorted(results.items())),</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<p class="content-p">    stats = dice_stats(2, 6, 100_000)</p>
+<p class="content-p">    print(f&quot;Mean: {stats[&#x27;mean&#x27;]}, Mode: {stats[&#x27;mode&#x27;]}, Std: {stats[&#x27;std_dev&#x27;]}&quot;)</p>
+<p class="content-p">    # Mean: ~7.0, Mode: 7, Std: ~2.415</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 2: Age calculator — full</p>
+<p class="content-p">Accept multiple birthdates, output next birthday countdown and zodiac sign.</p>
+<div class="spacer"></div>
+<p class="content-p">    import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    ZODIAC = [</p>
+<p class="content-p">        (1, 20, &quot;Aquarius&quot;), (2, 19, &quot;Pisces&quot;), (3, 21, &quot;Aries&quot;),</p>
+<p class="content-p">        (4, 20, &quot;Taurus&quot;), (5, 21, &quot;Gemini&quot;), (6, 21, &quot;Cancer&quot;),</p>
+<p class="content-p">        (7, 23, &quot;Leo&quot;), (8, 23, &quot;Virgo&quot;), (9, 23, &quot;Libra&quot;),</p>
+<p class="content-p">        (10, 23, &quot;Scorpio&quot;), (11, 22, &quot;Sagittarius&quot;), (12, 22, &quot;Capricorn&quot;),</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    def zodiac_sign(month: int, day: int) -&gt; str:</p>
+<p class="content-p">        for m, d, sign in ZODIAC:</p>
+<p class="content-p">            if month == m and day &gt;= d:</p>
+<p class="content-p">                return sign</p>
+<p class="content-p">            if month &lt; m:</p>
+<p class="content-p">                return sign</p>
+<p class="content-p">        return &quot;Capricorn&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    def birthday_info(birthdate_str: str) -&gt; dict:</p>
+<p class="content-p">        birth = datetime.date.fromisoformat(birthdate_str)</p>
+<p class="content-p">        today = datetime.date.today()</p>
+<p class="content-p">        age = today.year - birth.year - ((today.month, today.day) &lt; (birth.month, birth.day))</p>
+<p class="content-p">        next_bd = datetime.date(today.year, birth.month, birth.day)</p>
+<p class="content-p">        if next_bd &lt; today:</p>
+<p class="content-p">            next_bd = next_bd.replace(year=today.year + 1)</p>
+<p class="content-p">        days_until = (next_bd - today).days</p>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;age&quot;: age,</p>
+<p class="content-p">            &quot;zodiac&quot;: zodiac_sign(birth.month, birth.day),</p>
+<p class="content-p">            &quot;next_birthday&quot;: str(next_bd),</p>
+<p class="content-p">            &quot;days_until_birthday&quot;: days_until,</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<p class="content-p">    info = birthday_info(&quot;1992-08-15&quot;)</p>
+<p class="content-p">    print(info)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 3: JSON config manager</p>
+<p class="content-p">Implement a ConfigManager class that reads/writes JSON settings,</p>
+<p class="content-p">supports nested keys (dot notation), defaults, and reset.</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<p class="content-p">    import os</p>
+<div class="spacer"></div>
+<p class="content-p">    class ConfigManager:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Manage application settings stored in a JSON file.</p>
+<p class="content-p">        Supports dot-notation keys: &#x27;editor.font_size&#x27;.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        def __init__(self, filepath: str, defaults: dict = None) -&gt; None:</p>
+<p class="content-p">            self._filepath = filepath</p>
+<p class="content-p">            self._defaults = defaults or {}</p>
+<p class="content-p">            self._config = self._defaults.copy()</p>
+<p class="content-p">            if os.path.exists(filepath):</p>
+<p class="content-p">                self._load()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load(self) -&gt; None:</p>
+<p class="content-p">            with open(self._filepath, &quot;r&quot;) as f:</p>
+<p class="content-p">                self._config.update(json.load(f))</p>
+<div class="spacer"></div>
+<p class="content-p">        def save(self) -&gt; None:</p>
+<p class="content-p">            with open(self._filepath, &quot;w&quot;) as f:</p>
+<p class="content-p">                json.dump(self._config, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">        def get(self, key: str, default=None):</p>
+<p class="content-p">            &quot;&quot;&quot;Get value by dot-notation key: &#x27;section.key&#x27;.&quot;&quot;&quot;</p>
+<p class="content-p">            parts = key.split(&quot;.&quot;)</p>
+<p class="content-p">            obj = self._config</p>
+<p class="content-p">            for part in parts:</p>
+<p class="content-p">                if not isinstance(obj, dict) or part not in obj:</p>
+<p class="content-p">                    return default</p>
+<p class="content-p">                obj = obj[part]</p>
+<p class="content-p">            return obj</p>
+<div class="spacer"></div>
+<p class="content-p">        def set(self, key: str, value) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Set value by dot-notation key.&quot;&quot;&quot;</p>
+<p class="content-p">            parts = key.split(&quot;.&quot;)</p>
+<p class="content-p">            obj = self._config</p>
+<p class="content-p">            for part in parts[:-1]:</p>
+<p class="content-p">                obj = obj.setdefault(part, {})</p>
+<p class="content-p">            obj[parts[-1]] = value</p>
+<div class="spacer"></div>
+<p class="content-p">        def reset(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Reset to defaults.&quot;&quot;&quot;</p>
+<p class="content-p">            self._config = self._defaults.copy()</p>
+<div class="spacer"></div>
+<p class="content-p">    cfg = ConfigManager(&quot;app_config.json&quot;, defaults={</p>
+<p class="content-p">        &quot;editor&quot;: {&quot;font_size&quot;: 12, &quot;theme&quot;: &quot;light&quot;},</p>
+<p class="content-p">        &quot;autosave&quot;: True,</p>
+<p class="content-p">    })</p>
+<p class="content-p">    cfg.set(&quot;editor.font_size&quot;, 16)</p>
+<p class="content-p">    cfg.set(&quot;editor.theme&quot;, &quot;dark&quot;)</p>
+<p class="content-p">    print(cfg.get(&quot;editor.font_size&quot;))   # 16</p>
+<p class="content-p">    print(cfg.get(&quot;autosave&quot;))           # True</p>
+<p class="content-p">    cfg.save()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 4: Collections.Counter — word analysis</p>
+<p class="content-p">Read a text, find: top 10 words, unique word count, hapax legomena</p>
+<p class="content-p">(words that appear exactly once), and word length distribution.</p>
+<div class="spacer"></div>
+<p class="content-p">    from collections import Counter</p>
+<p class="content-p">    import re</p>
+<div class="spacer"></div>
+<p class="content-p">    def text_analysis(text: str) -&gt; dict:</p>
+<p class="content-p">        words = re.findall(r&#x27;\b[a-z]+\b&#x27;, text.lower())</p>
+<p class="content-p">        c = Counter(words)</p>
+<p class="content-p">        return {</p>
+<p class="content-p">            &quot;total_words&quot;: len(words),</p>
+<p class="content-p">            &quot;unique_words&quot;: len(c),</p>
+<p class="content-p">            &quot;top_10&quot;: c.most_common(10),</p>
+<p class="content-p">            &quot;hapax_legomena&quot;: [w for w, n in c.items() if n == 1],</p>
+<p class="content-p">            &quot;avg_word_length&quot;: sum(len(w) for w in words) / len(words) if words else 0,</p>
+<p class="content-p">            &quot;length_distribution&quot;: dict(Counter(len(w) for w in words)),</p>
+<p class="content-p">        }</p>
+<div class="spacer"></div>
+<p class="content-p">    sample = &quot;the quick brown fox jumps over the lazy dog the fox&quot;</p>
+<p class="content-p">    result = text_analysis(sample)</p>
+<p class="content-p">    for k, v in result.items():</p>
+<p class="content-p">        print(f&quot;{k}: {v}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 5: os — directory cleanup utility</p>
+<p class="content-p">Find all empty directories and files older than N days. Report them</p>
+<p class="content-p">(don&#x27;t delete — just report for safety).</p>
+<div class="spacer"></div>
+<p class="content-p">    import os</p>
+<p class="content-p">    import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    def find_old_files(directory: str, days: int = 30) -&gt; list[dict]:</p>
+<p class="content-p">        &quot;&quot;&quot;Find files not modified in the last N days.&quot;&quot;&quot;</p>
+<p class="content-p">        cutoff = datetime.datetime.now() - datetime.timedelta(days=days)</p>
+<p class="content-p">        old_files = []</p>
+<p class="content-p">        for root, dirs, files in os.walk(directory):</p>
+<p class="content-p">            dirs[:] = [d for d in dirs if not d.startswith(&#x27;.&#x27;)]</p>
+<p class="content-p">            for fname in files:</p>
+<p class="content-p">                fpath = os.path.join(root, fname)</p>
+<p class="content-p">                try:</p>
+<p class="content-p">                    mtime = datetime.datetime.fromtimestamp(os.path.getmtime(fpath))</p>
+<p class="content-p">                    if mtime &lt; cutoff:</p>
+<p class="content-p">                        size = os.path.getsize(fpath)</p>
+<p class="content-p">                        old_files.append({</p>
+<p class="content-p">                            &quot;path&quot;: fpath,</p>
+<p class="content-p">                            &quot;size_kb&quot;: round(size / 1024, 2),</p>
+<p class="content-p">                            &quot;last_modified&quot;: mtime.strftime(&quot;%Y-%m-%d&quot;),</p>
+<p class="content-p">                        })</p>
+<p class="content-p">                except OSError:</p>
+<p class="content-p">                    pass</p>
+<p class="content-p">        return sorted(old_files, key=lambda x: x[&quot;last_modified&quot;])</p>
+<div class="spacer"></div>
+<p class="content-p">    # old = find_old_files(&quot;.&quot;, days=7)</p>
+<p class="content-p">    # for f in old[:5]:</p>
+<p class="content-p">    #     print(f)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 6: random — card game &quot;War&quot;</p>
+<p class="content-p">Simulate the card game War between two players using a full shuffled deck.</p>
+<p class="content-p">Play until one player runs out of cards.</p>
+<div class="spacer"></div>
+<p class="content-p">    import random</p>
+<p class="content-p">    from collections import deque</p>
+<div class="spacer"></div>
+<p class="content-p">    RANKS = list(range(2, 15))   # 2-14, where 14=Ace</p>
+<p class="content-p">    SUITS = [&#x27;C&#x27;, &#x27;D&#x27;, &#x27;H&#x27;, &#x27;S&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">    def create_deck():</p>
+<p class="content-p">        return [(r, s) for s in SUITS for r in RANKS]</p>
+<div class="spacer"></div>
+<p class="content-p">    def deal(deck):</p>
+<p class="content-p">        mid = len(deck) // 2</p>
+<p class="content-p">        return deque(deck[:mid]), deque(deck[mid:])</p>
+<div class="spacer"></div>
+<p class="content-p">    def war_game(max_rounds=1000):</p>
+<p class="content-p">        deck = create_deck()</p>
+<p class="content-p">        random.shuffle(deck)</p>
+<p class="content-p">        p1, p2 = deal(deck)</p>
+<p class="content-p">        rounds = 0</p>
+<p class="content-p">        while p1 and p2 and rounds &lt; max_rounds:</p>
+<p class="content-p">            rounds += 1</p>
+<p class="content-p">            c1 = p1.popleft()</p>
+<p class="content-p">            c2 = p2.popleft()</p>
+<p class="content-p">            if c1[0] &gt; c2[0]:</p>
+<p class="content-p">                p1.extend([c1, c2])</p>
+<p class="content-p">            elif c2[0] &gt; c1[0]:</p>
+<p class="content-p">                p2.extend([c1, c2])</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                # War — each player plays one more card face down</p>
+<p class="content-p">                if p1 and p2:</p>
+<p class="content-p">                    p1.extend([c1, p1.popleft(), c2, p2.popleft()])</p>
+<p class="content-p">        if len(p1) &gt; len(p2):</p>
+<p class="content-p">            return f&quot;Player 1 wins in {rounds} rounds! Cards: {len(p1)} vs {len(p2)}&quot;</p>
+<p class="content-p">        elif len(p2) &gt; len(p1):</p>
+<p class="content-p">            return f&quot;Player 2 wins in {rounds} rounds! Cards: {len(p2)} vs {len(p1)}&quot;</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            return f&quot;Draw after {rounds} rounds!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    random.seed(42)</p>
+<p class="content-p">    print(war_game())</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 7: itertools — schedule generator</p>
+<p class="content-p">Generate all possible weekly meeting schedules given days, times, rooms.</p>
+<div class="spacer"></div>
+<p class="content-p">    import itertools</p>
+<div class="spacer"></div>
+<p class="content-p">    def generate_schedules(days, times, rooms, slots_needed):</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Generate all valid schedules of &#x27;slots_needed&#x27; distinct slots.</p>
+<p class="content-p">        Each slot = (day, time, room).</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        all_slots = list(itertools.product(days, times, rooms))</p>
+<p class="content-p">        return list(itertools.combinations(all_slots, slots_needed))</p>
+<div class="spacer"></div>
+<p class="content-p">    days = [&quot;Mon&quot;, &quot;Wed&quot;, &quot;Fri&quot;]</p>
+<p class="content-p">    times = [&quot;09:00&quot;, &quot;11:00&quot;, &quot;14:00&quot;]</p>
+<p class="content-p">    rooms = [&quot;A101&quot;, &quot;B202&quot;]</p>
+<div class="spacer"></div>
+<p class="content-p">    schedules = generate_schedules(days, times, rooms, 2)</p>
+<p class="content-p">    print(f&quot;Total possible 2-slot schedules: {len(schedules)}&quot;)</p>
+<p class="content-p">    print(&quot;First 3 options:&quot;)</p>
+<p class="content-p">    for s in schedules[:3]:</p>
+<p class="content-p">        for slot in s:</p>
+<p class="content-p">            print(f&quot;  {slot[0]} {slot[1]} in {slot[2]}&quot;)</p>
+<p class="content-p">        print()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 8: Math — prime sieve</p>
+<p class="content-p">Implement the Sieve of Eratosthenes using math module.</p>
+<div class="spacer"></div>
+<p class="content-p">    import math</p>
+<div class="spacer"></div>
+<p class="content-p">    def sieve_of_eratosthenes(limit: int) -&gt; list[int]:</p>
+<p class="content-p">        &quot;&quot;&quot;Return all primes up to limit using the Sieve of Eratosthenes.&quot;&quot;&quot;</p>
+<p class="content-p">        if limit &lt; 2:</p>
+<p class="content-p">            return []</p>
+<p class="content-p">        is_prime = [True] * (limit + 1)</p>
+<p class="content-p">        is_prime[0] = is_prime[1] = False</p>
+<p class="content-p">        for i in range(2, int(math.sqrt(limit)) + 1):</p>
+<p class="content-p">            if is_prime[i]:</p>
+<p class="content-p">                for multiple in range(i * i, limit + 1, i):</p>
+<p class="content-p">                    is_prime[multiple] = False</p>
+<p class="content-p">        return [i for i, p in enumerate(is_prime) if p]</p>
+<div class="spacer"></div>
+<p class="content-p">    primes = sieve_of_eratosthenes(100)</p>
+<p class="content-p">    print(f&quot;Primes up to 100: {primes}&quot;)</p>
+<p class="content-p">    print(f&quot;Count: {len(primes)}&quot;)   # 25</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 9: datetime — calendar events</p>
+<p class="content-p">Build a simple event calendar that stores events, lists today&#x27;s events,</p>
+<p class="content-p">and events in the next 7 days.</p>
+<div class="spacer"></div>
+<p class="content-p">    import datetime</p>
+<p class="content-p">    import json</p>
+<div class="spacer"></div>
+<p class="content-p">    class EventCalendar:</p>
+<p class="content-p">        def __init__(self, filepath: str) -&gt; None:</p>
+<p class="content-p">            self._filepath = filepath</p>
+<p class="content-p">            self._events = self._load()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load(self) -&gt; list:</p>
+<p class="content-p">            try:</p>
+<p class="content-p">                with open(self._filepath) as f:</p>
+<p class="content-p">                    return json.load(f)</p>
+<p class="content-p">            except (FileNotFoundError, json.JSONDecodeError):</p>
+<p class="content-p">                return []</p>
+<div class="spacer"></div>
+<p class="content-p">        def save(self) -&gt; None:</p>
+<p class="content-p">            with open(self._filepath, &quot;w&quot;) as f:</p>
+<p class="content-p">                json.dump(self._events, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">        def add_event(self, title: str, date_str: str, description: str = &quot;&quot;) -&gt; None:</p>
+<p class="content-p">            datetime.date.fromisoformat(date_str)  # validate</p>
+<p class="content-p">            self._events.append({</p>
+<p class="content-p">                &quot;title&quot;: title, &quot;date&quot;: date_str, &quot;description&quot;: description</p>
+<p class="content-p">            })</p>
+<p class="content-p">            self._events.sort(key=lambda e: e[&quot;date&quot;])</p>
+<p class="content-p">            self.save()</p>
+<div class="spacer"></div>
+<p class="content-p">        def events_on(self, date: datetime.date) -&gt; list:</p>
+<p class="content-p">            return [e for e in self._events if e[&quot;date&quot;] == str(date)]</p>
+<div class="spacer"></div>
+<p class="content-p">        def upcoming(self, days: int = 7) -&gt; list:</p>
+<p class="content-p">            today = datetime.date.today()</p>
+<p class="content-p">            end = today + datetime.timedelta(days=days)</p>
+<p class="content-p">            return [e for e in self._events</p>
+<p class="content-p">                    if today &lt;= datetime.date.fromisoformat(e[&quot;date&quot;]) &lt;= end]</p>
+<div class="spacer"></div>
+<p class="content-p">    cal = EventCalendar(&quot;calendar.json&quot;)</p>
+<p class="content-p">    cal.add_event(&quot;Team Meeting&quot;, &quot;2025-01-15&quot;, &quot;Weekly sync&quot;)</p>
+<p class="content-p">    cal.add_event(&quot;Code Review&quot;, &quot;2025-01-17&quot;)</p>
+<p class="content-p">    upcoming = cal.upcoming(30)</p>
+<p class="content-p">    print(f&quot;Upcoming events: {len(upcoming)}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 10: sys — build a simple CLI dispatcher</p>
+<p class="content-p">Build a CLI tool that dispatches to different functions based on argv[1].</p>
+<div class="spacer"></div>
+<p class="content-p">    import sys</p>
+<div class="spacer"></div>
+<p class="content-p">    def cmd_greet(args):</p>
+<p class="content-p">        name = args[0] if args else &quot;World&quot;</p>
+<p class="content-p">        print(f&quot;Hello, {name}!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def cmd_add(args):</p>
+<p class="content-p">        if len(args) &lt; 2:</p>
+<p class="content-p">            print(&quot;Usage: add &lt;num1&gt; &lt;num2&gt;&quot;)</p>
+<p class="content-p">            return</p>
+<p class="content-p">        try:</p>
+<p class="content-p">            print(sum(float(a) for a in args))</p>
+<p class="content-p">        except ValueError:</p>
+<p class="content-p">            print(&quot;Error: arguments must be numbers.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    def cmd_help(args):</p>
+<p class="content-p">        print(&quot;Available commands: greet, add, help&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    COMMANDS = {</p>
+<p class="content-p">        &quot;greet&quot;: cmd_greet,</p>
+<p class="content-p">        &quot;add&quot;: cmd_add,</p>
+<p class="content-p">        &quot;help&quot;: cmd_help,</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">    def main():</p>
+<p class="content-p">        if len(sys.argv) &lt; 2:</p>
+<p class="content-p">            cmd_help([])</p>
+<p class="content-p">            return</p>
+<p class="content-p">        cmd = sys.argv[1]</p>
+<p class="content-p">        args = sys.argv[2:]</p>
+<p class="content-p">        if cmd not in COMMANDS:</p>
+<p class="content-p">            print(f&quot;Unknown command: {cmd!r}. Try &#x27;help&#x27;.&quot;)</p>
+<p class="content-p">            sys.exit(1)</p>
+<p class="content-p">        COMMANDS[cmd](args)</p>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        main()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 11: collections.namedtuple — student records</p>
+<p class="content-p">Use namedtuple for student records; build from a CSV-like string.</p>
+<div class="spacer"></div>
+<p class="content-p">    from collections import namedtuple</p>
+<p class="content-p">    import statistics</p>
+<div class="spacer"></div>
+<p class="content-p">    Student = namedtuple(&quot;Student&quot;, [&quot;id&quot;, &quot;name&quot;, &quot;math&quot;, &quot;science&quot;, &quot;english&quot;])</p>
+<div class="spacer"></div>
+<p class="content-p">    def parse_students(csv_text: str) -&gt; list:</p>
+<p class="content-p">        students = []</p>
+<p class="content-p">        for line in csv_text.strip().split(&quot;\n&quot;)[1:]:   # skip header</p>
+<p class="content-p">            parts = line.split(&quot;,&quot;)</p>
+<p class="content-p">            students.append(Student(</p>
+<p class="content-p">                id=parts[0].strip(),</p>
+<p class="content-p">                name=parts[1].strip(),</p>
+<p class="content-p">                math=int(parts[2]),</p>
+<p class="content-p">                science=int(parts[3]),</p>
+<p class="content-p">                english=int(parts[4]),</p>
+<p class="content-p">            ))</p>
+<p class="content-p">        return students</p>
+<div class="spacer"></div>
+<p class="content-p">    def average(student: Student) -&gt; float:</p>
+<p class="content-p">        return (student.math + student.science + student.english) / 3</p>
+<div class="spacer"></div>
+<p class="content-p">    csv_data = &quot;&quot;&quot;ID,Name,Math,Science,English</p>
+<p class="content-p">    S01,Alice,95,88,92</p>
+<p class="content-p">    S02,Bob,72,80,68</p>
+<p class="content-p">    S03,Carol,88,91,87&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">    students = parse_students(csv_data)</p>
+<p class="content-p">    ranked = sorted(students, key=average, reverse=True)</p>
+<p class="content-p">    for i, s in enumerate(ranked, 1):</p>
+<p class="content-p">        print(f&quot;{i}. {s.name}: avg={average(s):.1f}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 12: itertools.groupby — sales report</p>
+<p class="content-p">Group daily sales by month and compute monthly totals.</p>
+<div class="spacer"></div>
+<p class="content-p">    import itertools</p>
+<p class="content-p">    import datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    sales = [</p>
+<p class="content-p">        (&quot;2024-01-05&quot;, 1200), (&quot;2024-01-12&quot;, 850), (&quot;2024-01-28&quot;, 2100),</p>
+<p class="content-p">        (&quot;2024-02-03&quot;, 990),  (&quot;2024-02-14&quot;, 1500), (&quot;2024-02-22&quot;, 670),</p>
+<p class="content-p">        (&quot;2024-03-01&quot;, 3200), (&quot;2024-03-15&quot;, 1100),</p>
+<p class="content-p">    ]</p>
+<div class="spacer"></div>
+<p class="content-p">    def monthly_totals(sales: list) -&gt; dict:</p>
+<p class="content-p">        &quot;&quot;&quot;Group sales by month, return monthly totals.&quot;&quot;&quot;</p>
+<p class="content-p">        totals = {}</p>
+<p class="content-p">        key_fn = lambda x: x[0][:7]   # &quot;YYYY-MM&quot;</p>
+<p class="content-p">        for month, group in itertools.groupby(sales, key=key_fn):</p>
+<p class="content-p">            total = sum(amount for _, amount in group)</p>
+<p class="content-p">            totals[month] = total</p>
+<p class="content-p">        return totals</p>
+<div class="spacer"></div>
+<p class="content-p">    for month, total in monthly_totals(sales).items():</p>
+<p class="content-p">        print(f&quot;{month}: ${total:,}&quot;)</p>
+<p class="content-p">    # 2024-01: $4,150</p>
+<p class="content-p">    # 2024-02: $3,160</p>
+<p class="content-p">    # 2024-03: $4,300</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 13: random — Monte Carlo Pi estimation</p>
+<p class="content-p">Estimate pi using Monte Carlo simulation.</p>
+<div class="spacer"></div>
+<p class="content-p">    import random</p>
+<p class="content-p">    import math</p>
+<div class="spacer"></div>
+<p class="content-p">    def estimate_pi(n_points: int = 1_000_000) -&gt; float:</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        Estimate pi using Monte Carlo method.</p>
+<p class="content-p">        Throw random points in a unit square [0,1]x[0,1].</p>
+<p class="content-p">        Points inside the quarter-circle satisfy x^2 + y^2 &lt;= 1.</p>
+<p class="content-p">        Ratio = pi/4, so pi ≈ 4 * ratio.</p>
+<p class="content-p">        &quot;&quot;&quot;</p>
+<p class="content-p">        random.seed(42)</p>
+<p class="content-p">        inside = 0</p>
+<p class="content-p">        for _ in range(n_points):</p>
+<p class="content-p">            x = random.random()</p>
+<p class="content-p">            y = random.random()</p>
+<p class="content-p">            if x<strong>2 + y</strong>2 &lt;= 1:</p>
+<p class="content-p">                inside += 1</p>
+<p class="content-p">        pi_estimate = 4 * inside / n_points</p>
+<p class="content-p">        return pi_estimate</p>
+<div class="spacer"></div>
+<p class="content-p">    pi_est = estimate_pi(1_000_000)</p>
+<p class="content-p">    print(f&quot;Estimated pi: {pi_est:.5f}&quot;)</p>
+<p class="content-p">    print(f&quot;Actual pi:    {math.pi:.5f}&quot;)</p>
+<p class="content-p">    print(f&quot;Error:        {abs(pi_est - math.pi):.5f}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 14: json — leaderboard system</p>
+<p class="content-p">Build a persistent leaderboard using JSON.</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<p class="content-p">    import datetime</p>
+<p class="content-p">    import os</p>
+<div class="spacer"></div>
+<p class="content-p">    class Leaderboard:</p>
+<p class="content-p">        &quot;&quot;&quot;Persistent top-N leaderboard backed by JSON file.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, filepath: str, max_entries: int = 10) -&gt; None:</p>
+<p class="content-p">            self._filepath = filepath</p>
+<p class="content-p">            self._max = max_entries</p>
+<p class="content-p">            self._entries = self._load()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load(self) -&gt; list:</p>
+<p class="content-p">            if os.path.exists(self._filepath):</p>
+<p class="content-p">                with open(self._filepath) as f:</p>
+<p class="content-p">                    return json.load(f)</p>
+<p class="content-p">            return []</p>
+<div class="spacer"></div>
+<p class="content-p">        def _save(self) -&gt; None:</p>
+<p class="content-p">            with open(self._filepath, &quot;w&quot;) as f:</p>
+<p class="content-p">                json.dump(self._entries, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">        def add_score(self, name: str, score: int) -&gt; None:</p>
+<p class="content-p">            self._entries.append({</p>
+<p class="content-p">                &quot;name&quot;: name, &quot;score&quot;: score,</p>
+<p class="content-p">                &quot;date&quot;: datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;),</p>
+<p class="content-p">            })</p>
+<p class="content-p">            self._entries.sort(key=lambda e: e[&quot;score&quot;], reverse=True)</p>
+<p class="content-p">            self._entries = self._entries[:self._max]</p>
+<p class="content-p">            self._save()</p>
+<div class="spacer"></div>
+<p class="content-p">        def display(self) -&gt; None:</p>
+<p class="content-p">            print(&quot;=&quot; * 35)</p>
+<p class="content-p">            print(f&quot;{&#x27;LEADERBOARD&#x27;:^35}&quot;)</p>
+<p class="content-p">            print(&quot;=&quot; * 35)</p>
+<p class="content-p">            for i, e in enumerate(self._entries, 1):</p>
+<p class="content-p">                print(f&quot;  {i:2}. {e[&#x27;name&#x27;]:&lt;15} {e[&#x27;score&#x27;]:&gt;6} pts&quot;)</p>
+<p class="content-p">            print(&quot;=&quot; * 35)</p>
+<div class="spacer"></div>
+<p class="content-p">    lb = Leaderboard(&quot;scores.json&quot;, max_entries=5)</p>
+<p class="content-p">    lb.add_score(&quot;Alice&quot;, 9500)</p>
+<p class="content-p">    lb.add_score(&quot;Bob&quot;, 8200)</p>
+<p class="content-p">    lb.add_score(&quot;Carol&quot;, 11000)</p>
+<p class="content-p">    lb.display()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">PROBLEM 15: Complete stdlib integration</p>
+<p class="content-p">Build a &quot;system monitor snapshot&quot; that uses os, datetime, json, sys to</p>
+<p class="content-p">record system info to a timestamped JSON file.</p>
+<div class="spacer"></div>
+<p class="content-p">    import os, sys, json, datetime</p>
+<div class="spacer"></div>
+<p class="content-p">    def take_snapshot(output_dir: str = &quot;.&quot;) -&gt; str:</p>
+<p class="content-p">        &quot;&quot;&quot;Capture a system snapshot and save to timestamped JSON.&quot;&quot;&quot;</p>
+<p class="content-p">        os.makedirs(output_dir, exist_ok=True)</p>
+<p class="content-p">        timestamp = datetime.datetime.now().strftime(&quot;%Y%m%d_%H%M%S&quot;)</p>
+<p class="content-p">        snapshot = {</p>
+<p class="content-p">            &quot;timestamp&quot;: timestamp,</p>
+<p class="content-p">            &quot;platform&quot;: sys.platform,</p>
+<p class="content-p">            &quot;python_version&quot;: sys.version,</p>
+<p class="content-p">            &quot;cwd&quot;: os.getcwd(),</p>
+<p class="content-p">            &quot;environment&quot;: {</p>
+<p class="content-p">                k: v for k, v in os.environ.items()</p>
+<p class="content-p">                if k in (&quot;HOME&quot;, &quot;USER&quot;, &quot;PATH&quot;, &quot;LANG&quot;)</p>
+<p class="content-p">            },</p>
+<p class="content-p">            &quot;argv&quot;: sys.argv,</p>
+<p class="content-p">            &quot;file_count&quot;: sum(</p>
+<p class="content-p">                len(files) for _, _, files in os.walk(&quot;.&quot;)</p>
+<p class="content-p">            ),</p>
+<p class="content-p">        }</p>
+<p class="content-p">        filepath = os.path.join(output_dir, f&quot;snapshot_{timestamp}.json&quot;)</p>
+<p class="content-p">        with open(filepath, &quot;w&quot;) as f:</p>
+<p class="content-p">            json.dump(snapshot, f, indent=2)</p>
+<p class="content-p">        return filepath</p>
+<div class="spacer"></div>
+<p class="content-p">    path = take_snapshot()</p>
+<p class="content-p">    print(f&quot;Snapshot saved: {path}&quot;)</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">PROJECT: Random Quiz Generator</p>
+<p class="content-p">================================</p>
+<div class="spacer"></div>
+<p class="content-p">Build a complete quiz system that:</p>
+<ul class="content-list">
+<li>Loads questions from a JSON file</li>
+<li>Randomizes question order (and option order)</li>
+<li>Tracks score and timing</li>
+<li>Saves results to a results file</li>
+<li>Supports multiple categories and difficulty levels</li>
+</ul>
+<div class="spacer"></div>
+<p class="content-p">STEP 1: Create questions.json</p>
+<div class="spacer"></div>
+<p class="content-p">    {</p>
+<p class="content-p">      &quot;questions&quot;: [</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 1,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Python Basics&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;easy&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;What is the output of: print(type(42))?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;&lt;class &#x27;float&#x27;&gt;&quot;, &quot;&lt;class &#x27;int&#x27;&gt;&quot;, &quot;&lt;class &#x27;str&#x27;&gt;&quot;, &quot;&lt;class &#x27;num&#x27;&gt;&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 1,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;42 is an integer literal, so type(42) is int.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 2,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Python Basics&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;easy&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;Which keyword creates a function in Python?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;func&quot;, &quot;function&quot;, &quot;def&quot;, &quot;lambda&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 2,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;def is the keyword used to define functions in Python.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 3,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Data Structures&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;medium&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;What data structure does Python use for key-value pairs?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;list&quot;, &quot;tuple&quot;, &quot;dict&quot;, &quot;set&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 2,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;Dictionaries (dict) store key-value pairs.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 4,</p>
+<p class="content-p">          &quot;category&quot;: &quot;OOP&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;medium&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;What does &#x27;self&#x27; refer to in a Python class method?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;The class itself&quot;, &quot;The current instance&quot;, &quot;The parent class&quot;, &quot;A static reference&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 1,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;self refers to the current instance of the class.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 5,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Data Structures&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;easy&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;Which of these is immutable in Python?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;list&quot;, &quot;dict&quot;, &quot;tuple&quot;, &quot;set&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 2,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;Tuples are immutable — they cannot be changed after creation.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 6,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Python Basics&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;hard&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;What is the output of: print(0.1 + 0.2 == 0.3)?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;True&quot;, &quot;False&quot;, &quot;Error&quot;, &quot;None&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 1,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;Floating-point arithmetic is imprecise; 0.1+0.2 = 0.30000000000000004.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 7,</p>
+<p class="content-p">          &quot;category&quot;: &quot;OOP&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;hard&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;What does @property decorator do?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [</p>
+<p class="content-p">            &quot;Makes a method a class method&quot;,</p>
+<p class="content-p">            &quot;Makes a method static&quot;,</p>
+<p class="content-p">            &quot;Allows a method to be accessed like an attribute&quot;,</p>
+<p class="content-p">            &quot;Prevents method overriding&quot;</p>
+<p class="content-p">          ],</p>
+<p class="content-p">          &quot;answer&quot;: 2,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;@property turns a method into a read-only attribute accessor.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 8,</p>
+<p class="content-p">          &quot;category&quot;: &quot;File I/O&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;easy&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;Which mode opens a file for writing (overwrites if exists)?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;r&quot;, &quot;a&quot;, &quot;w&quot;, &quot;x&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 2,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;&#x27;w&#x27; mode opens for writing and creates/truncates the file.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 9,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Exceptions&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;medium&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;Which block always runs whether or not an exception occurs?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;except&quot;, &quot;else&quot;, &quot;finally&quot;, &quot;raise&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 2,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;The finally block always executes, ideal for cleanup.&quot;</p>
+<p class="content-p">        },</p>
+<p class="content-p">        {</p>
+<p class="content-p">          &quot;id&quot;: 10,</p>
+<p class="content-p">          &quot;category&quot;: &quot;Python Basics&quot;,</p>
+<p class="content-p">          &quot;difficulty&quot;: &quot;medium&quot;,</p>
+<p class="content-p">          &quot;question&quot;: &quot;What does the &#x27;in&#x27; operator check in a list?&quot;,</p>
+<p class="content-p">          &quot;options&quot;: [&quot;Index&quot;, &quot;Membership&quot;, &quot;Type&quot;, &quot;Length&quot;],</p>
+<p class="content-p">          &quot;answer&quot;: 1,</p>
+<p class="content-p">          &quot;explanation&quot;: &quot;&#x27;in&#x27; checks if a value is a member of a sequence.&quot;</p>
+<p class="content-p">        }</p>
+<p class="content-p">      ]</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">STEP 2: Quiz engine</p>
+<div class="spacer"></div>
+<p class="content-p">    import json</p>
+<p class="content-p">    import random</p>
+<p class="content-p">    import datetime</p>
+<p class="content-p">    import os</p>
+<div class="spacer"></div>
+<p class="content-p">    class Question:</p>
+<p class="content-p">        &quot;&quot;&quot;Represents one quiz question.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, data: dict) -&gt; None:</p>
+<p class="content-p">            self.id = data[&quot;id&quot;]</p>
+<p class="content-p">            self.category = data[&quot;category&quot;]</p>
+<p class="content-p">            self.difficulty = data[&quot;difficulty&quot;]</p>
+<p class="content-p">            self.question = data[&quot;question&quot;]</p>
+<p class="content-p">            self.options = data[&quot;options&quot;]</p>
+<p class="content-p">            self.answer_index = data[&quot;answer&quot;]  # 0-based index in options</p>
+<p class="content-p">            self.explanation = data.get(&quot;explanation&quot;, &quot;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def display(self, number: int, shuffle_options: bool = True) -&gt; list[int]:</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            Display the question and return the shuffled index mapping.</p>
+<p class="content-p">            Returns a list where result[displayed_pos] = original_index.</p>
+<p class="content-p">            &quot;&quot;&quot;</p>
+<p class="content-p">            mapping = list(range(len(self.options)))</p>
+<p class="content-p">            if shuffle_options:</p>
+<p class="content-p">                random.shuffle(mapping)</p>
+<div class="spacer"></div>
+<p class="content-p">            print(f&quot;\nQ{number}. [{self.difficulty.upper()}] {self.question}&quot;)</p>
+<p class="content-p">            for i, orig_idx in enumerate(mapping):</p>
+<p class="content-p">                label = chr(ord(&#x27;A&#x27;) + i)</p>
+<p class="content-p">                print(f&quot;   {label}) {self.options[orig_idx]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            return mapping</p>
+<div class="spacer"></div>
+<p class="content-p">        def check_answer(self, user_letter: str, mapping: list[int]) -&gt; bool:</p>
+<p class="content-p">            &quot;&quot;&quot;Check if the user&#x27;s letter answer is correct.&quot;&quot;&quot;</p>
+<p class="content-p">            idx = ord(user_letter.upper()) - ord(&#x27;A&#x27;)</p>
+<p class="content-p">            if not 0 &lt;= idx &lt; len(mapping):</p>
+<p class="content-p">                return False</p>
+<p class="content-p">            return mapping[idx] == self.answer_index</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    class QuizSession:</p>
+<p class="content-p">        &quot;&quot;&quot;Manages a single quiz session.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        DIFFICULTY_POINTS = {&quot;easy&quot;: 1, &quot;medium&quot;: 2, &quot;hard&quot;: 3}</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, questions: list[Question], name: str) -&gt; None:</p>
+<p class="content-p">            self.questions = questions</p>
+<p class="content-p">            self.name = name</p>
+<p class="content-p">            self.score = 0</p>
+<p class="content-p">            self.max_score = sum(</p>
+<p class="content-p">                self.DIFFICULTY_POINTS.get(q.difficulty, 1) for q in questions</p>
+<p class="content-p">            )</p>
+<p class="content-p">            self.results: list[dict] = []</p>
+<p class="content-p">            self.start_time = datetime.datetime.now()</p>
+<div class="spacer"></div>
+<p class="content-p">        def run(self) -&gt; dict:</p>
+<p class="content-p">            &quot;&quot;&quot;Run the quiz interactively. Return a summary dict.&quot;&quot;&quot;</p>
+<p class="content-p">            print(f&quot;\n{&#x27;=&#x27;*50}&quot;)</p>
+<p class="content-p">            print(f&quot;  QUIZ START — {len(self.questions)} questions&quot;)</p>
+<p class="content-p">            print(f&quot;  Player: {self.name}&quot;)</p>
+<p class="content-p">            print(f&quot;  Time: {self.start_time.strftime(&#x27;%H:%M:%S&#x27;)}&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*50}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            for i, q in enumerate(self.questions, 1):</p>
+<p class="content-p">                mapping = q.display(i)</p>
+<p class="content-p">                points = self.DIFFICULTY_POINTS.get(q.difficulty, 1)</p>
+<div class="spacer"></div>
+<p class="content-p">                # Get valid answer</p>
+<p class="content-p">                while True:</p>
+<p class="content-p">                    valid_letters = [chr(ord(&#x27;A&#x27;) + j) for j in range(len(q.options))]</p>
+<p class="content-p">                    user_input = input(f&quot;\n  Your answer ({&#x27;/&#x27;.join(valid_letters)}): &quot;).strip()</p>
+<p class="content-p">                    if user_input.upper() in valid_letters:</p>
+<p class="content-p">                        break</p>
+<p class="content-p">                    print(f&quot;  Please enter one of: {&#x27;, &#x27;.join(valid_letters)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">                correct = q.check_answer(user_input, mapping)</p>
+<p class="content-p">                if correct:</p>
+<p class="content-p">                    self.score += points</p>
+<p class="content-p">                    print(f&quot;  ✓ Correct! +{points} point(s)&quot;)</p>
+<p class="content-p">                else:</p>
+<p class="content-p">                    correct_letter = chr(</p>
+<p class="content-p">                        ord(&#x27;A&#x27;) + mapping.index(q.answer_index)</p>
+<p class="content-p">                    )</p>
+<p class="content-p">                    print(f&quot;  ✗ Incorrect. Correct answer: {correct_letter}) {q.options[q.answer_index]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">                print(f&quot;  Explanation: {q.explanation}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">                self.results.append({</p>
+<p class="content-p">                    &quot;question_id&quot;: q.id,</p>
+<p class="content-p">                    &quot;question&quot;: q.question,</p>
+<p class="content-p">                    &quot;correct&quot;: correct,</p>
+<p class="content-p">                    &quot;points&quot;: points if correct else 0,</p>
+<p class="content-p">                })</p>
+<div class="spacer"></div>
+<p class="content-p">            return self._summary()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _summary(self) -&gt; dict:</p>
+<p class="content-p">            elapsed = (datetime.datetime.now() - self.start_time).seconds</p>
+<p class="content-p">            pct = (self.score / self.max_score * 100) if self.max_score else 0</p>
+<p class="content-p">            grade = (</p>
+<p class="content-p">                &quot;A&quot; if pct &gt;= 90 else</p>
+<p class="content-p">                &quot;B&quot; if pct &gt;= 80 else</p>
+<p class="content-p">                &quot;C&quot; if pct &gt;= 70 else</p>
+<p class="content-p">                &quot;D&quot; if pct &gt;= 60 else &quot;F&quot;</p>
+<p class="content-p">            )</p>
+<p class="content-p">            return {</p>
+<p class="content-p">                &quot;name&quot;: self.name,</p>
+<p class="content-p">                &quot;date&quot;: self.start_time.isoformat(),</p>
+<p class="content-p">                &quot;score&quot;: self.score,</p>
+<p class="content-p">                &quot;max_score&quot;: self.max_score,</p>
+<p class="content-p">                &quot;percentage&quot;: round(pct, 1),</p>
+<p class="content-p">                &quot;grade&quot;: grade,</p>
+<p class="content-p">                &quot;elapsed_seconds&quot;: elapsed,</p>
+<p class="content-p">                &quot;correct_count&quot;: sum(1 for r in self.results if r[&quot;correct&quot;]),</p>
+<p class="content-p">                &quot;total_questions&quot;: len(self.questions),</p>
+<p class="content-p">                &quot;results&quot;: self.results,</p>
+<p class="content-p">            }</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    class QuizApp:</p>
+<p class="content-p">        &quot;&quot;&quot;Main quiz application.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">        def __init__(self, questions_file: str, results_file: str = &quot;quiz_results.json&quot;) -&gt; None:</p>
+<p class="content-p">            self._questions_file = questions_file</p>
+<p class="content-p">            self._results_file = results_file</p>
+<p class="content-p">            self._all_questions = self._load_questions()</p>
+<div class="spacer"></div>
+<p class="content-p">        def _load_questions(self) -&gt; list[Question]:</p>
+<p class="content-p">            with open(self._questions_file, &quot;r&quot;) as f:</p>
+<p class="content-p">                data = json.load(f)</p>
+<p class="content-p">            return [Question(q) for q in data[&quot;questions&quot;]]</p>
+<div class="spacer"></div>
+<p class="content-p">        def _select_questions(</p>
+<p class="content-p">            self,</p>
+<p class="content-p">            category: str = None,</p>
+<p class="content-p">            difficulty: str = None,</p>
+<p class="content-p">            count: int = None,</p>
+<p class="content-p">        ) -&gt; list[Question]:</p>
+<p class="content-p">            &quot;&quot;&quot;Filter and select questions.&quot;&quot;&quot;</p>
+<p class="content-p">            pool = self._all_questions</p>
+<p class="content-p">            if category:</p>
+<p class="content-p">                pool = [q for q in pool if q.category.lower() == category.lower()]</p>
+<p class="content-p">            if difficulty:</p>
+<p class="content-p">                pool = [q for q in pool if q.difficulty == difficulty]</p>
+<p class="content-p">            random.shuffle(pool)</p>
+<p class="content-p">            if count:</p>
+<p class="content-p">                pool = pool[:count]</p>
+<p class="content-p">            return pool</p>
+<div class="spacer"></div>
+<p class="content-p">        def _save_result(self, summary: dict) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Append result to results JSON file.&quot;&quot;&quot;</p>
+<p class="content-p">            results = []</p>
+<p class="content-p">            if os.path.exists(self._results_file):</p>
+<p class="content-p">                with open(self._results_file) as f:</p>
+<p class="content-p">                    try:</p>
+<p class="content-p">                        results = json.load(f)</p>
+<p class="content-p">                    except json.JSONDecodeError:</p>
+<p class="content-p">                        results = []</p>
+<p class="content-p">            results.append(summary)</p>
+<p class="content-p">            with open(self._results_file, &quot;w&quot;) as f:</p>
+<p class="content-p">                json.dump(results, f, indent=2)</p>
+<div class="spacer"></div>
+<p class="content-p">        def show_leaderboard(self, top_n: int = 5) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Display top scores from saved results.&quot;&quot;&quot;</p>
+<p class="content-p">            if not os.path.exists(self._results_file):</p>
+<p class="content-p">                print(&quot;No results yet.&quot;)</p>
+<p class="content-p">                return</p>
+<p class="content-p">            with open(self._results_file) as f:</p>
+<p class="content-p">                results = json.load(f)</p>
+<p class="content-p">            sorted_results = sorted(results, key=lambda r: r[&quot;percentage&quot;], reverse=True)</p>
+<p class="content-p">            print(f&quot;\n{&#x27;=&#x27;*45}&quot;)</p>
+<p class="content-p">            print(f&quot;  TOP {top_n} LEADERBOARD&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*45}&quot;)</p>
+<p class="content-p">            for i, r in enumerate(sorted_results[:top_n], 1):</p>
+<p class="content-p">                print(</p>
+<p class="content-p">                    f&quot;  {i}. {r[&#x27;name&#x27;]:&lt;15} {r[&#x27;percentage&#x27;]:&gt;5.1f}%  &quot;</p>
+<p class="content-p">                    f&quot;({r[&#x27;score&#x27;]}/{r[&#x27;max_score&#x27;]}) — {r[&#x27;grade&#x27;]}&quot;</p>
+<p class="content-p">                )</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*45}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">        def run(self) -&gt; None:</p>
+<p class="content-p">            &quot;&quot;&quot;Main application loop.&quot;&quot;&quot;</p>
+<p class="content-p">            print(&quot;=&quot; * 50)</p>
+<p class="content-p">            print(&quot;    PYTHON QUIZ GENERATOR&quot;)</p>
+<p class="content-p">            print(&quot;=&quot; * 50)</p>
+<div class="spacer"></div>
+<p class="content-p">            name = input(&quot;Enter your name: &quot;).strip() or &quot;Anonymous&quot;</p>
+<p class="content-p">            count_str = input(&quot;How many questions? (default 5): &quot;).strip()</p>
+<p class="content-p">            count = int(count_str) if count_str.isdigit() else 5</p>
+<div class="spacer"></div>
+<p class="content-p">            questions = self._select_questions(count=count)</p>
+<p class="content-p">            if not questions:</p>
+<p class="content-p">                print(&quot;No questions available.&quot;)</p>
+<p class="content-p">                return</p>
+<div class="spacer"></div>
+<p class="content-p">            session = QuizSession(questions, name)</p>
+<p class="content-p">            summary = session.run()</p>
+<p class="content-p">            self._save_result(summary)</p>
+<div class="spacer"></div>
+<p class="content-p">            # Final results</p>
+<p class="content-p">            print(f&quot;\n{&#x27;=&#x27;*50}&quot;)</p>
+<p class="content-p">            print(f&quot;  QUIZ COMPLETE!&quot;)</p>
+<p class="content-p">            print(f&quot;  Score: {summary[&#x27;score&#x27;]}/{summary[&#x27;max_score&#x27;]} ({summary[&#x27;percentage&#x27;]}%)&quot;)</p>
+<p class="content-p">            print(f&quot;  Grade: {summary[&#x27;grade&#x27;]}&quot;)</p>
+<p class="content-p">            print(f&quot;  Correct: {summary[&#x27;correct_count&#x27;]}/{summary[&#x27;total_questions&#x27;]}&quot;)</p>
+<p class="content-p">            print(f&quot;  Time: {summary[&#x27;elapsed_seconds&#x27;]}s&quot;)</p>
+<p class="content-p">            print(f&quot;{&#x27;=&#x27;*50}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">            self.show_leaderboard()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        # Create questions file if it doesn&#x27;t exist</p>
+<p class="content-p">        if not os.path.exists(&quot;questions.json&quot;):</p>
+<p class="content-p">            print(&quot;Please create questions.json first. See STEP 1 above.&quot;)</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            app = QuizApp(&quot;questions.json&quot;)</p>
+<p class="content-p">            app.run()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">STEP 3: Sample run</p>
+<div class="spacer"></div>
+<p class="content-p">    ================================================</p>
+<p class="content-p">        PYTHON QUIZ GENERATOR</p>
+<p class="content-p">    ================================================</p>
+<p class="content-p">    Enter your name: Alice</p>
+<p class="content-p">    How many questions? (default 5): 3</p>
+<div class="spacer"></div>
+<p class="content-p">    ==================================================</p>
+<p class="content-p">      QUIZ START — 3 questions</p>
+<p class="content-p">      Player: Alice</p>
+<p class="content-p">      Time: 14:32:10</p>
+<p class="content-p">    ==================================================</p>
+<div class="spacer"></div>
+<p class="content-p">    Q1. [EASY] Which keyword creates a function in Python?</p>
+<p class="content-p">       A) def</p>
+<p class="content-p">       B) function</p>
+<p class="content-p">       C) lambda</p>
+<p class="content-p">       D) func</p>
+<div class="spacer"></div>
+<p class="content-p">      Your answer (A/B/C/D): A</p>
+<p class="content-p">      ✓ Correct! +1 point(s)</p>
+<p class="content-p">      Explanation: def is the keyword used to define functions in Python.</p>
+<div class="spacer"></div>
+<p class="content-p">    Q2. [HARD] What is the output of: print(0.1 + 0.2 == 0.3)?</p>
+<p class="content-p">       A) True</p>
+<p class="content-p">       B) Error</p>
+<p class="content-p">       C) None</p>
+<p class="content-p">       D) False</p>
+<div class="spacer"></div>
+<p class="content-p">      Your answer (A/B/C/D): D</p>
+<p class="content-p">      ✓ Correct! +3 point(s)</p>
+<p class="content-p">      Explanation: Floating-point arithmetic is imprecise; 0.1+0.2 = 0.30000000000000004.</p>
+<div class="spacer"></div>
+<p class="content-p">    Q3. [MEDIUM] What does &#x27;self&#x27; refer to in a Python class method?</p>
+<p class="content-p">       A) The parent class</p>
+<p class="content-p">       B) The class itself</p>
+<p class="content-p">       C) The current instance</p>
+<p class="content-p">       D) A static reference</p>
+<div class="spacer"></div>
+<p class="content-p">      Your answer (A/B/C/D): C</p>
+<p class="content-p">      ✓ Correct! +2 point(s)</p>
+<p class="content-p">      Explanation: self refers to the current instance of the class.</p>
+<div class="spacer"></div>
+<p class="content-p">    ==================================================</p>
+<p class="content-p">      QUIZ COMPLETE!</p>
+<p class="content-p">      Score: 6/6 (100.0%)</p>
+<p class="content-p">      Grade: A</p>
+<p class="content-p">      Correct: 3/3</p>
+<p class="content-p">      Time: 45s</p>
+<p class="content-p">    ==================================================</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">Days 1-10 key topics:</p>
+<p class="content-p">  Variables, operators, conditions, loops, functions, lists, tuples,</p>
+<p class="content-p">  dicts, sets, strings, file handling, exceptions, basic OOP (Day 10),</p>
+<p class="content-p">  advanced OOP (Day 11)</p>
+<div class="spacer"></div>
+<p class="content-p">Day 12 additions:</p>
+<p class="content-p">  Modules: import / from...import / as / __name__ == &#x27;__main__&#x27;</p>
+<p class="content-p">  Packages: __init__.py, relative imports</p>
+<p class="content-p">  stdlib: math, random, datetime, os, sys, json</p>
+<p class="content-p">  collections: Counter, defaultdict, deque, namedtuple</p>
+<p class="content-p">  itertools: chain, combinations, permutations, product, islice, groupby</p>
+<div class="spacer"></div>
+<p class="content-p">Key principle: don&#x27;t reinvent wheels. Check the standard library first.</p>
+<p class="content-p">Python&#x27;s stdlib has solutions for most common tasks.</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">MISTAKE 1: Shadowing a module name</p>
+<p class="content-p">  import random</p>
+<p class="content-p">  random = 5     # Now &#x27;random&#x27; refers to the int, not the module!</p>
+<p class="content-p">  random.choice  # AttributeError</p>
+<p class="content-p">  RULE: Never name your variables the same as imported modules.</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 2: from module import * in production code</p>
+<p class="content-p">  from math import *   # pollutes namespace; you don&#x27;t know what you imported</p>
+<p class="content-p">  Use: from math import sqrt, pi, floor   (explicit is better)</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 3: Not protecting script code with __name__ == &#x27;__main__&#x27;</p>
+<p class="content-p">  If your .py file can be both run directly AND imported, always wrap</p>
+<p class="content-p">  script-level execution in:</p>
+<p class="content-p">    if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">        main()</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 4: Mutating data mid-loop when using Counter</p>
+<p class="content-p">  c = Counter(&quot;aabbcc&quot;)</p>
+<p class="content-p">  for k in c:</p>
+<p class="content-p">      if c[k] == 2: del c[k]   # RuntimeError: dictionary changed size</p>
+<p class="content-p">  Fix: iterate over a copy: for k in list(c):</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 5: json.dumps vs json.dump / json.loads vs json.load</p>
+<p class="content-p">  - json.dumps / json.loads work with STRINGS (s = string)</p>
+<p class="content-p">  - json.dump  / json.load  work with FILE OBJECTS (no s)</p>
+<p class="content-p">  Mnemonic: the &#x27;s&#x27; stands for &#x27;string&#x27;</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 6: datetime.date vs datetime.datetime</p>
+<p class="content-p">  datetime.date is just a date (year, month, day)</p>
+<p class="content-p">  datetime.datetime includes time (year, month, day, hour, minute, second)</p>
+<p class="content-p">  datetime.date.today()     -- today&#x27;s date only</p>
+<p class="content-p">  datetime.datetime.now()   -- current date AND time</p>
+<div class="spacer"></div>
+<p class="content-p">MISTAKE 7: os.path.join on Windows</p>
+<p class="content-p">  Never concatenate paths with &quot;/&quot; or &quot;\&quot;. Always use os.path.join()</p>
+<p class="content-p">  or pathlib.Path() — they handle OS differences automatically.</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <ol class="content-list numbered">
+<li>Python Docs — Standard Library: https://docs.python.org/3/library/</li>
+<li>Python Docs — collections: https://docs.python.org/3/library/collections.html</li>
+<li>Python Docs — itertools: https://docs.python.org/3/library/itertools.html</li>
+<li>Python Docs — datetime: https://docs.python.org/3/library/datetime.html</li>
+<li>Real Python — Python&#x27;s Counter: https://realpython.com/python-counter/</li>
+<li>Real Python — Working with JSON: https://realpython.com/python-json/</li>
+<li>Python Module of the Week: https://pymotw.com/3/</li>
+</ol>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">After Day 12 you can:</p>
+<ul class="content-list">
+<li>Organise code into reusable modules and packages</li>
+<li>Use at least 8 stdlib modules confidently</li>
+<li>Parse and generate JSON data</li>
+<li>Use Counter for frequency analysis, defaultdict for grouping</li>
+<li>Use deque for efficient queue/stack operations</li>
+<li>Apply itertools for combinatorial and streaming operations</li>
+<li>Build the Random Quiz Generator with persistent results</li>
+</ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day11.html" class="nav-btn prev-btn">&#8592; Day 11</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day13.html" class="nav-btn next-btn">Day 13 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

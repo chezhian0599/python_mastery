@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7: Strings Deep Dive | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #7C3AED;
+    --week-dark: #6D28D9;
+    --week-light: #EDE9FE;
+    --week-bg: #F5F3FF;
+    --week-border: #C4B5FD;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html" class="active"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#EDE9FE;color:#6D28D9">Week 2: Data Structures & OOP</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:47%;background:#7C3AED"></div></div>
+        <span class="progress-label">7/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#6D28D9,#7C3AED)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 7</div>
+        <h1 class="day-title">Strings Deep Dive</h1>
+        <p class="day-week">Week 2: Data Structures & OOP</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<p class="content-p">By the end of Day 7 you will be able to:</p>
+<p class="content-p">  1. Use all major string methods: upper, lower, strip, split, join, replace,</p>
+<p class="content-p">     find, startswith, endswith, count, format.</p>
+<p class="content-p">  2. Slice strings with [start:stop:step] syntax.</p>
+<p class="content-p">  3. Work with multiline strings and raw strings.</p>
+<p class="content-p">  4. Format strings using %, .format(), and f-strings.</p>
+<p class="content-p">  5. Explain and work with string immutability.</p>
+<p class="content-p">  6. Write programs that analyze and transform text.</p>
+<p class="content-p">  7. Build a complete Text Analyzer application.</p>
+<p class="content-p">  8. Review and consolidate everything covered in Days 1–6.</p>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== PART 1: STRING FUNDAMENTALS ===</p>
+<div class="spacer"></div>
+<p class="content-p">Strings are IMMUTABLE sequences of Unicode characters. Every &quot;modification&quot;</p>
+<p class="content-p">creates a new string — the original is never changed.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.1 String Creation and Immutability</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Single, double, or triple quotes</p>
+<p class="content-p">s1 = &#x27;Hello&#x27;</p>
+<p class="content-p">s2 = &quot;World&quot;</p>
+<p class="content-p">s3 = &#x27;&#x27;&#x27;This is a</p>
+<p class="content-p">multiline string.&#x27;&#x27;&#x27;</p>
+<p class="content-p">s4 = &quot;&quot;&quot;Also multiline,</p>
+<p class="content-p">often used for docstrings.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Immutability — this FAILS:</p>
+<p class="content-p">name = &quot;Alice&quot;</p>
+<p class="content-p"># name[0] = &quot;a&quot;   ← TypeError: &#x27;str&#x27; object does not support item assignment</p>
+<div class="spacer"></div>
+<p class="content-p"># To &quot;change&quot; a string, you create a new one:</p>
+<p class="content-p">name = name.lower()   # creates new string &quot;alice&quot;, rebinds name to it</p>
+<p class="content-p">print(name)   # alice</p>
+<div class="spacer"></div>
+<p class="content-p"># Strings are sequences — they support indexing and slicing</p>
+<p class="content-p">text = &quot;Python&quot;</p>
+<p class="content-p">print(text[0])    # P</p>
+<p class="content-p">print(text[-1])   # n</p>
+<p class="content-p">print(len(text))  # 6</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.2 String Slicing</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">text = &quot;Hello, World!&quot;</p>
+<p class="content-p">#       0123456789...</p>
+<div class="spacer"></div>
+<p class="content-p"># Basic: text[start:stop]  — stop is EXCLUDED</p>
+<p class="content-p">print(text[0:5])    # Hello</p>
+<p class="content-p">print(text[7:12])   # World</p>
+<p class="content-p">print(text[:5])     # Hello   (start defaults to 0)</p>
+<p class="content-p">print(text[7:])     # World!  (stop defaults to end)</p>
+<p class="content-p">print(text[:])      # Hello, World!  (full copy)</p>
+<div class="spacer"></div>
+<p class="content-p"># Step: text[start:stop:step]</p>
+<p class="content-p">print(text[::2])    # Hlo ol!  (every 2nd character)</p>
+<p class="content-p">print(text[::-1])   # !dlroW ,olleH  (reverse the string!)</p>
+<div class="spacer"></div>
+<p class="content-p"># Negative indices count from the end</p>
+<p class="content-p">print(text[-6:-1])  # World</p>
+<div class="spacer"></div>
+<p class="content-p"># Practical examples</p>
+<p class="content-p">filename = &quot;report_2024.csv&quot;</p>
+<p class="content-p">print(filename[-3:])           # csv  (extension)</p>
+<p class="content-p">print(filename[:-4])           # report_2024  (without extension)</p>
+<div class="spacer"></div>
+<p class="content-p">email = &quot;alice@example.com&quot;</p>
+<p class="content-p">print(email[:email.index(&quot;@&quot;)])    # alice  (username)</p>
+<p class="content-p">print(email[email.index(&quot;@&quot;)+1:])  # example.com  (domain)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.3 String Case Methods</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">text = &quot;hello WORLD&quot;</p>
+<p class="content-p">print(text.upper())       # HELLO WORLD</p>
+<p class="content-p">print(text.lower())       # hello world</p>
+<p class="content-p">print(text.title())       # Hello World   (capitalizes each word)</p>
+<p class="content-p">print(text.capitalize())  # Hello world   (only first char)</p>
+<p class="content-p">print(text.swapcase())    # HELLO world</p>
+<div class="spacer"></div>
+<p class="content-p"># Case-insensitive comparison (best practice)</p>
+<p class="content-p">user_input = &quot;Yes&quot;</p>
+<p class="content-p">if user_input.lower() == &quot;yes&quot;:</p>
+<p class="content-p">    print(&quot;User agreed&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.4 Stripping Whitespace</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">messy = &quot;   hello world   &quot;</p>
+<p class="content-p">print(messy.strip())     # &quot;hello world&quot;   (both ends)</p>
+<p class="content-p">print(messy.lstrip())    # &quot;hello world   &quot; (left only)</p>
+<p class="content-p">print(messy.rstrip())    # &quot;   hello world&quot; (right only)</p>
+<div class="spacer"></div>
+<p class="content-p"># Strip specific characters</p>
+<p class="content-p">path = &quot;###/home/user/###&quot;</p>
+<p class="content-p">print(path.strip(&quot;#&quot;))   # /home/user/</p>
+<div class="spacer"></div>
+<p class="content-p"># Practical use — always strip user input</p>
+<p class="content-p">user_input = input(&quot;Name: &quot;).strip()   # prevents &quot;  Alice  &quot; type issues</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.5 Searching in Strings</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">text = &quot;Python is awesome. Python is fun.&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># .find() — returns INDEX of first occurrence, or -1 if not found</p>
+<p class="content-p">print(text.find(&quot;Python&quot;))   # 0</p>
+<p class="content-p">print(text.find(&quot;Java&quot;))     # -1</p>
+<p class="content-p">print(text.find(&quot;Python&quot;, 1))  # 19  (search starting at index 1)</p>
+<div class="spacer"></div>
+<p class="content-p"># .index() — same as find but raises ValueError if not found</p>
+<p class="content-p"># Use .find() when the result might be missing</p>
+<div class="spacer"></div>
+<p class="content-p"># .count() — how many times does a substring appear?</p>
+<p class="content-p">print(text.count(&quot;Python&quot;))   # 2</p>
+<p class="content-p">print(text.count(&quot;is&quot;))       # 2</p>
+<div class="spacer"></div>
+<p class="content-p"># .startswith() / .endswith()</p>
+<p class="content-p">filename = &quot;report.pdf&quot;</p>
+<p class="content-p">print(filename.endswith(&quot;.pdf&quot;))     # True</p>
+<p class="content-p">print(filename.startswith(&quot;rep&quot;))    # True</p>
+<div class="spacer"></div>
+<p class="content-p"># Can check multiple options with a tuple</p>
+<p class="content-p">print(filename.endswith((&quot;.pdf&quot;, &quot;.docx&quot;, &quot;.xlsx&quot;)))   # True</p>
+<div class="spacer"></div>
+<p class="content-p"># in operator — simplest membership test</p>
+<p class="content-p">print(&quot;awesome&quot; in text)    # True</p>
+<p class="content-p">print(&quot;boring&quot; in text)     # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.6 Modifying Strings (Creating New Ones)</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">text = &quot;Hello, World!&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># .replace(old, new, count=optional)</p>
+<p class="content-p">print(text.replace(&quot;World&quot;, &quot;Python&quot;))   # Hello, Python!</p>
+<p class="content-p">print(text.replace(&quot;l&quot;, &quot;L&quot;, 1))         # HeLlo, World!  (only first)</p>
+<div class="spacer"></div>
+<p class="content-p"># Chaining replacements</p>
+<p class="content-p">cleaned = &quot;  Hello,  World!  &quot;.strip().replace(&quot;  &quot;, &quot; &quot;)</p>
+<p class="content-p">print(cleaned)   # Hello, World!</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.7 Splitting and Joining</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># .split(separator, maxsplit=optional) — returns a list</p>
+<p class="content-p">sentence = &quot;one two three four&quot;</p>
+<p class="content-p">words = sentence.split()            # splits on ANY whitespace</p>
+<p class="content-p">print(words)   # [&#x27;one&#x27;, &#x27;two&#x27;, &#x27;three&#x27;, &#x27;four&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p">csv_line = &quot;Alice,30,New York&quot;</p>
+<p class="content-p">parts = csv_line.split(&quot;,&quot;)</p>
+<p class="content-p">print(parts)   # [&#x27;Alice&#x27;, &#x27;30&#x27;, &#x27;New York&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p"># maxsplit limits the number of splits</p>
+<p class="content-p">print(csv_line.split(&quot;,&quot;, 1))   # [&#x27;Alice&#x27;, &#x27;30,New York&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p"># .splitlines() — splits on newline characters</p>
+<p class="content-p">text = &quot;line1\nline2\nline3&quot;</p>
+<p class="content-p">print(text.splitlines())   # [&#x27;line1&#x27;, &#x27;line2&#x27;, &#x27;line3&#x27;]</p>
+<div class="spacer"></div>
+<p class="content-p"># &quot;separator&quot;.join(iterable) — the OPPOSITE of split</p>
+<p class="content-p">words = [&quot;one&quot;, &quot;two&quot;, &quot;three&quot;]</p>
+<p class="content-p">print(&quot; &quot;.join(words))      # one two three</p>
+<p class="content-p">print(&quot;, &quot;.join(words))     # one, two, three</p>
+<p class="content-p">print(&quot;-&quot;.join(words))      # one-two-three</p>
+<p class="content-p">print(&quot;&quot;.join(words))       # onetwothree  (concatenate with no sep)</p>
+<div class="spacer"></div>
+<p class="content-p"># Common pattern: join after transformation</p>
+<p class="content-p">words = [&quot;hello&quot;, &quot;world&quot;]</p>
+<p class="content-p">print(&quot; &quot;.join(w.capitalize() for w in words))   # Hello World</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.8 Raw Strings and Escape Characters</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p"># Normal string — backslash is escape character</p>
+<p class="content-p">print(&quot;Line1\nLine2&quot;)    # prints on two lines</p>
+<p class="content-p">print(&quot;Tab\there&quot;)       # prints with tab</p>
+<p class="content-p">print(&quot;Say \&quot;hello\&quot;&quot;)   # Say &quot;hello&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Raw string (r&quot;...&quot;) — backslashes are literal</p>
+<p class="content-p">path = r&quot;C:\Users\Alice\Documents&quot;</p>
+<p class="content-p">print(path)   # C:\Users\Alice\Documents (no tab or newline)</p>
+<div class="spacer"></div>
+<p class="content-p"># Without raw string:</p>
+<p class="content-p"># path = &quot;C:\Users\Alice\Documents&quot;  ← \U and \A might cause issues</p>
+<div class="spacer"></div>
+<p class="content-p"># Raw strings are also useful for regex patterns</p>
+<p class="content-p">import re</p>
+<p class="content-p">pattern = r&quot;\d{3}-\d{4}&quot;   # matches phone numbers like 555-1234</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.9 String Formatting</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">name = &quot;Alice&quot;</p>
+<p class="content-p">age = 30</p>
+<p class="content-p">score = 95.678</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 1: % formatting (old style)</p>
+<p class="content-p">print(&quot;Hello, %s! You are %d years old.&quot; % (name, age))</p>
+<p class="content-p">print(&quot;Score: %.2f&quot; % score)   # Score: 95.68</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 2: .format() (more flexible)</p>
+<p class="content-p">print(&quot;Hello, {}! You are {} years old.&quot;.format(name, age))</p>
+<p class="content-p">print(&quot;Hello, {name}! Age: {age}&quot;.format(name=name, age=age))</p>
+<p class="content-p">print(&quot;Score: {:.2f}&quot;.format(score))</p>
+<p class="content-p">print(&quot;{0}, {1}, {0}&quot;.format(&quot;a&quot;, &quot;b&quot;))   # a, b, a</p>
+<div class="spacer"></div>
+<p class="content-p"># Method 3: f-strings (Python 3.6+) — RECOMMENDED</p>
+<p class="content-p">print(f&quot;Hello, {name}! You are {age} years old.&quot;)</p>
+<p class="content-p">print(f&quot;Score: {score:.2f}&quot;)</p>
+<p class="content-p">print(f&quot;2 + 2 = {2 + 2}&quot;)</p>
+<p class="content-p">print(f&quot;Name in upper: {name.upper()}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># f-string formatting options</p>
+<p class="content-p">price = 1234567.89</p>
+<p class="content-p">print(f&quot;Price: ${price:,.2f}&quot;)      # Price: $1,234,567.89</p>
+<p class="content-p">print(f&quot;{&#x27;left&#x27;:&lt;10}|{&#x27;right&#x27;:&gt;10}&quot;)  # left      |     right</p>
+<p class="content-p">pi = 3.14159</p>
+<p class="content-p">print(f&quot;Pi = {pi:.3f}&quot;)             # Pi = 3.142</p>
+<div class="spacer"></div>
+<p class="content-p"># Multiline f-strings</p>
+<p class="content-p">report = (</p>
+<p class="content-p">    f&quot;Student: {name}\n&quot;</p>
+<p class="content-p">    f&quot;Age:     {age}\n&quot;</p>
+<p class="content-p">    f&quot;Score:   {score:.1f}\n&quot;</p>
+<p class="content-p">)</p>
+<p class="content-p">print(report)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">1.10 Useful String Methods — Summary</p>
+<p class="content-p">----------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">s = &quot;  Hello, World!  &quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># Identity/testing</p>
+<p class="content-p">s.isalpha()       # True if all alphabetic characters</p>
+<p class="content-p">s.isdigit()       # True if all digits</p>
+<p class="content-p">s.isalnum()       # True if all alphanumeric</p>
+<p class="content-p">s.isspace()       # True if all whitespace</p>
+<p class="content-p">s.islower()       # True if all lowercase</p>
+<p class="content-p">s.isupper()       # True if all uppercase</p>
+<div class="spacer"></div>
+<p class="content-p"># Examples</p>
+<p class="content-p">print(&quot;abc&quot;.isalpha())    # True</p>
+<p class="content-p">print(&quot;123&quot;.isdigit())    # True</p>
+<p class="content-p">print(&quot;abc123&quot;.isalnum()) # True</p>
+<p class="content-p">print(&quot;  &quot;.isspace())     # True</p>
+<div class="spacer"></div>
+<p class="content-p"># center, ljust, rjust for padding</p>
+<p class="content-p">print(&quot;hello&quot;.center(11))          # &quot;   hello   &quot;</p>
+<p class="content-p">print(&quot;hello&quot;.ljust(10, &quot;-&quot;))      # &quot;hello-----&quot;</p>
+<p class="content-p">print(&quot;hello&quot;.rjust(10, &quot;0&quot;))      # &quot;00000hello&quot;</p>
+<div class="spacer"></div>
+<p class="content-p"># zfill — pad with zeros (useful for numeric strings)</p>
+<p class="content-p">print(&quot;42&quot;.zfill(5))   # &quot;00042&quot;</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Reverse a String</p>
+<p class="content-p">Using slicing only.</p>
+<div class="spacer"></div>
+<p class="content-p">def reverse_string(s):</p>
+<p class="content-p">    return s[::-1]</p>
+<div class="spacer"></div>
+<p class="content-p">print(reverse_string(&quot;Python&quot;))   # nohtyP</p>
+<p class="content-p">print(reverse_string(&quot;Hello&quot;))    # olleH</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 2 — Count Vowels</p>
+<p class="content-p">Count the number of vowels in a string (case-insensitive).</p>
+<div class="spacer"></div>
+<p class="content-p">def count_vowels(s):</p>
+<p class="content-p">    return sum(1 for ch in s.lower() if ch in &quot;aeiou&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(count_vowels(&quot;Hello World&quot;))   # 3</p>
+<p class="content-p">print(count_vowels(&quot;Python&quot;))        # 1</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 3 — Check Palindrome</p>
+<p class="content-p">A palindrome reads the same forwards and backwards.</p>
+<div class="spacer"></div>
+<p class="content-p">def is_palindrome(s):</p>
+<p class="content-p">    # Remove non-alphanumeric, lowercase</p>
+<p class="content-p">    cleaned = &#x27;&#x27;.join(ch.lower() for ch in s if ch.isalnum())</p>
+<p class="content-p">    return cleaned == cleaned[::-1]</p>
+<div class="spacer"></div>
+<p class="content-p">print(is_palindrome(&quot;racecar&quot;))          # True</p>
+<p class="content-p">print(is_palindrome(&quot;A man a plan a canal Panama&quot;))  # True</p>
+<p class="content-p">print(is_palindrome(&quot;hello&quot;))            # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 4 — Title Case Converter</p>
+<p class="content-p">Capitalize first letter of each word, lowercase the rest.</p>
+<div class="spacer"></div>
+<p class="content-p">sentence = &quot;the quick brown fox JUMPS over the lazy dog&quot;</p>
+<p class="content-p">print(sentence.title())   # The Quick Brown Fox Jumps Over The Lazy Dog</p>
+<div class="spacer"></div>
+<p class="content-p"># Custom version (more control)</p>
+<p class="content-p">def title_case(sentence):</p>
+<p class="content-p">    return &#x27; &#x27;.join(word.capitalize() for word in sentence.split())</p>
+<div class="spacer"></div>
+<p class="content-p">print(title_case(&quot;the QUICK brown fox&quot;))   # The Quick Brown Fox</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 5 — Caesar Cipher</p>
+<p class="content-p">Shift each letter by n positions in the alphabet.</p>
+<div class="spacer"></div>
+<p class="content-p">def caesar_cipher(text, shift):</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for ch in text:</p>
+<p class="content-p">        if ch.isalpha():</p>
+<p class="content-p">            base = ord(&#x27;A&#x27;) if ch.isupper() else ord(&#x27;a&#x27;)</p>
+<p class="content-p">            shifted = (ord(ch) - base + shift) % 26 + base</p>
+<p class="content-p">            result.append(chr(shifted))</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            result.append(ch)</p>
+<p class="content-p">    return &#x27;&#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">print(caesar_cipher(&quot;Hello, World!&quot;, 3))   # Khoor, Zruog!</p>
+<p class="content-p">print(caesar_cipher(&quot;Khoor, Zruog!&quot;, -3))  # Hello, World!</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 6 — Word Reversal</p>
+<p class="content-p">Reverse the ORDER of words in a sentence.</p>
+<div class="spacer"></div>
+<p class="content-p">def reverse_words(sentence):</p>
+<p class="content-p">    return &#x27; &#x27;.join(sentence.split()[::-1])</p>
+<div class="spacer"></div>
+<p class="content-p">print(reverse_words(&quot;Hello World Python&quot;))   # Python World Hello</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 7 — Remove Extra Spaces</p>
+<p class="content-p">Collapse multiple spaces into one.</p>
+<div class="spacer"></div>
+<p class="content-p">def normalize_spaces(text):</p>
+<p class="content-p">    return &#x27; &#x27;.join(text.split())</p>
+<div class="spacer"></div>
+<p class="content-p">print(normalize_spaces(&quot;Hello   World   Python&quot;))   # Hello World Python</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 8 — Frequency of Each Word</p>
+<p class="content-p">Return a dict of word frequencies, case-insensitive.</p>
+<div class="spacer"></div>
+<p class="content-p">def word_freq(text):</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    for word in text.lower().split():</p>
+<p class="content-p">        freq[word] = freq.get(word, 0) + 1</p>
+<p class="content-p">    return freq</p>
+<div class="spacer"></div>
+<p class="content-p">print(word_freq(&quot;the cat sat on the mat&quot;))</p>
+<p class="content-p"># {&#x27;the&#x27;: 2, &#x27;cat&#x27;: 1, &#x27;sat&#x27;: 1, &#x27;on&#x27;: 1, &#x27;mat&#x27;: 1}</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 9 — Check if String Contains Only Digits</p>
+<p class="content-p">Without using isdigit() — use a loop and ord().</p>
+<div class="spacer"></div>
+<p class="content-p">def all_digits(s):</p>
+<p class="content-p">    return all(ord(&#x27;0&#x27;) &lt;= ord(ch) &lt;= ord(&#x27;9&#x27;) for ch in s) and len(s) &gt; 0</p>
+<div class="spacer"></div>
+<p class="content-p">print(all_digits(&quot;12345&quot;))    # True</p>
+<p class="content-p">print(all_digits(&quot;123a5&quot;))    # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 10 — String Compression</p>
+<p class="content-p">Replace consecutive repeated characters with char + count.</p>
+<div class="spacer"></div>
+<p class="content-p">def compress(s):</p>
+<p class="content-p">    if not s:</p>
+<p class="content-p">        return &quot;&quot;</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    count = 1</p>
+<p class="content-p">    for i in range(1, len(s)):</p>
+<p class="content-p">        if s[i] == s[i-1]:</p>
+<p class="content-p">            count += 1</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            result.append(s[i-1] + (str(count) if count &gt; 1 else &quot;&quot;))</p>
+<p class="content-p">            count = 1</p>
+<p class="content-p">    result.append(s[-1] + (str(count) if count &gt; 1 else &quot;&quot;))</p>
+<p class="content-p">    return &#x27;&#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">print(compress(&quot;aabcccdddd&quot;))   # a2bc3d4</p>
+<p class="content-p">print(compress(&quot;abcd&quot;))         # abcd</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 11 — Email Validator (Basic)</p>
+<p class="content-p">Check if a string looks like a valid email (contains exactly one @, at</p>
+<p class="content-p">least one dot after the @).</p>
+<div class="spacer"></div>
+<p class="content-p">def is_valid_email(email):</p>
+<p class="content-p">    if email.count(&quot;@&quot;) != 1:</p>
+<p class="content-p">        return False</p>
+<p class="content-p">    local, domain = email.split(&quot;@&quot;)</p>
+<p class="content-p">    return len(local) &gt; 0 and &quot;.&quot; in domain and len(domain) &gt; 2</p>
+<div class="spacer"></div>
+<p class="content-p">print(is_valid_email(&quot;user@example.com&quot;))    # True</p>
+<p class="content-p">print(is_valid_email(&quot;user@com&quot;))            # False (no dot in domain)</p>
+<p class="content-p">print(is_valid_email(&quot;userexample.com&quot;))     # False (no @)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 12 — Extract Numbers from a String</p>
+<p class="content-p">Return a list of all integer numbers found in a string.</p>
+<div class="spacer"></div>
+<p class="content-p">def extract_numbers(text):</p>
+<p class="content-p">    numbers = []</p>
+<p class="content-p">    current = &quot;&quot;</p>
+<p class="content-p">    for ch in text:</p>
+<p class="content-p">        if ch.isdigit():</p>
+<p class="content-p">            current += ch</p>
+<p class="content-p">        elif current:</p>
+<p class="content-p">            numbers.append(int(current))</p>
+<p class="content-p">            current = &quot;&quot;</p>
+<p class="content-p">    if current:</p>
+<p class="content-p">        numbers.append(int(current))</p>
+<p class="content-p">    return numbers</p>
+<div class="spacer"></div>
+<p class="content-p">print(extract_numbers(&quot;I have 3 cats and 12 dogs&quot;))   # [3, 12]</p>
+<p class="content-p">print(extract_numbers(&quot;abc100def200&quot;))                 # [100, 200]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 13 — String Formatting Practice</p>
+<p class="content-p">Format a table of students and grades using f-strings.</p>
+<div class="spacer"></div>
+<p class="content-p">students = [(&quot;Alice&quot;, 95), (&quot;Bob&quot;, 82), (&quot;Carol&quot;, 91)]</p>
+<div class="spacer"></div>
+<p class="content-p">print(f&quot;{&#x27;Name&#x27;:&lt;10} {&#x27;Score&#x27;:&gt;6}&quot;)</p>
+<p class="content-p">print(&quot;-&quot; * 18)</p>
+<p class="content-p">for name, score in students:</p>
+<p class="content-p">    print(f&quot;{name:&lt;10} {score:&gt;6}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p"># Output:</p>
+<p class="content-p"># Name        Score</p>
+<p class="content-p"># ------------------</p>
+<p class="content-p"># Alice          95</p>
+<p class="content-p"># Bob            82</p>
+<p class="content-p"># Carol          91</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 14 — Replace Vowels</p>
+<p class="content-p">Replace all vowels in a string with &#x27;*&#x27;.</p>
+<div class="spacer"></div>
+<p class="content-p">def hide_vowels(text):</p>
+<p class="content-p">    return &#x27;&#x27;.join(&#x27;*&#x27; if ch.lower() in &#x27;aeiou&#x27; else ch for ch in text)</p>
+<div class="spacer"></div>
+<p class="content-p">print(hide_vowels(&quot;Hello World&quot;))   # H<em>ll</em> W*rld</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Exercise 15 — Multiline String Parsing</p>
+<p class="content-p">Split a multiline string into a list of non-empty lines, stripped.</p>
+<div class="spacer"></div>
+<p class="content-p">data = &quot;&quot;&quot;</p>
+<p class="content-p">  Alice, 30, New York</p>
+<p class="content-p">  Bob, 25, Los Angeles</p>
+<div class="spacer"></div>
+<p class="content-p">  Carol, 28, Chicago</p>
+<div class="spacer"></div>
+<p class="content-p">&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">lines = [line.strip() for line in data.splitlines() if line.strip()]</p>
+<p class="content-p">for line in lines:</p>
+<p class="content-p">    name, age, city = line.split(&quot;, &quot;)</p>
+<p class="content-p">    print(f&quot;Name: {name}, Age: {age}, City: {city}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Reverse Words in a String</p>
+<p class="content-p">Handle extra spaces, return words in reverse order, single-space separated.</p>
+<div class="spacer"></div>
+<p class="content-p">def reverse_words(s):</p>
+<p class="content-p">    return &#x27; &#x27;.join(s.split()[::-1])</p>
+<div class="spacer"></div>
+<p class="content-p">print(reverse_words(&quot;  Hello World  &quot;))   # World Hello</p>
+<p class="content-p">print(reverse_words(&quot;sky is blue&quot;))       # blue is sky</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 2 — Count Vowels and Consonants</p>
+<p class="content-p">Return a tuple (vowels, consonants) for all letters in the string.</p>
+<div class="spacer"></div>
+<p class="content-p">def count_vowels_consonants(s):</p>
+<p class="content-p">    vowels = consonants = 0</p>
+<p class="content-p">    for ch in s.lower():</p>
+<p class="content-p">        if ch.isalpha():</p>
+<p class="content-p">            if ch in &quot;aeiou&quot;:</p>
+<p class="content-p">                vowels += 1</p>
+<p class="content-p">            else:</p>
+<p class="content-p">                consonants += 1</p>
+<p class="content-p">    return (vowels, consonants)</p>
+<div class="spacer"></div>
+<p class="content-p">print(count_vowels_consonants(&quot;Hello World&quot;))   # (3, 7)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 3 — Check Palindrome (Ignoring Spaces and Punctuation)</p>
+<p class="content-p">Already shown in Exercise 3 — extend with test cases.</p>
+<div class="spacer"></div>
+<p class="content-p">test_cases = [</p>
+<p class="content-p">    (&quot;racecar&quot;, True),</p>
+<p class="content-p">    (&quot;Was it a car or a cat I saw&quot;, True),</p>
+<p class="content-p">    (&quot;hello&quot;, False),</p>
+<p class="content-p">    (&quot;No lemon no melon&quot;, True),</p>
+<p class="content-p">]</p>
+<div class="spacer"></div>
+<p class="content-p">def is_palindrome(s):</p>
+<p class="content-p">    cleaned = &#x27;&#x27;.join(ch.lower() for ch in s if ch.isalnum())</p>
+<p class="content-p">    return cleaned == cleaned[::-1]</p>
+<div class="spacer"></div>
+<p class="content-p">for text, expected in test_cases:</p>
+<p class="content-p">    result = is_palindrome(text)</p>
+<p class="content-p">    status = &quot;PASS&quot; if result == expected else &quot;FAIL&quot;</p>
+<p class="content-p">    print(f&quot;[{status}] is_palindrome(&#x27;{text}&#x27;) = {result}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 4 — Title Case with Small Word Exceptions</p>
+<p class="content-p">Words like &quot;a&quot;, &quot;an&quot;, &quot;the&quot;, &quot;of&quot; should stay lowercase (unless first word).</p>
+<div class="spacer"></div>
+<p class="content-p">def smart_title_case(s):</p>
+<p class="content-p">    small = {&quot;a&quot;, &quot;an&quot;, &quot;the&quot;, &quot;of&quot;, &quot;in&quot;, &quot;on&quot;, &quot;at&quot;, &quot;but&quot;, &quot;or&quot;, &quot;nor&quot;}</p>
+<p class="content-p">    words = s.split()</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for i, word in enumerate(words):</p>
+<p class="content-p">        if i == 0 or word.lower() not in small:</p>
+<p class="content-p">            result.append(word.capitalize())</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            result.append(word.lower())</p>
+<p class="content-p">    return &#x27; &#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">print(smart_title_case(&quot;the lord of the rings&quot;))</p>
+<p class="content-p"># The Lord of the Rings</p>
+<p class="content-p">print(smart_title_case(&quot;a tale of two cities&quot;))</p>
+<p class="content-p"># A Tale of Two Cities</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 5 — Caesar Cipher (Bidirectional)</p>
+<p class="content-p">Full encode/decode with shift validation.</p>
+<div class="spacer"></div>
+<p class="content-p">def caesar(text, shift, mode=&quot;encode&quot;):</p>
+<p class="content-p">    if mode == &quot;decode&quot;:</p>
+<p class="content-p">        shift = -shift</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for ch in text:</p>
+<p class="content-p">        if ch.isalpha():</p>
+<p class="content-p">            base = ord(&#x27;A&#x27;) if ch.isupper() else ord(&#x27;a&#x27;)</p>
+<p class="content-p">            result.append(chr((ord(ch) - base + shift) % 26 + base))</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            result.append(ch)</p>
+<p class="content-p">    return &#x27;&#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">message = &quot;Meet me at midnight!&quot;</p>
+<p class="content-p">encoded = caesar(message, 13)</p>
+<p class="content-p">decoded = caesar(encoded, 13, &quot;decode&quot;)</p>
+<p class="content-p">print(f&quot;Original: {message}&quot;)</p>
+<p class="content-p">print(f&quot;Encoded:  {encoded}&quot;)</p>
+<p class="content-p">print(f&quot;Decoded:  {decoded}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 6 — Longest Word in a Sentence</p>
+<p class="content-p">Return the longest word; on tie, return the first one encountered.</p>
+<div class="spacer"></div>
+<p class="content-p">def longest_word(sentence):</p>
+<p class="content-p">    words = sentence.split()</p>
+<p class="content-p">    return max(words, key=len) if words else &quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">print(longest_word(&quot;I love programming in Python&quot;))   # programming</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 7 — String Rotation Check</p>
+<p class="content-p">Check if s2 is a rotation of s1 (&quot;abcde&quot; → &quot;cdeab&quot;).</p>
+<div class="spacer"></div>
+<p class="content-p">def is_rotation(s1, s2):</p>
+<p class="content-p">    if len(s1) != len(s2):</p>
+<p class="content-p">        return False</p>
+<p class="content-p">    return s2 in (s1 + s1)</p>
+<div class="spacer"></div>
+<p class="content-p">print(is_rotation(&quot;abcde&quot;, &quot;cdeab&quot;))   # True</p>
+<p class="content-p">print(is_rotation(&quot;abcde&quot;, &quot;abced&quot;))   # False</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 8 — Count Sentences</p>
+<p class="content-p">Count the number of sentences (split on &#x27;.&#x27;, &#x27;!&#x27;, &#x27;?&#x27;).</p>
+<div class="spacer"></div>
+<p class="content-p">def count_sentences(text):</p>
+<p class="content-p">    return sum(1 for ch in text if ch in &quot;.!?&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">print(count_sentences(&quot;Hello! How are you? I am fine.&quot;))   # 3</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 9 — Remove Duplicate Words</p>
+<p class="content-p">Remove duplicate words from a sentence while preserving order.</p>
+<div class="spacer"></div>
+<p class="content-p">def remove_duplicate_words(sentence):</p>
+<p class="content-p">    seen = set()</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for word in sentence.split():</p>
+<p class="content-p">        lower_word = word.lower()</p>
+<p class="content-p">        if lower_word not in seen:</p>
+<p class="content-p">            seen.add(lower_word)</p>
+<p class="content-p">            result.append(word)</p>
+<p class="content-p">    return &#x27; &#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">print(remove_duplicate_words(&quot;the cat sat on the mat the cat&quot;))</p>
+<p class="content-p"># the cat sat on mat</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 10 — URL Slug Generator</p>
+<p class="content-p">Convert a title to a URL slug (lowercase, spaces to hyphens, alphanumeric only).</p>
+<div class="spacer"></div>
+<p class="content-p">def slugify(title):</p>
+<p class="content-p">    title = title.lower().strip()</p>
+<p class="content-p">    slug = []</p>
+<p class="content-p">    for ch in title:</p>
+<p class="content-p">        if ch.isalnum():</p>
+<p class="content-p">            slug.append(ch)</p>
+<p class="content-p">        elif ch in &quot; -_&quot;:</p>
+<p class="content-p">            if slug and slug[-1] != &#x27;-&#x27;:</p>
+<p class="content-p">                slug.append(&#x27;-&#x27;)</p>
+<p class="content-p">    # Remove trailing hyphen</p>
+<p class="content-p">    while slug and slug[-1] == &#x27;-&#x27;:</p>
+<p class="content-p">        slug.pop()</p>
+<p class="content-p">    return &#x27;&#x27;.join(slug)</p>
+<div class="spacer"></div>
+<p class="content-p">print(slugify(&quot;Hello, World! This is a Test&quot;))</p>
+<p class="content-p"># hello-world-this-is-a-test</p>
+<p class="content-p">print(slugify(&quot;  Python 3.9 -- What&#x27;s New?  &quot;))</p>
+<p class="content-p"># python-39-whats-new</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 11 — Find All Substrings</p>
+<p class="content-p">Given a string and pattern, return list of starting indices of all occurrences.</p>
+<div class="spacer"></div>
+<p class="content-p">def find_all(text, pattern):</p>
+<p class="content-p">    indices = []</p>
+<p class="content-p">    start = 0</p>
+<p class="content-p">    while True:</p>
+<p class="content-p">        idx = text.find(pattern, start)</p>
+<p class="content-p">        if idx == -1:</p>
+<p class="content-p">            break</p>
+<p class="content-p">        indices.append(idx)</p>
+<p class="content-p">        start = idx + 1</p>
+<p class="content-p">    return indices</p>
+<div class="spacer"></div>
+<p class="content-p">print(find_all(&quot;abcabcabc&quot;, &quot;abc&quot;))   # [0, 3, 6]</p>
+<p class="content-p">print(find_all(&quot;aaaa&quot;, &quot;aa&quot;))         # [0, 1, 2]</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 12 — Capitalize Sentences</p>
+<p class="content-p">Capitalize the first letter after each sentence-ending punctuation.</p>
+<div class="spacer"></div>
+<p class="content-p">def capitalize_sentences(text):</p>
+<p class="content-p">    result = list(text.lower())</p>
+<p class="content-p">    capitalize_next = True</p>
+<p class="content-p">    for i, ch in enumerate(result):</p>
+<p class="content-p">        if capitalize_next and ch.isalpha():</p>
+<p class="content-p">            result[i] = ch.upper()</p>
+<p class="content-p">            capitalize_next = False</p>
+<p class="content-p">        if ch in &#x27;.!?&#x27;:</p>
+<p class="content-p">            capitalize_next = True</p>
+<p class="content-p">    return &#x27;&#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">text = &quot;hello world. how are you? i am fine! great.&quot;</p>
+<p class="content-p">print(capitalize_sentences(text))</p>
+<p class="content-p"># Hello world. How are you? I am fine! Great.</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 13 — Truncate String</p>
+<p class="content-p">Shorten a string to max_length characters; add &quot;...&quot; if truncated.</p>
+<div class="spacer"></div>
+<p class="content-p">def truncate(text, max_length):</p>
+<p class="content-p">    if len(text) &lt;= max_length:</p>
+<p class="content-p">        return text</p>
+<p class="content-p">    return text[:max_length - 3] + &quot;...&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">print(truncate(&quot;Hello, World!&quot;, 10))   # Hello, ...</p>
+<p class="content-p">print(truncate(&quot;Hi&quot;, 10))              # Hi</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 14 — ROT13 Encoder</p>
+<p class="content-p">Special case of Caesar cipher with shift=13 (self-inverse).</p>
+<div class="spacer"></div>
+<p class="content-p">def rot13(text):</p>
+<p class="content-p">    result = []</p>
+<p class="content-p">    for ch in text:</p>
+<p class="content-p">        if &#x27;a&#x27; &lt;= ch &lt;= &#x27;z&#x27;:</p>
+<p class="content-p">            result.append(chr((ord(ch) - ord(&#x27;a&#x27;) + 13) % 26 + ord(&#x27;a&#x27;)))</p>
+<p class="content-p">        elif &#x27;A&#x27; &lt;= ch &lt;= &#x27;Z&#x27;:</p>
+<p class="content-p">            result.append(chr((ord(ch) - ord(&#x27;A&#x27;) + 13) % 26 + ord(&#x27;A&#x27;)))</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            result.append(ch)</p>
+<p class="content-p">    return &#x27;&#x27;.join(result)</p>
+<div class="spacer"></div>
+<p class="content-p">print(rot13(&quot;Hello, World!&quot;))   # Uryyb, Jbeyq!</p>
+<p class="content-p">print(rot13(&quot;Uryyb, Jbeyq!&quot;))  # Hello, World!  ← self-inverse!</p>
+<div class="spacer"></div>
+<p class="content-p">----------------------------------------------------------------------</p>
+<p class="content-p">Problem 15 — String Statistics</p>
+<p class="content-p">Given a text, return a summary dict with char count, word count, sentence</p>
+<p class="content-p">count, average word length, and unique words.</p>
+<div class="spacer"></div>
+<p class="content-p">def text_statistics(text):</p>
+<p class="content-p">    words = text.split()</p>
+<p class="content-p">    sentences = sum(1 for ch in text if ch in &quot;.!?&quot;)</p>
+<p class="content-p">    alpha_chars = [ch for ch in text if ch.isalpha()]</p>
+<p class="content-p">    avg_word_len = (sum(len(w.strip(&quot;.,!?;:&quot;)) for w in words)</p>
+<p class="content-p">                    / len(words)) if words else 0</p>
+<div class="spacer"></div>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;char_count&quot;:     len(text),</p>
+<p class="content-p">        &quot;alpha_count&quot;:    len(alpha_chars),</p>
+<p class="content-p">        &quot;word_count&quot;:     len(words),</p>
+<p class="content-p">        &quot;sentence_count&quot;: sentences,</p>
+<p class="content-p">        &quot;unique_words&quot;:   len(set(w.lower().strip(&quot;.,!?&quot;) for w in words)),</p>
+<p class="content-p">        &quot;avg_word_len&quot;:   round(avg_word_len, 2)</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">sample = &quot;Python is great. Python is powerful. I love Python!&quot;</p>
+<p class="content-p">stats = text_statistics(sample)</p>
+<p class="content-p">for key, val in stats.items():</p>
+<p class="content-p">    print(f&quot;  {key}: {val}&quot;)</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== TEXT ANALYZER ===</p>
+<p class="content-p">Input a paragraph, output detailed statistics and analysis.</p>
+<div class="spacer"></div>
+<p class="content-p"># text_analyzer.py</p>
+<div class="spacer"></div>
+<p class="content-p">import string</p>
+<div class="spacer"></div>
+<p class="content-p">def clean_word(word):</p>
+<p class="content-p">    &quot;&quot;&quot;Remove punctuation from a word.&quot;&quot;&quot;</p>
+<p class="content-p">    return word.strip(string.punctuation).lower()</p>
+<div class="spacer"></div>
+<p class="content-p">def count_characters(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Return counts of alphabetic, digit, space, and other chars.&quot;&quot;&quot;</p>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;total&quot;:      len(text),</p>
+<p class="content-p">        &quot;alphabetic&quot;: sum(1 for c in text if c.isalpha()),</p>
+<p class="content-p">        &quot;digits&quot;:     sum(1 for c in text if c.isdigit()),</p>
+<p class="content-p">        &quot;spaces&quot;:     sum(1 for c in text if c.isspace()),</p>
+<p class="content-p">        &quot;other&quot;:      sum(1 for c in text</p>
+<p class="content-p">                          if not c.isalpha() and not c.isdigit()</p>
+<p class="content-p">                          and not c.isspace())</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">def count_words(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Return total words and unique words.&quot;&quot;&quot;</p>
+<p class="content-p">    raw_words = text.split()</p>
+<p class="content-p">    cleaned = [clean_word(w) for w in raw_words if clean_word(w)]</p>
+<p class="content-p">    return {</p>
+<p class="content-p">        &quot;total&quot;:  len(cleaned),</p>
+<p class="content-p">        &quot;unique&quot;: len(set(cleaned))</p>
+<p class="content-p">    }</p>
+<div class="spacer"></div>
+<p class="content-p">def count_sentences(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Count sentences (split on .!?).&quot;&quot;&quot;</p>
+<p class="content-p">    return sum(1 for ch in text if ch in &quot;.!?&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">def word_frequency(text, top_n=5):</p>
+<p class="content-p">    &quot;&quot;&quot;Return top N most frequent words as sorted list of (word, count).&quot;&quot;&quot;</p>
+<p class="content-p">    freq = {}</p>
+<p class="content-p">    for word in text.split():</p>
+<p class="content-p">        w = clean_word(word)</p>
+<p class="content-p">        if w:</p>
+<p class="content-p">            freq[w] = freq.get(w, 0) + 1</p>
+<p class="content-p">    sorted_words = sorted(freq.items(), key=lambda x: x[1], reverse=True)</p>
+<p class="content-p">    return sorted_words[:top_n]</p>
+<div class="spacer"></div>
+<p class="content-p">def longest_shortest_words(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Return the longest and shortest words.&quot;&quot;&quot;</p>
+<p class="content-p">    words = [clean_word(w) for w in text.split() if clean_word(w)]</p>
+<p class="content-p">    if not words:</p>
+<p class="content-p">        return None, None</p>
+<p class="content-p">    return max(words, key=len), min(words, key=len)</p>
+<div class="spacer"></div>
+<p class="content-p">def average_word_length(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Return average word length.&quot;&quot;&quot;</p>
+<p class="content-p">    words = [clean_word(w) for w in text.split() if clean_word(w)]</p>
+<p class="content-p">    if not words:</p>
+<p class="content-p">        return 0</p>
+<p class="content-p">    return round(sum(len(w) for w in words) / len(words), 2)</p>
+<div class="spacer"></div>
+<p class="content-p">def count_vowels_consonants(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Count vowels and consonants separately.&quot;&quot;&quot;</p>
+<p class="content-p">    vowels = consonants = 0</p>
+<p class="content-p">    for ch in text.lower():</p>
+<p class="content-p">        if ch in &quot;aeiou&quot;:</p>
+<p class="content-p">            vowels += 1</p>
+<p class="content-p">        elif ch.isalpha():</p>
+<p class="content-p">            consonants += 1</p>
+<p class="content-p">    return vowels, consonants</p>
+<div class="spacer"></div>
+<p class="content-p">def analyze_text(text):</p>
+<p class="content-p">    &quot;&quot;&quot;Run full analysis and print report.&quot;&quot;&quot;</p>
+<p class="content-p">    print(&quot;\n&quot; + &quot;=&quot; * 55)</p>
+<p class="content-p">    print(&quot;          TEXT ANALYZER REPORT&quot;)</p>
+<p class="content-p">    print(&quot;=&quot; * 55)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Character analysis</p>
+<p class="content-p">    chars = count_characters(text)</p>
+<p class="content-p">    print(&quot;\n--- CHARACTER ANALYSIS ---&quot;)</p>
+<p class="content-p">    print(f&quot;  Total characters:      {chars[&#x27;total&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;  Alphabetic characters: {chars[&#x27;alphabetic&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;  Digits:                {chars[&#x27;digits&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;  Spaces:                {chars[&#x27;spaces&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;  Other (punctuation):   {chars[&#x27;other&#x27;]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Word analysis</p>
+<p class="content-p">    words = count_words(text)</p>
+<p class="content-p">    print(&quot;\n--- WORD ANALYSIS ---&quot;)</p>
+<p class="content-p">    print(f&quot;  Total words:  {words[&#x27;total&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;  Unique words: {words[&#x27;unique&#x27;]}&quot;)</p>
+<p class="content-p">    print(f&quot;  Avg word len: {average_word_length(text)} chars&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    longest, shortest = longest_shortest_words(text)</p>
+<p class="content-p">    print(f&quot;  Longest word: &#x27;{longest}&#x27;&quot;)</p>
+<p class="content-p">    print(f&quot;  Shortest word: &#x27;{shortest}&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Sentence analysis</p>
+<p class="content-p">    sents = count_sentences(text)</p>
+<p class="content-p">    print(&quot;\n--- SENTENCE ANALYSIS ---&quot;)</p>
+<p class="content-p">    print(f&quot;  Sentence count: {sents}&quot;)</p>
+<p class="content-p">    if sents &gt; 0:</p>
+<p class="content-p">        avg_words_per_sent = round(words[&#x27;total&#x27;] / sents, 1)</p>
+<p class="content-p">        print(f&quot;  Avg words/sentence: {avg_words_per_sent}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Vowel/Consonant</p>
+<p class="content-p">    v, c = count_vowels_consonants(text)</p>
+<p class="content-p">    print(&quot;\n--- VOWELS &amp; CONSONANTS ---&quot;)</p>
+<p class="content-p">    print(f&quot;  Vowels:     {v}&quot;)</p>
+<p class="content-p">    print(f&quot;  Consonants: {c}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Top 5 words</p>
+<p class="content-p">    print(&quot;\n--- TOP 5 MOST FREQUENT WORDS ---&quot;)</p>
+<p class="content-p">    for word, count in word_frequency(text, 5):</p>
+<p class="content-p">        bar = &quot;#&quot; * count</p>
+<p class="content-p">        print(f&quot;  {word:&lt;15} {count:&gt;3}  {bar}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    print(&quot;=&quot; * 55)</p>
+<div class="spacer"></div>
+<p class="content-p">def main():</p>
+<p class="content-p">    print(&quot;Welcome to Text Analyzer!&quot;)</p>
+<p class="content-p">    print(&quot;Enter/paste your text below.&quot;)</p>
+<p class="content-p">    print(&quot;(Enter a blank line twice to finish)\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">    lines = []</p>
+<p class="content-p">    blank_count = 0</p>
+<p class="content-p">    while blank_count &lt; 2:</p>
+<p class="content-p">        line = input()</p>
+<p class="content-p">        if line == &quot;&quot;:</p>
+<p class="content-p">            blank_count += 1</p>
+<p class="content-p">        else:</p>
+<p class="content-p">            blank_count = 0</p>
+<p class="content-p">            lines.append(line)</p>
+<div class="spacer"></div>
+<p class="content-p">    text = &#x27; &#x27;.join(lines)</p>
+<p class="content-p">    if not text.strip():</p>
+<p class="content-p">        print(&quot;No text provided.&quot;)</p>
+<p class="content-p">        return</p>
+<div class="spacer"></div>
+<p class="content-p">    analyze_text(text)</p>
+<div class="spacer"></div>
+<p class="content-p">    # Save report to file</p>
+<p class="content-p">    save = input(&quot;\nSave report to &#x27;analysis_report.txt&#x27;? (y/n): &quot;)</p>
+<p class="content-p">    if save.lower() == &#x27;y&#x27;:</p>
+<p class="content-p">        with open(&quot;analysis_report.txt&quot;, &quot;w&quot;) as f:</p>
+<p class="content-p">            f.write(&quot;TEXT ANALYZED:\n&quot;)</p>
+<p class="content-p">            f.write(text + &quot;\n\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;Word count: {count_words(text)[&#x27;total&#x27;]}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;Char count: {len(text)}\n&quot;)</p>
+<p class="content-p">            f.write(f&quot;Sentences:  {count_sentences(text)}\n&quot;)</p>
+<p class="content-p">            f.write(&quot;Top words:\n&quot;)</p>
+<p class="content-p">            for word, count in word_frequency(text, 5):</p>
+<p class="content-p">                f.write(f&quot;  {word}: {count}\n&quot;)</p>
+<p class="content-p">        print(&quot;Report saved to &#x27;analysis_report.txt&#x27;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">if __name__ == &quot;__main__&quot;:</p>
+<p class="content-p">    main()</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== DAYS 1–6 QUICK RECAP ===</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1 — Basics: variables, types, operators, input/print</p>
+<p class="content-p">Day 2 — Conditionals: if/elif/else, logical operators, ternary</p>
+<p class="content-p">Day 3 — Loops: for, while, break, continue, nested loops</p>
+<p class="content-p">Day 4 — Functions: def, parameters, return, scope, <em>args, </em>*kwargs</p>
+<p class="content-p">Day 5 — Lists &amp; Tuples: indexing, slicing, methods, comprehensions</p>
+<p class="content-p">Day 6 — Dicts &amp; Sets: key-value storage, set operations, comprehensions</p>
+<div class="spacer"></div>
+<p class="content-p">STRING quick reference:</p>
+<p class="content-p">  s.upper()    s.lower()    s.title()    s.strip()</p>
+<p class="content-p">  s.split()    s.join()     s.replace()  s.find()</p>
+<p class="content-p">  s.startswith()  s.endswith()  s.count()  s.isdigit()</p>
+<p class="content-p">  s[start:stop:step]   f&quot;text {variable}&quot;</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">=== WATCH OUT! COMMON STRING MISTAKES ===</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 1 — Treating strings as mutable</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    s = &quot;hello&quot;</p>
+<p class="content-p">    s[0] = &quot;H&quot;   # TypeError!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    s = &quot;H&quot; + s[1:]   # creates new string &quot;Hello&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 2 — Off-by-one in slicing</p>
+<p class="content-p">  s = &quot;Python&quot;</p>
+<p class="content-p">  WRONG: print(s[0:6])  is fine, but s[0:7] just returns to end</p>
+<p class="content-p">  The stop index is EXCLUDED. s[0:6] gives &quot;Python&quot; (all 6 chars)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 3 — Using + to join many strings (performance issue)</p>
+<p class="content-p">  WRONG:</p>
+<p class="content-p">    result = &quot;&quot;</p>
+<p class="content-p">    for word in words:</p>
+<p class="content-p">        result += word + &quot; &quot;   # creates many intermediate strings!</p>
+<p class="content-p">  RIGHT:</p>
+<p class="content-p">    result = &quot; &quot;.join(words)</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 4 — .split() vs .split(&quot; &quot;)</p>
+<p class="content-p">  &quot;hello   world&quot;.split()     → [&#x27;hello&#x27;, &#x27;world&#x27;]  (handles ANY whitespace)</p>
+<p class="content-p">  &quot;hello   world&quot;.split(&quot; &quot;)  → [&#x27;hello&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;world&#x27;]  (exact split)</p>
+<p class="content-p">  For tokenizing, use .split() without arguments.</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 5 — Forgetting .strip() on user input</p>
+<p class="content-p">  name = input(&quot;Name: &quot;)      # user types &quot;  Alice  &quot;</p>
+<p class="content-p">  name == &quot;Alice&quot;             # False! The spaces are still there.</p>
+<p class="content-p">  name = input(&quot;Name: &quot;).strip()  # Now it works correctly.</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 6 — Index out of range</p>
+<p class="content-p">  s = &quot;Hi&quot;</p>
+<p class="content-p">  s[5]   # IndexError!</p>
+<p class="content-p">  Use .find() which returns -1, or check len() first.</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 7 — Using == for case-insensitive comparison</p>
+<p class="content-p">  WRONG: if user_input == &quot;Yes&quot;:   # misses &quot;yes&quot;, &quot;YES&quot;, &quot;YeS&quot;</p>
+<p class="content-p">  RIGHT: if user_input.lower() == &quot;yes&quot;:</p>
+<div class="spacer"></div>
+<p class="content-p">Mistake 8 — f-string with nested quotes</p>
+<p class="content-p">  WRONG: f&quot;Hello {&quot;Alice&quot;}&quot;  # SyntaxError</p>
+<p class="content-p">  RIGHT: name = &quot;Alice&quot;; f&quot;Hello {name}&quot;</p>
+<p class="content-p">  Or use different quote styles: f&#x27;Hello {&quot;Alice&quot;}&#x27;</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">Official Documentation:</p>
+<p class="content-p">  - Python string methods: https://docs.python.org/3/library/stdtypes.html#string-methods</p>
+<p class="content-p">  - str.format() mini-language: https://docs.python.org/3/library/string.html#formatspec</p>
+<div class="spacer"></div>
+<p class="content-p">Practice Problems:</p>
+<p class="content-p">  - HackerRank: &quot;Python Strings&quot; section</p>
+<p class="content-p">    https://www.hackerrank.com/domains/python?filters%5Bsubdomains%5D%5B%5D=py-strings</p>
+<p class="content-p">  - LeetCode: &quot;Reverse String&quot; (#344), &quot;Valid Palindrome&quot; (#125),</p>
+<p class="content-p">    &quot;Longest Common Prefix&quot; (#14)</p>
+<p class="content-p">    https://leetcode.com/problems/reverse-string/</p>
+<p class="content-p">    https://leetcode.com/problems/valid-palindrome/</p>
+<p class="content-p">  - Codewars: &quot;String Manipulation&quot; katas (6-7 kyu)</p>
+<p class="content-p">    https://www.codewars.com/kata/search/python?q=string</p>
+<div class="spacer"></div>
+<p class="content-p">Video Resources:</p>
+<p class="content-p">  - Corey Schafer: Python String Formatting</p>
+<p class="content-p">    https://www.youtube.com/watch?v=vTX3IwquFkc</p>
+<p class="content-p">  - CS Dojo: Python String Tutorial</p>
+<p class="content-p">    https://www.youtube.com/watch?v=k9TUPpGqYTo</p>
+<div class="spacer"></div>
+<p class="content-p">Reading:</p>
+<p class="content-p">  - Real Python: &quot;Python String Formatting Best Practices&quot;</p>
+<p class="content-p">    https://realpython.com/python-string-formatting/</p>
+<p class="content-p">  - Real Python: &quot;Strings and Character Data in Python&quot;</p>
+<p class="content-p">    https://realpython.com/python-strings/</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">--------------------------------------------------------------------------------</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">--------------------------------------------------------------------------------</p>
+<div class="spacer"></div>
+<p class="content-p">After completing Day 7 you can:</p>
+<p class="content-p">  [x] Slice strings with full mastery of [start:stop:step]</p>
+<p class="content-p">  [x] Use all common string methods without referencing docs</p>
+<p class="content-p">  [x] Format output professionally using f-strings</p>
+<p class="content-p">  [x] Write case-insensitive comparisons and input validation</p>
+<p class="content-p">  [x] Reverse strings, check palindromes, implement Caesar cipher</p>
+<p class="content-p">  [x] Split, join, strip, and replace strings confidently</p>
+<p class="content-p">  [x] Build a multi-function Text Analyzer application</p>
+<p class="content-p">  [x] Explain string immutability and why it matters</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">================================================================================</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day6.html" class="nav-btn prev-btn">&#8592; Day 6</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day8.html" class="nav-btn next-btn">Day 8 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

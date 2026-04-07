@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3: Loops: for & while | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #0D9488;
+    --week-dark: #0F766E;
+    --week-light: #CCFBF1;
+    --week-bg: #F0FDFA;
+    --week-border: #99F6E4;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html" class="active"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#CCFBF1;color:#0F766E">Week 1: Foundations</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:20%;background:#0D9488"></div></div>
+        <span class="progress-label">3/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#0F766E,#0D9488)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 3</div>
+        <h1 class="day-title">Loops: for & while</h1>
+        <p class="day-week">Week 1: Foundations</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 3, you will be able to:</p>
+<p class="content-p">  1. Use a for loop to iterate over a sequence of values.</p>
+<p class="content-p">  2. Generate numeric sequences with range(start, stop, step).</p>
+<p class="content-p">  3. Use a while loop for condition-based repetition.</p>
+<p class="content-p">  4. Control loop execution with break, continue, and pass.</p>
+<p class="content-p">  5. Write nested loops for multi-dimensional patterns.</p>
+<p class="content-p">  6. Use the loop else clause.</p>
+<p class="content-p">  7. Iterate over strings and track index with enumerate().</p>
+<p class="content-p">  8. Build programs that repeat logic: patterns, tables, games.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">── 1. FOR LOOP ────────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  The for loop iterates over each item in a sequence (list, string, range…).</p>
+<div class="spacer"></div>
+<p class="content-p">      for variable in iterable:</p>
+<p class="content-p">          # body executes once per item</p>
+<div class="spacer"></div>
+<p class="content-p">  Examples:</p>
+<p class="content-p">      for i in [1, 2, 3, 4, 5]:</p>
+<p class="content-p">          print(i)</p>
+<div class="spacer"></div>
+<p class="content-p">      for ch in &quot;Python&quot;:</p>
+<p class="content-p">          print(ch)</p>
+<div class="spacer"></div>
+<p class="content-p">      for _ in range(3):      # _ = conventional variable when value unused</p>
+<p class="content-p">          print(&quot;Hello!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">── 2. RANGE() ────────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  range(stop)             → 0 to stop-1</p>
+<p class="content-p">  range(start, stop)      → start to stop-1</p>
+<p class="content-p">  range(start, stop, step)→ start to stop-1, incrementing by step</p>
+<div class="spacer"></div>
+<p class="content-p">      range(5)         → 0, 1, 2, 3, 4</p>
+<p class="content-p">      range(1, 6)      → 1, 2, 3, 4, 5</p>
+<p class="content-p">      range(0, 10, 2)  → 0, 2, 4, 6, 8</p>
+<p class="content-p">      range(10, 0, -1) → 10, 9, 8, 7, 6, 5, 4, 3, 2, 1</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ range(5) does NOT include 5 — it stops before stop.</p>
+<div class="spacer"></div>
+<p class="content-p">      # Sum 1 to 100</p>
+<p class="content-p">      total = 0</p>
+<p class="content-p">      for i in range(1, 101):</p>
+<p class="content-p">          total += i</p>
+<p class="content-p">      print(total)   # 5050</p>
+<div class="spacer"></div>
+<p class="content-p">── 3. WHILE LOOP ──────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Repeats as long as a condition is True.</p>
+<div class="spacer"></div>
+<p class="content-p">      while condition:</p>
+<p class="content-p">          # body</p>
+<div class="spacer"></div>
+<p class="content-p">      count = 0</p>
+<p class="content-p">      while count &lt; 5:</p>
+<p class="content-p">          print(count)</p>
+<p class="content-p">          count += 1    # CRUCIAL: must update, or you get an infinite loop!</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT: Forgetting to update the loop variable creates an infinite loop.</p>
+<p class="content-p">  Press Ctrl+C to interrupt a running program.</p>
+<div class="spacer"></div>
+<p class="content-p">  Use for when you know the number of iterations.</p>
+<p class="content-p">  Use while when you loop until a condition changes.</p>
+<div class="spacer"></div>
+<p class="content-p">── 4. BREAK, CONTINUE, PASS ──────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  break     — exit the loop immediately</p>
+<p class="content-p">      for i in range(10):</p>
+<p class="content-p">          if i == 5:</p>
+<p class="content-p">              break</p>
+<p class="content-p">          print(i)    # prints 0 1 2 3 4</p>
+<div class="spacer"></div>
+<p class="content-p">  continue  — skip the rest of the current iteration, go to next</p>
+<p class="content-p">      for i in range(10):</p>
+<p class="content-p">          if i % 2 == 0:</p>
+<p class="content-p">              continue</p>
+<p class="content-p">          print(i)    # prints 1 3 5 7 9 (odd numbers)</p>
+<div class="spacer"></div>
+<p class="content-p">  pass      — placeholder; does nothing; prevents empty-body error</p>
+<p class="content-p">      for i in range(5):</p>
+<p class="content-p">          pass        # valid, but does nothing — used as a stub</p>
+<div class="spacer"></div>
+<p class="content-p">── 5. LOOP WITH ELSE ─────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  The else block runs when the loop completes normally (not via break).</p>
+<div class="spacer"></div>
+<p class="content-p">      for i in range(2, n):</p>
+<p class="content-p">          if n % i == 0:</p>
+<p class="content-p">              print(f&quot;{n} is not prime&quot;)</p>
+<p class="content-p">              break</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(f&quot;{n} is prime&quot;)   # runs if break was never hit</p>
+<div class="spacer"></div>
+<p class="content-p">── 6. NESTED LOOPS ────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  A loop inside another loop. Inner loop completes fully for each outer step.</p>
+<div class="spacer"></div>
+<p class="content-p">      for i in range(1, 4):</p>
+<p class="content-p">          for j in range(1, 4):</p>
+<p class="content-p">              print(f&quot;{i} × {j} = {i*j}&quot;, end=&quot;   &quot;)</p>
+<p class="content-p">          print()   # newline after each row</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ Be careful with nested loops and large ranges — complexity grows quickly.</p>
+<p class="content-p">    Two nested loops over n items = O(n²) operations.</p>
+<div class="spacer"></div>
+<p class="content-p">── 7. ENUMERATE() ────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Get both the index and the value while looping:</p>
+<div class="spacer"></div>
+<p class="content-p">      fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</p>
+<p class="content-p">      for index, fruit in enumerate(fruits):</p>
+<p class="content-p">          print(f&quot;{index}: {fruit}&quot;)</p>
+<p class="content-p">      # 0: apple</p>
+<p class="content-p">      # 1: banana</p>
+<p class="content-p">      # 2: cherry</p>
+<div class="spacer"></div>
+<p class="content-p">      # Start counting from 1:</p>
+<p class="content-p">      for i, fruit in enumerate(fruits, start=1):</p>
+<p class="content-p">          print(f&quot;{i}. {fruit}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">── 8. ITERATING OVER STRINGS ─────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">      word = &quot;Python&quot;</p>
+<p class="content-p">      for char in word:</p>
+<p class="content-p">          print(char, end=&quot;-&quot;)    # P-y-t-h-o-n-</p>
+<div class="spacer"></div>
+<p class="content-p">      # Count vowels:</p>
+<p class="content-p">      vowels = &quot;aeiouAEIOU&quot;</p>
+<p class="content-p">      count = 0</p>
+<p class="content-p">      for ch in word:</p>
+<p class="content-p">          if ch in vowels:</p>
+<p class="content-p">              count += 1</p>
+<p class="content-p">      print(f&quot;Vowels in &#x27;{word}&#x27;: {count}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Print 1 to 10</p>
+<p class="content-p">  for i in range(1, 11):</p>
+<p class="content-p">      print(i)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 2 — Sum of 1 to N</p>
+<p class="content-p">  n = int(input(&quot;N: &quot;))</p>
+<p class="content-p">  total = 0</p>
+<p class="content-p">  for i in range(1, n + 1):</p>
+<p class="content-p">      total += i</p>
+<p class="content-p">  print(f&quot;Sum of 1 to {n} = {total}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 3 — Multiplication table</p>
+<p class="content-p">  n = int(input(&quot;Table for: &quot;))</p>
+<p class="content-p">  for i in range(1, 11):</p>
+<p class="content-p">      print(f&quot;{n} × {i:2d} = {n * i:3d}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 4 — Factorial with for loop</p>
+<p class="content-p">  n = int(input(&quot;n: &quot;))</p>
+<p class="content-p">  fact = 1</p>
+<p class="content-p">  for i in range(2, n + 1):</p>
+<p class="content-p">      fact *= i</p>
+<p class="content-p">  print(f&quot;{n}! = {fact}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 5 — Countdown with while</p>
+<p class="content-p">  n = int(input(&quot;Start countdown from: &quot;))</p>
+<p class="content-p">  while n &gt;= 0:</p>
+<p class="content-p">      print(n)</p>
+<p class="content-p">      n -= 1</p>
+<p class="content-p">  print(&quot;Blast off!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 6 — Collect until sentinel</p>
+<p class="content-p">  numbers = []</p>
+<p class="content-p">  print(&quot;Enter numbers (type &#x27;done&#x27; to stop):&quot;)</p>
+<p class="content-p">  while True:</p>
+<p class="content-p">      val = input(&quot;&gt; &quot;)</p>
+<p class="content-p">      if val.lower() == &quot;done&quot;:</p>
+<p class="content-p">          break</p>
+<p class="content-p">      numbers.append(float(val))</p>
+<p class="content-p">  print(f&quot;Numbers: {numbers}&quot;)</p>
+<p class="content-p">  print(f&quot;Sum: {sum(numbers):.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 7 — Skip multiples of 3</p>
+<p class="content-p">  for i in range(1, 21):</p>
+<p class="content-p">      if i % 3 == 0:</p>
+<p class="content-p">          continue</p>
+<p class="content-p">      print(i, end=&quot; &quot;)</p>
+<p class="content-p">  print()</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 8 — Reverse a string with loop</p>
+<p class="content-p">  word = input(&quot;Word: &quot;)</p>
+<p class="content-p">  reversed_word = &quot;&quot;</p>
+<p class="content-p">  for ch in word:</p>
+<p class="content-p">      reversed_word = ch + reversed_word</p>
+<p class="content-p">  print(f&quot;Reversed: {reversed_word}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 9 — Count vowels</p>
+<p class="content-p">  text = input(&quot;Text: &quot;)</p>
+<p class="content-p">  count = sum(1 for ch in text if ch.lower() in &quot;aeiou&quot;)</p>
+<p class="content-p">  print(f&quot;Vowels: {count}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 10 — Star pattern (right triangle)</p>
+<p class="content-p">  n = int(input(&quot;Rows: &quot;))</p>
+<p class="content-p">  for i in range(1, n + 1):</p>
+<p class="content-p">      print(&quot;<em> &quot; </em> i)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 11 — Number pattern</p>
+<p class="content-p">  n = int(input(&quot;Rows: &quot;))</p>
+<p class="content-p">  for i in range(1, n + 1):</p>
+<p class="content-p">      for j in range(1, i + 1):</p>
+<p class="content-p">          print(j, end=&quot; &quot;)</p>
+<p class="content-p">      print()</p>
+<p class="content-p">  # 1</p>
+<p class="content-p">  # 1 2</p>
+<p class="content-p">  # 1 2 3</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 12 — Loop with else (find item)</p>
+<p class="content-p">  fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;date&quot;]</p>
+<p class="content-p">  target = input(&quot;Search: &quot;).lower()</p>
+<p class="content-p">  for fruit in fruits:</p>
+<p class="content-p">      if fruit == target:</p>
+<p class="content-p">          print(f&quot;Found: {fruit}&quot;)</p>
+<p class="content-p">          break</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(f&quot;{target} not in list&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 13 — Enumerate() usage</p>
+<p class="content-p">  menu = [&quot;Pizza&quot;, &quot;Burger&quot;, &quot;Pasta&quot;, &quot;Salad&quot;]</p>
+<p class="content-p">  print(&quot;Menu:&quot;)</p>
+<p class="content-p">  for i, item in enumerate(menu, start=1):</p>
+<p class="content-p">      print(f&quot;  {i}. {item}&quot;)</p>
+<p class="content-p">  choice = int(input(&quot;Your choice: &quot;))</p>
+<p class="content-p">  print(f&quot;You selected: {menu[choice - 1]}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 14 — Prime numbers up to N</p>
+<p class="content-p">  n = int(input(&quot;Find primes up to: &quot;))</p>
+<p class="content-p">  for num in range(2, n + 1):</p>
+<p class="content-p">      for divisor in range(2, int(num**0.5) + 1):</p>
+<p class="content-p">          if num % divisor == 0:</p>
+<p class="content-p">              break</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(num, end=&quot; &quot;)</p>
+<p class="content-p">  print()</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 15 — Pyramid pattern</p>
+<p class="content-p">  n = int(input(&quot;Height: &quot;))</p>
+<p class="content-p">  for i in range(1, n + 1):</p>
+<p class="content-p">      spaces = &quot; &quot; * (n - i)</p>
+<p class="content-p">      stars  = &quot;<em> &quot; </em> i</p>
+<p class="content-p">      print(spaces + stars)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Print list elements (HackerRank Python — Print Function)</p>
+<p class="content-p">  Link: https://www.hackerrank.com/challenges/python-print</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input())</p>
+<p class="content-p">  print(*range(1, n + 1), sep=&quot;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 2 — Sum of digits</p>
+<p class="content-p">  Task: Read an integer; print the sum of its digits.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = abs(int(input(&quot;Number: &quot;)))</p>
+<p class="content-p">  total = 0</p>
+<p class="content-p">  while n &gt; 0:</p>
+<p class="content-p">      total += n % 10</p>
+<p class="content-p">      n //= 10</p>
+<p class="content-p">  print(f&quot;Digit sum: {total}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 3 — Reverse a number</p>
+<p class="content-p">  Task: Read an integer; print it reversed (e.g., 1234 → 4321).</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n   = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">  rev = 0</p>
+<p class="content-p">  tmp = abs(n)</p>
+<p class="content-p">  while tmp &gt; 0:</p>
+<p class="content-p">      rev = rev * 10 + tmp % 10</p>
+<p class="content-p">      tmp //= 10</p>
+<p class="content-p">  print(rev if n &gt;= 0 else -rev)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 4 — Armstrong numbers up to 1000</p>
+<p class="content-p">  Task: An Armstrong number equals the sum of its digits each raised</p>
+<p class="content-p">        to the power of the number of digits. Print all up to 1000.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  for n in range(1, 1001):</p>
+<p class="content-p">      digits = str(n)</p>
+<p class="content-p">      if sum(int(d) ** len(digits) for d in digits) == n:</p>
+<p class="content-p">          print(n, end=&quot; &quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 5 — Multiplication table (full, HackerRank concept)</p>
+<p class="content-p">  Task: Print a 10×10 multiplication table.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  for i in range(1, 11):</p>
+<p class="content-p">      row = &quot;  &quot;.join(f&quot;{i*j:3d}&quot; for j in range(1, 11))</p>
+<p class="content-p">      print(row)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 6 — GCD with Euclidean algorithm (while loop)</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  a = int(input(&quot;a: &quot;))</p>
+<p class="content-p">  b = int(input(&quot;b: &quot;))</p>
+<p class="content-p">  while b:</p>
+<p class="content-p">      a, b = b, a % b</p>
+<p class="content-p">  print(f&quot;GCD: {a}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 7 — Fibonacci sequence up to N terms</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input(&quot;Terms: &quot;))</p>
+<p class="content-p">  a, b = 0, 1</p>
+<p class="content-p">  for _ in range(n):</p>
+<p class="content-p">      print(a, end=&quot; &quot;)</p>
+<p class="content-p">      a, b = b, a + b</p>
+<p class="content-p">  print()</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 8 — Count occurrences of a digit</p>
+<p class="content-p">  Task: Read a number and a digit; count how many times digit appears.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  num   = input(&quot;Number: &quot;)</p>
+<p class="content-p">  digit = input(&quot;Digit to count: &quot;)</p>
+<p class="content-p">  print(f&quot;&#x27;{digit}&#x27; appears {num.count(digit)} time(s) in {num}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 9 — Palindrome checker (using loop)</p>
+<p class="content-p">  Task: Read a word; check if it reads the same forwards and backwards.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  word = input(&quot;Word: &quot;).lower().replace(&quot; &quot;, &quot;&quot;)</p>
+<p class="content-p">  is_palindrome = True</p>
+<p class="content-p">  for i in range(len(word) // 2):</p>
+<p class="content-p">      if word[i] != word[-(i + 1)]:</p>
+<p class="content-p">          is_palindrome = False</p>
+<p class="content-p">          break</p>
+<p class="content-p">  print(&quot;Palindrome!&quot; if is_palindrome else &quot;Not a palindrome.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 10 — LeetCode #9 concept: Palindrome Number</p>
+<p class="content-p">  Task: Without converting to string, check if an integer is a palindrome.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input(&quot;Number: &quot;))</p>
+<p class="content-p">  if n &lt; 0:</p>
+<p class="content-p">      print(&quot;Not palindrome (negative)&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      original = n</p>
+<p class="content-p">      rev = 0</p>
+<p class="content-p">      tmp = n</p>
+<p class="content-p">      while tmp &gt; 0:</p>
+<p class="content-p">          rev = rev * 10 + tmp % 10</p>
+<p class="content-p">          tmp //= 10</p>
+<p class="content-p">      print(&quot;Palindrome&quot; if original == rev else &quot;Not palindrome&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 11 — Star staircase (HackerRank Staircase)</p>
+<p class="content-p">  Link: https://www.hackerrank.com/challenges/staircase</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input(&quot;n: &quot;))</p>
+<p class="content-p">  for i in range(1, n + 1):</p>
+<p class="content-p">      print(&quot; &quot; <em> (n - i) + &quot;#&quot; </em> i)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 12 — Collatz conjecture</p>
+<p class="content-p">  Task: Start with any positive integer. If even, divide by 2.</p>
+<p class="content-p">        If odd, multiply by 3 and add 1. Repeat until reaching 1.</p>
+<p class="content-p">        Print the sequence and number of steps.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input(&quot;Start: &quot;))</p>
+<p class="content-p">  steps = 0</p>
+<p class="content-p">  while n != 1:</p>
+<p class="content-p">      print(n, end=&quot; → &quot;)</p>
+<p class="content-p">      n = n // 2 if n % 2 == 0 else 3 * n + 1</p>
+<p class="content-p">      steps += 1</p>
+<p class="content-p">  print(f&quot;1  ({steps} steps)&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 13 — Nested loop: times tables HTML-style grid</p>
+<p class="content-p">  Task: Print all products from 1×1 to 5×5 in grid form.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  for i in range(1, 6):</p>
+<p class="content-p">      for j in range(1, 6):</p>
+<p class="content-p">          print(f&quot;{i*j:3}&quot;, end=&quot;&quot;)</p>
+<p class="content-p">      print()</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 14 — Number guessing (practice run without random — user sets answer)</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  secret = int(input(&quot;Set secret number (1-100): &quot;))</p>
+<p class="content-p">  attempts = 0</p>
+<p class="content-p">  while True:</p>
+<p class="content-p">      guess = int(input(&quot;Guess: &quot;))</p>
+<p class="content-p">      attempts += 1</p>
+<p class="content-p">      if guess &lt; secret:</p>
+<p class="content-p">          print(&quot;Too low!&quot;)</p>
+<p class="content-p">      elif guess &gt; secret:</p>
+<p class="content-p">          print(&quot;Too high!&quot;)</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(f&quot;Correct! Found in {attempts} attempt(s).&quot;)</p>
+<p class="content-p">          break</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 15 — LeetCode concept: Count primes below N (Sieve idea)</p>
+<p class="content-p">  Task: Count primes below N.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input(&quot;N: &quot;))</p>
+<p class="content-p">  is_prime = [True] * n</p>
+<p class="content-p">  if n &gt; 0: is_prime[0] = False</p>
+<p class="content-p">  if n &gt; 1: is_prime[1] = False</p>
+<p class="content-p">  for i in range(2, int(n**0.5) + 1):</p>
+<p class="content-p">      if is_prime[i]:</p>
+<p class="content-p">          for j in range(i*i, n, i):</p>
+<p class="content-p">              is_prime[j] = False</p>
+<p class="content-p">  print(f&quot;Primes below {n}: {sum(is_prime)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  PROJECT: Number Guessing Game</p>
+<p class="content-p">  ──────────────────────────────</p>
+<p class="content-p">  Computer picks a random number 1–100. Player gets 7 attempts.</p>
+<p class="content-p">  After each guess: &quot;Too low&quot;, &quot;Too high&quot;, or &quot;Correct!&quot;.</p>
+<p class="content-p">  After winning: shows number of attempts and whether it&#x27;s a record.</p>
+<div class="spacer"></div>
+<p class="content-p">  import random</p>
+<div class="spacer"></div>
+<p class="content-p">  # ── Number Guessing Game ─────────────────────────────────</p>
+<p class="content-p">  print(&quot;=&quot; * 45)</p>
+<p class="content-p">  print(&quot;        NUMBER GUESSING GAME&quot;)</p>
+<p class="content-p">  print(&quot;=&quot; * 45)</p>
+<p class="content-p">  print(&quot;I&#x27;m thinking of a number between 1 and 100.&quot;)</p>
+<p class="content-p">  print(&quot;You have 7 attempts. Good luck!\n&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  secret   = random.randint(1, 100)</p>
+<p class="content-p">  max_tries = 7</p>
+<p class="content-p">  attempts = 0</p>
+<p class="content-p">  won      = False</p>
+<div class="spacer"></div>
+<p class="content-p">  while attempts &lt; max_tries:</p>
+<p class="content-p">      remaining = max_tries - attempts</p>
+<p class="content-p">      try:</p>
+<p class="content-p">          guess = int(input(f&quot;Attempt {attempts+1}/{max_tries} — Your guess: &quot;))</p>
+<p class="content-p">      except ValueError:</p>
+<p class="content-p">          print(&quot;  Please enter a valid integer.&quot;)</p>
+<p class="content-p">          continue</p>
+<div class="spacer"></div>
+<p class="content-p">      attempts += 1</p>
+<div class="spacer"></div>
+<p class="content-p">      if guess &lt; 1 or guess &gt; 100:</p>
+<p class="content-p">          print(&quot;  Out of range — guess between 1 and 100.&quot;)</p>
+<p class="content-p">          attempts -= 1   # don&#x27;t penalise invalid input</p>
+<p class="content-p">          continue</p>
+<div class="spacer"></div>
+<p class="content-p">      if guess &lt; secret:</p>
+<p class="content-p">          diff = secret - guess</p>
+<p class="content-p">          hint = &quot;Very close!&quot; if diff &lt;= 5 else &quot;Too low.&quot;</p>
+<p class="content-p">          print(f&quot;  {hint}&quot;)</p>
+<p class="content-p">      elif guess &gt; secret:</p>
+<p class="content-p">          diff = guess - secret</p>
+<p class="content-p">          hint = &quot;Very close!&quot; if diff &lt;= 5 else &quot;Too high.&quot;</p>
+<p class="content-p">          print(f&quot;  {hint}&quot;)</p>
+<p class="content-p">      else:</p>
+<p class="content-p">          print(f&quot;\n  <strong><em> Correct! The number was {secret}. </strong></em>&quot;)</p>
+<p class="content-p">          print(f&quot;  You got it in {attempts} attempt(s).&quot;)</p>
+<p class="content-p">          if attempts == 1:</p>
+<p class="content-p">              print(&quot;  Incredible — first try!&quot;)</p>
+<p class="content-p">          elif attempts &lt;= 3:</p>
+<p class="content-p">              print(&quot;  Excellent strategy!&quot;)</p>
+<p class="content-p">          won = True</p>
+<p class="content-p">          break</p>
+<div class="spacer"></div>
+<p class="content-p">  if not won:</p>
+<p class="content-p">      print(f&quot;\n  Out of attempts. The number was {secret}. Better luck next time!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  print(&quot;=&quot; * 45)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Day 1-2 Rapid Recap:</p>
+<p class="content-p">  Q1. What is 9 % 4?                          (A: 1)</p>
+<p class="content-p">  Q2. What does bool(&quot;&quot;) return?              (A: False)</p>
+<p class="content-p">  Q3. What does 10 // 3 return?               (A: 3)</p>
+<p class="content-p">  Q4. Ternary: label = &quot;pass&quot; if score &gt;= 50 else &quot;fail&quot; — write it in one line.</p>
+<p class="content-p">  Q5. Fix: x = input(); y = x + 1            (A: x = int(input()); y = x + 1)</p>
+<div class="spacer"></div>
+<p class="content-p">Day 3 New Quiz:</p>
+<p class="content-p">  Q1. What does range(3, 10, 2) produce?</p>
+<p class="content-p">  Q2. What keyword skips the current iteration?</p>
+<p class="content-p">  Q3. What keyword exits a loop immediately?</p>
+<p class="content-p">  Q4. When does the loop else block execute?</p>
+<p class="content-p">  Q5. Write a while loop that prints 10 down to 1.</p>
+<div class="spacer"></div>
+<p class="content-p">  Answers (Day 3):</p>
+<p class="content-p">  A1. 3, 5, 7, 9</p>
+<p class="content-p">  A2. continue</p>
+<p class="content-p">  A3. break</p>
+<p class="content-p">  A4. When the loop finishes without hitting a break statement.</p>
+<p class="content-p">  A5. n = 10</p>
+<p class="content-p">      while n &gt;= 1:</p>
+<p class="content-p">          print(n)</p>
+<p class="content-p">          n -= 1</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Off-by-one with range</p>
+<p class="content-p">        for i in range(10):   # gives 0–9, not 1–10</p>
+<p class="content-p">    Fix: range(1, 11) for 1 through 10.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Infinite loop (forgetting to update variable)</p>
+<p class="content-p">        n = 5</p>
+<p class="content-p">        while n &gt; 0:</p>
+<p class="content-p">            print(n)   # forgot n -= 1 → runs forever</p>
+<p class="content-p">    Fix: always update the loop variable inside the body.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Modifying loop variable without effect</p>
+<p class="content-p">        for i in range(5):</p>
+<p class="content-p">            i += 10    # does nothing — Python reassigns i each iteration</p>
+<p class="content-p">    Fix: if you need to skip values, use continue with a condition instead.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Confusing for and while use cases</p>
+<p class="content-p">    Use for when you know the number of iterations.</p>
+<p class="content-p">    Use while when you loop until something changes.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Misunderstanding loop else</p>
+<p class="content-p">    The else block runs if the loop completed without break.</p>
+<p class="content-p">    If you only put it without the for/while, it will not behave as expected.</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ range stop is exclusive</p>
+<p class="content-p">        range(1, 5) → 1, 2, 3, 4   (NOT 5)</p>
+<p class="content-p">    Always say &quot;up to but not including stop&quot;.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  • Python Docs — for Statements:</p>
+<p class="content-p">    https://docs.python.org/3/tutorial/controlflow.html#for-statements</p>
+<p class="content-p">  • Python Docs — range():</p>
+<p class="content-p">    https://docs.python.org/3/library/stdtypes.html#range</p>
+<p class="content-p">  • HackerRank — Loops challenge:</p>
+<p class="content-p">    https://www.hackerrank.com/challenges/python-loops</p>
+<p class="content-p">  • Bro Code — Python Loops (YouTube):</p>
+<p class="content-p">    https://www.youtube.com/watch?v=KWgYha0clzw</p>
+<p class="content-p">  • Real Python — Python for Loops:</p>
+<p class="content-p">    https://realpython.com/python-for-loop/</p>
+<p class="content-p">  • Real Python — Python while Loops:</p>
+<p class="content-p">    https://realpython.com/python-while-loop/</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  By the end of Day 3 you can:</p>
+<p class="content-p">  → Repeat code with for and while loops.</p>
+<p class="content-p">  → Generate numeric sequences precisely using range().</p>
+<p class="content-p">  → Control loop flow with break, continue, and pass.</p>
+<p class="content-p">  → Use nested loops to produce multi-dimensional output.</p>
+<p class="content-p">  → Iterate strings and use enumerate() for indexed loops.</p>
+<p class="content-p">  → Build an interactive guessing game with loop logic and user feedback.</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">################################################################################</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <a href="day2.html" class="nav-btn prev-btn">&#8592; Day 2</a>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day4.html" class="nav-btn next-btn">Day 4 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1: Variables & Data Types | 15-Day Python Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --week-primary: #0D9488;
+    --week-dark: #0F766E;
+    --week-light: #CCFBF1;
+    --week-bg: #F0FDFA;
+    --week-border: #99F6E4;
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#1E1E2E"/>
+          <text x="14" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#A78BFA">Py</text>
+        </svg>
+        <span>Python Mastery</span>
+      </a>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Close sidebar">&#10005;</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="day1.html" class="active"><span class="day-dot" style="background:#0D9488"></span>Day 1: Variables & Data Types</a>
+<a href="day2.html"><span class="day-dot" style="background:#0D9488"></span>Day 2: Conditional Statements</a>
+<a href="day3.html"><span class="day-dot" style="background:#0D9488"></span>Day 3: Loops: for & while</a>
+<a href="day4.html"><span class="day-dot" style="background:#0D9488"></span>Day 4: Functions & Scope</a>
+<a href="day5.html"><span class="day-dot" style="background:#0D9488"></span>Day 5: Lists & Tuples</a>
+<a href="day6.html"><span class="day-dot" style="background:#7C3AED"></span>Day 6: Dictionaries & Sets</a>
+<a href="day7.html"><span class="day-dot" style="background:#7C3AED"></span>Day 7: Strings Deep Dive</a>
+<a href="day8.html"><span class="day-dot" style="background:#7C3AED"></span>Day 8: File Handling</a>
+<a href="day9.html"><span class="day-dot" style="background:#7C3AED"></span>Day 9: Exception Handling</a>
+<a href="day10.html"><span class="day-dot" style="background:#7C3AED"></span>Day 10: OOP Part I</a>
+<a href="day11.html"><span class="day-dot" style="background:#EA580C"></span>Day 11: OOP Part II</a>
+<a href="day12.html"><span class="day-dot" style="background:#EA580C"></span>Day 12: Modules & Standard Library</a>
+<a href="day13.html"><span class="day-dot" style="background:#EA580C"></span>Day 13: Algorithms: Searching & Sorting</a>
+<a href="day14.html"><span class="day-dot" style="background:#EA580C"></span>Day 14: Pythonic Patterns</a>
+<a href="day15.html"><span class="day-dot" style="background:#EA580C"></span>Day 15: Capstone Projects</a>
+
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span class="week-badge" style="background:#CCFBF1;color:#0F766E">Week 1: Foundations</span>
+      </div>
+      <div class="day-progress">
+        <div class="progress-bar"><div class="progress-fill" style="width:7%;background:#0D9488"></div></div>
+        <span class="progress-label">1/15</span>
+      </div>
+    </div>
+
+    <!-- Day Header -->
+    <header class="day-header" style="background:linear-gradient(135deg,#0F766E,#0D9488)">
+      <div class="day-header-inner">
+        <div class="day-badge">Day 1</div>
+        <h1 class="day-title">Variables & Data Types</h1>
+        <p class="day-week">Week 1: Foundations</p>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="sections-container">
+      
+        <section class="day-section" id="objectives">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#127919;</span>
+                <span class="section-label">Learning Objectives</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">By the end of Day 1, you will be able to:</p>
+<p class="content-p">  1. Understand what a variable is and how to create one in Python.</p>
+<p class="content-p">  2. Identify and use Python&#x27;s five fundamental data types: int, float, str, bool, and NoneType.</p>
+<p class="content-p">  3. Use the type() function to inspect any value or variable.</p>
+<p class="content-p">  4. Convert between types using int(), float(), str(), and bool().</p>
+<p class="content-p">  5. Perform arithmetic using Python&#x27;s operators: +, -, <em>, /, //, %, </em>*.</p>
+<p class="content-p">  6. Display output with print() and format strings using f-strings.</p>
+<p class="content-p">  7. Collect user input with the input() function.</p>
+<p class="content-p">  8. Build a simple terminal-based calculator.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section" id="concepts">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128218;</span>
+                <span class="section-label">Concepts</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">── 1. VARIABLES ──────────────────────────────────────────────────────────────</p>
+<p class="content-p">A variable is a named container that holds a value in memory.</p>
+<p class="content-p">Python uses dynamic typing — you don&#x27;t declare a type, Python infers it.</p>
+<div class="spacer"></div>
+<p class="content-p">    # Assigning variables</p>
+<p class="content-p">    name = &quot;Alice&quot;</p>
+<p class="content-p">    age = 25</p>
+<p class="content-p">    height = 1.68</p>
+<p class="content-p">    is_student = True</p>
+<div class="spacer"></div>
+<p class="content-p">Rules for variable names:</p>
+<p class="content-p">  • Must start with a letter or underscore (_), NOT a digit.</p>
+<p class="content-p">  • Can contain letters, digits, underscores.</p>
+<p class="content-p">  • Case-sensitive: age ≠ Age ≠ AGE</p>
+<p class="content-p">  • Cannot be a Python keyword (if, for, while, True, False, None, etc.)</p>
+<div class="spacer"></div>
+<p class="content-p">  ✔  my_name = &quot;Bob&quot;</p>
+<p class="content-p">  ✔  _score = 100</p>
+<p class="content-p">  ✔  player2 = &quot;Alice&quot;</p>
+<p class="content-p">  ✘  2player = &quot;Alice&quot;   # SyntaxError — starts with digit</p>
+<p class="content-p">  ✘  for = 5             # SyntaxError — keyword</p>
+<div class="spacer"></div>
+<p class="content-p">── 2. DATA TYPES ──────────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  int   — whole numbers (positive, negative, zero)</p>
+<p class="content-p">          x = 42</p>
+<p class="content-p">          y = -7</p>
+<p class="content-p">          z = 0</p>
+<div class="spacer"></div>
+<p class="content-p">  float — decimal (floating-point) numbers</p>
+<p class="content-p">          pi = 3.14159</p>
+<p class="content-p">          temp = -0.5</p>
+<p class="content-p">          big = 1.5e6   # scientific notation: 1,500,000.0</p>
+<div class="spacer"></div>
+<p class="content-p">  str   — text, enclosed in single or double quotes</p>
+<p class="content-p">          greeting = &quot;Hello, World!&quot;</p>
+<p class="content-p">          letter = &#x27;A&#x27;</p>
+<p class="content-p">          multi = &quot;&quot;&quot;This is a</p>
+<p class="content-p">          multi-line string.&quot;&quot;&quot;</p>
+<div class="spacer"></div>
+<p class="content-p">  bool  — True or False (capital T and F in Python)</p>
+<p class="content-p">          logged_in = True</p>
+<p class="content-p">          is_admin = False</p>
+<div class="spacer"></div>
+<p class="content-p">  NoneType — represents the absence of a value</p>
+<p class="content-p">          result = None</p>
+<div class="spacer"></div>
+<p class="content-p">  TIP: Use type() to check a value&#x27;s type:</p>
+<p class="content-p">          print(type(42))        # &lt;class &#x27;int&#x27;&gt;</p>
+<p class="content-p">          print(type(3.14))      # &lt;class &#x27;float&#x27;&gt;</p>
+<p class="content-p">          print(type(&quot;hi&quot;))      # &lt;class &#x27;str&#x27;&gt;</p>
+<p class="content-p">          print(type(True))      # &lt;class &#x27;bool&#x27;&gt;</p>
+<p class="content-p">          print(type(None))      # &lt;class &#x27;NoneType&#x27;&gt;</p>
+<div class="spacer"></div>
+<p class="content-p">── 3. TYPE CONVERSION ─────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  int(&quot;42&quot;)       →  42       (string to integer)</p>
+<p class="content-p">  int(3.99)       →  3        (float to int — TRUNCATES, does not round)</p>
+<p class="content-p">  float(&quot;3.14&quot;)   →  3.14</p>
+<p class="content-p">  float(7)        →  7.0</p>
+<p class="content-p">  str(100)        →  &quot;100&quot;</p>
+<p class="content-p">  str(True)       →  &quot;True&quot;</p>
+<p class="content-p">  bool(0)         →  False    (0 is falsy)</p>
+<p class="content-p">  bool(1)         →  True     (any non-zero number is truthy)</p>
+<p class="content-p">  bool(&quot;&quot;)        →  False    (empty string is falsy)</p>
+<p class="content-p">  bool(&quot;hello&quot;)   →  True</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT!</p>
+<p class="content-p">  int(&quot;3.14&quot;) raises a ValueError — you cannot convert a decimal string</p>
+<p class="content-p">  directly to int. You must go through float first:</p>
+<p class="content-p">      int(float(&quot;3.14&quot;))  →  3</p>
+<div class="spacer"></div>
+<p class="content-p">── 4. ARITHMETIC OPERATORS ───────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Operator  Name                  Example       Result</p>
+<p class="content-p">  --------  --------------------  ------------  ------</p>
+<p class="content-p">  +         Addition              5 + 3         8</p>
+<p class="content-p">  -         Subtraction           10 - 4        6</p>
+<p class="content-p">  <em>         Multiplication        3 </em> 7         21</p>
+<p class="content-p">  /         Division              10 / 3        3.3333...  (always float)</p>
+<p class="content-p">  //        Floor (integer) div   10 // 3       3</p>
+<p class="content-p">  %         Modulo (remainder)    10 % 3        1</p>
+<p class="content-p">  <strong>        Exponentiation        2 </strong> 8        256</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT! Integer division with //</p>
+<p class="content-p">      10 // 3  →  3     (not 3.33)</p>
+<p class="content-p">      -7 // 2  →  -4    (floors toward negative infinity)</p>
+<div class="spacer"></div>
+<p class="content-p">  Order of operations: <em>* &gt; </em> / // % &gt; + -</p>
+<p class="content-p">  Use parentheses to control order:</p>
+<p class="content-p">      2 + 3 * 4   →  14    (multiplication first)</p>
+<p class="content-p">      (2 + 3) * 4 →  20</p>
+<div class="spacer"></div>
+<p class="content-p">── 5. PRINT() AND F-STRINGS ──────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  Basic print:</p>
+<p class="content-p">      print(&quot;Hello, World!&quot;)</p>
+<p class="content-p">      print(42)</p>
+<p class="content-p">      print(3.14, &quot;hello&quot;, True)   # multiple values separated by space</p>
+<div class="spacer"></div>
+<p class="content-p">  String concatenation (careful with types!):</p>
+<p class="content-p">      name = &quot;Alice&quot;</p>
+<p class="content-p">      print(&quot;Hello, &quot; + name)      # OK</p>
+<p class="content-p">      print(&quot;Age: &quot; + 25)          # TypeError! Can&#x27;t concat str and int</p>
+<p class="content-p">      print(&quot;Age: &quot; + str(25))     # OK — convert first</p>
+<div class="spacer"></div>
+<p class="content-p">  f-strings (recommended — clean and readable):</p>
+<p class="content-p">      name = &quot;Alice&quot;</p>
+<p class="content-p">      age = 25</p>
+<p class="content-p">      print(f&quot;Hello, {name}! You are {age} years old.&quot;)</p>
+<p class="content-p">      # Output: Hello, Alice! You are 25 years old.</p>
+<div class="spacer"></div>
+<p class="content-p">      # Expressions inside f-strings:</p>
+<p class="content-p">      a, b = 10, 3</p>
+<p class="content-p">      print(f&quot;{a} divided by {b} = {a / b:.2f}&quot;)</p>
+<p class="content-p">      # :.2f means format as float with 2 decimal places</p>
+<p class="content-p">      # Output: 10 divided by 3 = 3.33</p>
+<div class="spacer"></div>
+<p class="content-p">  Useful print parameters:</p>
+<p class="content-p">      print(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, sep=&quot;-&quot;)    # A-B-C</p>
+<p class="content-p">      print(&quot;Hello&quot;, end=&quot; &quot;)</p>
+<p class="content-p">      print(&quot;World&quot;)                    # Hello World  (no newline between)</p>
+<div class="spacer"></div>
+<p class="content-p">── 6. INPUT() FUNCTION ────────────────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">  input() always returns a STRING, no matter what the user types.</p>
+<div class="spacer"></div>
+<p class="content-p">      name = input(&quot;Enter your name: &quot;)</p>
+<p class="content-p">      print(f&quot;Hello, {name}!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  To get numbers from input, you must convert:</p>
+<p class="content-p">      age = int(input(&quot;Enter your age: &quot;))</p>
+<p class="content-p">      height = float(input(&quot;Enter your height in meters: &quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">  ⚠ WATCH OUT!</p>
+<p class="content-p">  Forgetting to convert input is one of the most common beginner mistakes:</p>
+<p class="content-p">      x = input(&quot;Enter a number: &quot;)   # x is &quot;5&quot;, not 5</p>
+<p class="content-p">      print(x + 1)                    # TypeError: can only concatenate str to str</p>
+<p class="content-p">      # Fix:</p>
+<p class="content-p">      x = int(input(&quot;Enter a number: &quot;))</p>
+<p class="content-p">      print(x + 1)                    # 6</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-exercises" id="exercises">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9997;</span>
+                <span class="section-label">Exercises</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 1 — Declare and print variables</p>
+<p class="content-p">  # Declare one variable of each type and print them with their types</p>
+<p class="content-p">  name = &quot;Jordan&quot;</p>
+<p class="content-p">  age = 20</p>
+<p class="content-p">  gpa = 3.85</p>
+<p class="content-p">  is_enrolled = True</p>
+<p class="content-p">  nickname = None</p>
+<div class="spacer"></div>
+<p class="content-p">  print(name, type(name))</p>
+<p class="content-p">  print(age, type(age))</p>
+<p class="content-p">  print(gpa, type(gpa))</p>
+<p class="content-p">  print(is_enrolled, type(is_enrolled))</p>
+<p class="content-p">  print(nickname, type(nickname))</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 2 — Basic arithmetic</p>
+<p class="content-p">  a = 17</p>
+<p class="content-p">  b = 5</p>
+<p class="content-p">  print(a + b)    # 22</p>
+<p class="content-p">  print(a - b)    # 12</p>
+<p class="content-p">  print(a * b)    # 85</p>
+<p class="content-p">  print(a / b)    # 3.4</p>
+<p class="content-p">  print(a // b)   # 3</p>
+<p class="content-p">  print(a % b)    # 2</p>
+<p class="content-p">  print(a ** b)   # 1419857</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 3 — Swap two variables</p>
+<p class="content-p">  x = 10</p>
+<p class="content-p">  y = 20</p>
+<p class="content-p">  x, y = y, x    # Python tuple swap — no temp variable needed</p>
+<p class="content-p">  print(f&quot;x = {x}, y = {y}&quot;)   # x = 20, y = 10</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 4 — Type inspection</p>
+<p class="content-p">  values = [42, 3.14, &quot;hello&quot;, True, None, 1+2j]</p>
+<p class="content-p">  for v in values:</p>
+<p class="content-p">      print(f&quot;Value: {v!r:15}  Type: {type(v).__name__}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 5 — Type conversion chain</p>
+<p class="content-p">  s = &quot;123&quot;</p>
+<p class="content-p">  n = int(s)          # str -&gt; int</p>
+<p class="content-p">  f = float(n)        # int -&gt; float</p>
+<p class="content-p">  b = bool(n)         # int -&gt; bool</p>
+<p class="content-p">  back = str(f)       # float -&gt; str</p>
+<p class="content-p">  print(s, n, f, b, back)</p>
+<p class="content-p">  # 123  123  123.0  True  123.0</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 6 — Integer division and modulo</p>
+<p class="content-p">  # How many full weeks and remaining days in 100 days?</p>
+<p class="content-p">  total_days = 100</p>
+<p class="content-p">  weeks = total_days // 7</p>
+<p class="content-p">  remaining = total_days % 7</p>
+<p class="content-p">  print(f&quot;{total_days} days = {weeks} weeks and {remaining} days&quot;)</p>
+<p class="content-p">  # 100 days = 14 weeks and 2 days</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 7 — F-string formatting</p>
+<p class="content-p">  product = &quot;Laptop&quot;</p>
+<p class="content-p">  price = 1299.5</p>
+<p class="content-p">  discount = 0.15</p>
+<p class="content-p">  final = price * (1 - discount)</p>
+<p class="content-p">  print(f&quot;Product  : {product}&quot;)</p>
+<p class="content-p">  print(f&quot;Original : ${price:.2f}&quot;)</p>
+<p class="content-p">  print(f&quot;Discount : {discount * 100:.0f}%&quot;)</p>
+<p class="content-p">  print(f&quot;Final    : ${final:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 8 — Multi-value print with separators</p>
+<p class="content-p">  city = &quot;Tokyo&quot;</p>
+<p class="content-p">  country = &quot;Japan&quot;</p>
+<p class="content-p">  population = 13960000</p>
+<p class="content-p">  print(city, country, population, sep=&quot; | &quot;)</p>
+<p class="content-p">  # Tokyo | Japan | 13960000</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 9 — Circle calculator (no input yet)</p>
+<p class="content-p">  import math</p>
+<p class="content-p">  radius = 7</p>
+<p class="content-p">  area = math.pi <em> radius </em>* 2</p>
+<p class="content-p">  circumference = 2 <em> math.pi </em> radius</p>
+<p class="content-p">  print(f&quot;Radius        : {radius}&quot;)</p>
+<p class="content-p">  print(f&quot;Area          : {area:.4f}&quot;)</p>
+<p class="content-p">  print(f&quot;Circumference : {circumference:.4f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 10 — Input and greeting</p>
+<p class="content-p">  name = input(&quot;What is your name? &quot;)</p>
+<p class="content-p">  print(f&quot;Nice to meet you, {name}!&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 11 — Input two numbers and add them</p>
+<p class="content-p">  a = float(input(&quot;Enter first number: &quot;))</p>
+<p class="content-p">  b = float(input(&quot;Enter second number: &quot;))</p>
+<p class="content-p">  print(f&quot;{a} + {b} = {a + b}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 12 — Temperature conversion (hardcoded)</p>
+<p class="content-p">  celsius = 100</p>
+<p class="content-p">  fahrenheit = (celsius * 9 / 5) + 32</p>
+<p class="content-p">  print(f&quot;{celsius}°C = {fahrenheit}°F&quot;)   # 100°C = 212.0°F</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 13 — Input-driven temperature conversion</p>
+<p class="content-p">  celsius = float(input(&quot;Enter temperature in Celsius: &quot;))</p>
+<p class="content-p">  fahrenheit = (celsius * 9 / 5) + 32</p>
+<p class="content-p">  print(f&quot;{celsius:.1f}°C = {fahrenheit:.1f}°F&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 14 — Truthy and falsy exploration</p>
+<p class="content-p">  test_values = [0, 1, -1, 0.0, 3.14, &quot;&quot;, &quot;hello&quot;, None, True, False]</p>
+<p class="content-p">  for v in test_values:</p>
+<p class="content-p">      print(f&quot;bool({v!r}) = {bool(v)}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Exercise 15 — Four-operation calculator (user input)</p>
+<p class="content-p">  a = float(input(&quot;Enter first number:  &quot;))</p>
+<p class="content-p">  b = float(input(&quot;Enter second number: &quot;))</p>
+<p class="content-p">  print(f&quot;\nResults:&quot;)</p>
+<p class="content-p">  print(f&quot;  {a} + {b} = {a + b}&quot;)</p>
+<p class="content-p">  print(f&quot;  {a} - {b} = {a - b}&quot;)</p>
+<p class="content-p">  print(f&quot;  {a} <em> {b} = {a </em> b}&quot;)</p>
+<p class="content-p">  if b != 0:</p>
+<p class="content-p">      print(f&quot;  {a} / {b} = {a / b:.4f}&quot;)</p>
+<p class="content-p">  else:</p>
+<p class="content-p">      print(&quot;  Division by zero is undefined.&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-problems" id="problems">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128172;</span>
+                <span class="section-label">Practice Problems</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 1 — Arithmetic Operators (HackerRank Python track)</p>
+<p class="content-p">  Task: Given two integers a and b (from input), print their sum, difference,</p>
+<p class="content-p">        product, integer quotient, and remainder — each on a new line.</p>
+<p class="content-p">  Link: https://www.hackerrank.com/challenges/python-arithmetic-operators</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  a = int(input())</p>
+<p class="content-p">  b = int(input())</p>
+<p class="content-p">  print(a + b)</p>
+<p class="content-p">  print(a - b)</p>
+<p class="content-p">  print(a * b)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 2 — Print Function (HackerRank)</p>
+<p class="content-p">  Task: Print the integers 1 through n without spaces.</p>
+<p class="content-p">  Link: https://www.hackerrank.com/challenges/python-print</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input())</p>
+<p class="content-p">  print(*range(1, n + 1), sep=&quot;&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 3 — Power of a number</p>
+<p class="content-p">  Task: Read base and exponent from input. Print base ** exponent.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  base = int(input(&quot;Base: &quot;))</p>
+<p class="content-p">  exp  = int(input(&quot;Exponent: &quot;))</p>
+<p class="content-p">  print(f&quot;{base}^{exp} = {base ** exp}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 4 — Average of three numbers</p>
+<p class="content-p">  Task: Read three floats and print their average rounded to 2 decimal places.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  a = float(input())</p>
+<p class="content-p">  b = float(input())</p>
+<p class="content-p">  c = float(input())</p>
+<p class="content-p">  avg = (a + b + c) / 3</p>
+<p class="content-p">  print(f&quot;Average: {avg:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 5 — Seconds converter</p>
+<p class="content-p">  Task: Read a number of seconds; display as HH:MM:SS.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  total = int(input(&quot;Seconds: &quot;))</p>
+<p class="content-p">  hours   = total // 3600</p>
+<p class="content-p">  minutes = (total % 3600) // 60</p>
+<p class="content-p">  seconds = total % 60</p>
+<p class="content-p">  print(f&quot;{hours:02d}:{minutes:02d}:{seconds:02d}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 6 — Perimeter and area of a rectangle</p>
+<p class="content-p">  Task: Read length and width; print area and perimeter.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  l = float(input(&quot;Length: &quot;))</p>
+<p class="content-p">  w = float(input(&quot;Width: &quot;))</p>
+<p class="content-p">  print(f&quot;Area      : {l * w:.2f}&quot;)</p>
+<p class="content-p">  print(f&quot;Perimeter : {2 * (l + w):.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 7 — Body Mass Index (formula only, no conditions yet)</p>
+<p class="content-p">  Task: Read weight (kg) and height (m); compute BMI = weight / height**2.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  weight = float(input(&quot;Weight (kg): &quot;))</p>
+<p class="content-p">  height = float(input(&quot;Height (m): &quot;))</p>
+<p class="content-p">  bmi = weight / height ** 2</p>
+<p class="content-p">  print(f&quot;BMI: {bmi:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 8 — Tip calculator</p>
+<p class="content-p">  Task: Read bill amount and tip percentage; print tip amount and total.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  bill    = float(input(&quot;Bill amount: $&quot;))</p>
+<p class="content-p">  tip_pct = float(input(&quot;Tip percentage: &quot;))</p>
+<p class="content-p">  tip     = bill * tip_pct / 100</p>
+<p class="content-p">  total   = bill + tip</p>
+<p class="content-p">  print(f&quot;Tip   : ${tip:.2f}&quot;)</p>
+<p class="content-p">  print(f&quot;Total : ${total:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 9 — Distance between two points</p>
+<p class="content-p">  Task: Read (x1, y1) and (x2, y2); print Euclidean distance.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  import math</p>
+<p class="content-p">  x1, y1 = float(input(&quot;x1: &quot;)), float(input(&quot;y1: &quot;))</p>
+<p class="content-p">  x2, y2 = float(input(&quot;x2: &quot;)), float(input(&quot;y2: &quot;))</p>
+<p class="content-p">  dist = math.sqrt((x2 - x1)<strong>2 + (y2 - y1)</strong>2)</p>
+<p class="content-p">  print(f&quot;Distance: {dist:.4f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 10 — Coin change (count coins)</p>
+<p class="content-p">  Task: Given an amount in cents (e.g. 137), how many quarters, dimes,</p>
+<p class="content-p">        nickels, pennies?</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  cents = int(input(&quot;Amount in cents: &quot;))</p>
+<p class="content-p">  quarters = cents // 25; cents %= 25</p>
+<p class="content-p">  dimes    = cents // 10; cents %= 10</p>
+<p class="content-p">  nickels  = cents // 5;  cents %= 5</p>
+<p class="content-p">  pennies  = cents</p>
+<p class="content-p">  print(f&quot;Quarters: {quarters}&quot;)</p>
+<p class="content-p">  print(f&quot;Dimes   : {dimes}&quot;)</p>
+<p class="content-p">  print(f&quot;Nickels : {nickels}&quot;)</p>
+<p class="content-p">  print(f&quot;Pennies : {pennies}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 11 — Simple interest</p>
+<p class="content-p">  Task: Read principal, rate (%), years. Print SI = P<em>R</em>T/100.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  p = float(input(&quot;Principal: &quot;))</p>
+<p class="content-p">  r = float(input(&quot;Rate (%): &quot;))</p>
+<p class="content-p">  t = float(input(&quot;Years: &quot;))</p>
+<p class="content-p">  si = (p <em> r </em> t) / 100</p>
+<p class="content-p">  print(f&quot;Simple Interest: {si:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 12 — Digit sum (two-digit number)</p>
+<p class="content-p">  Task: Read a two-digit integer; print the sum of its digits.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n = int(input(&quot;Two-digit number: &quot;))</p>
+<p class="content-p">  print(f&quot;Digit sum: {n // 10 + n % 10}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 13 — Fuel cost</p>
+<p class="content-p">  Task: Read distance (km), fuel efficiency (km/L), and price per litre.</p>
+<p class="content-p">        Print total fuel cost.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  dist  = float(input(&quot;Distance (km): &quot;))</p>
+<p class="content-p">  eff   = float(input(&quot;Fuel efficiency (km/L): &quot;))</p>
+<p class="content-p">  price = float(input(&quot;Price per litre: $&quot;))</p>
+<p class="content-p">  litres = dist / eff</p>
+<p class="content-p">  cost   = litres * price</p>
+<p class="content-p">  print(f&quot;Fuel needed : {litres:.2f} L&quot;)</p>
+<p class="content-p">  print(f&quot;Total cost  : ${cost:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 14 — String repetition pattern</p>
+<p class="content-p">  Task: Read a character and a number n; print the character repeated n times</p>
+<p class="content-p">        on one line.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  ch = input(&quot;Character: &quot;)</p>
+<p class="content-p">  n  = int(input(&quot;Repeat: &quot;))</p>
+<p class="content-p">  print(ch * n)</p>
+<div class="spacer"></div>
+<p class="content-p">Problem 15 — Number split (LeetCode concept: Reverse Integer warm-up)</p>
+<p class="content-p">  Task: Read a three-digit integer. Print hundreds, tens, units digits.</p>
+<p class="content-p">  ---</p>
+<p class="content-p">  n       = int(input(&quot;Three-digit number: &quot;))</p>
+<p class="content-p">  hundreds = n // 100</p>
+<p class="content-p">  tens     = (n % 100) // 10</p>
+<p class="content-p">  units    = n % 10</p>
+<p class="content-p">  print(f&quot;Hundreds: {hundreds}&quot;)</p>
+<p class="content-p">  print(f&quot;Tens    : {tens}&quot;)</p>
+<p class="content-p">  print(f&quot;Units   : {units}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-project" id="project">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128187;</span>
+                <span class="section-label">Mini Project</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  PROJECT: Personal Info Card</p>
+<p class="content-p">  ─────────────────────────────</p>
+<p class="content-p">  The user inputs their name, age, city, height (cm), and weight (kg).</p>
+<p class="content-p">  The program prints a neatly formatted identity card, plus calculated BMI.</p>
+<div class="spacer"></div>
+<p class="content-p">  # ── Personal Info Card ──────────────────────────────────</p>
+<p class="content-p">  print(&quot;=&quot; * 45)</p>
+<p class="content-p">  print(&quot;       PERSONAL INFORMATION CARD&quot;)</p>
+<p class="content-p">  print(&quot;=&quot; * 45)</p>
+<div class="spacer"></div>
+<p class="content-p">  name   = input(&quot;Full name   : &quot;)</p>
+<p class="content-p">  age    = int(input(&quot;Age         : &quot;))</p>
+<p class="content-p">  city   = input(&quot;City        : &quot;)</p>
+<p class="content-p">  height = float(input(&quot;Height (cm) : &quot;))</p>
+<p class="content-p">  weight = float(input(&quot;Weight (kg) : &quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">  height_m = height / 100</p>
+<p class="content-p">  bmi      = weight / height_m ** 2</p>
+<p class="content-p">  birth_yr = 2025 - age   # approximate</p>
+<div class="spacer"></div>
+<p class="content-p">  print(&quot;\n&quot; + &quot;─&quot; * 45)</p>
+<p class="content-p">  print(f&quot;  Name        : {name}&quot;)</p>
+<p class="content-p">  print(f&quot;  Age         : {age} years  (born ~{birth_yr})&quot;)</p>
+<p class="content-p">  print(f&quot;  City        : {city}&quot;)</p>
+<p class="content-p">  print(f&quot;  Height      : {height} cm  ({height_m:.2f} m)&quot;)</p>
+<p class="content-p">  print(f&quot;  Weight      : {weight} kg&quot;)</p>
+<p class="content-p">  print(f&quot;  BMI         : {bmi:.1f}&quot;)</p>
+<p class="content-p">  print(&quot;─&quot; * 45)</p>
+<p class="content-p">  print(&quot;Card generated by Python Info Card v1.0&quot;)</p>
+<p class="content-p">  print(&quot;=&quot; * 45)</p>
+<div class="spacer"></div>
+<p class="content-p">  # Sample output:</p>
+<p class="content-p">  # =============================================</p>
+<p class="content-p">  #        PERSONAL INFORMATION CARD</p>
+<p class="content-p">  # =============================================</p>
+<p class="content-p">  # ─────────────────────────────────────────────</p>
+<p class="content-p">  #   Name        : Alice Tan</p>
+<p class="content-p">  #   Age         : 22 years  (born ~2003)</p>
+<p class="content-p">  #   City        : Singapore</p>
+<p class="content-p">  #   Height      : 165.0 cm  (1.65 m)</p>
+<p class="content-p">  #   Weight      : 58.0 kg</p>
+<p class="content-p">  #   BMI         : 21.3</p>
+<p class="content-p">  # ─────────────────────────────────────────────</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-revision" id="revision">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#129504;</span>
+                <span class="section-label">Revision Quiz</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">Quick Quiz — Day 1 (answer mentally, then check below)</p>
+<div class="spacer"></div>
+<p class="content-p">  Q1. What does type(3.0) return?</p>
+<p class="content-p">  Q2. What is the result of 7 // 2?</p>
+<p class="content-p">  Q3. Why does int(&quot;3.14&quot;) raise an error?</p>
+<p class="content-p">  Q4. What does input() always return, regardless of what the user types?</p>
+<p class="content-p">  Q5. Write a one-line f-string that prints: &quot;Pi is approximately 3.14&quot;</p>
+<p class="content-p">      using a variable pi = 3.14159.</p>
+<div class="spacer"></div>
+<p class="content-p">  Answers:</p>
+<p class="content-p">  A1. &lt;class &#x27;float&#x27;&gt;</p>
+<p class="content-p">  A2. 3  (floor division)</p>
+<p class="content-p">  A3. &quot;3.14&quot; contains a decimal point — int() cannot parse it directly.</p>
+<p class="content-p">      Use int(float(&quot;3.14&quot;)) = 3.</p>
+<p class="content-p">  A4. A string (str)</p>
+<p class="content-p">  A5. print(f&quot;Pi is approximately {pi:.2f}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-mistakes" id="mistakes">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9888;</span>
+                <span class="section-label">Common Mistakes</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Forgetting to convert input()</p>
+<p class="content-p">        age = input(&quot;Age: &quot;)</p>
+<p class="content-p">        next_year = age + 1     # TypeError: can only concatenate str to str</p>
+<p class="content-p">    Fix: age = int(input(&quot;Age: &quot;))</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Expecting / to give an integer</p>
+<p class="content-p">        print(7 / 2)   # 3.5  NOT 3</p>
+<p class="content-p">    Fix: use // for integer division: 7 // 2 = 3</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Concatenating str and int with +</p>
+<p class="content-p">        print(&quot;Score: &quot; + 95)    # TypeError</p>
+<p class="content-p">    Fix: print(&quot;Score: &quot; + str(95))  OR  print(f&quot;Score: {95}&quot;)</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Case-sensitive keywords</p>
+<p class="content-p">        is_valid = true     # NameError: true is not defined</p>
+<p class="content-p">    Fix: is_valid = True    # capital T</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Confusing = (assignment) with == (equality check)</p>
+<p class="content-p">        x = 5     # assigns 5 to x</p>
+<p class="content-p">        x == 5    # evaluates to True (comparison) — does NOT change x</p>
+<div class="spacer"></div>
+<p class="content-p">  ✘ Variable before assignment</p>
+<p class="content-p">        print(score)    # NameError: name &#x27;score&#x27; is not defined</p>
+<p class="content-p">        score = 100</p>
+<p class="content-p">    Fix: always assign before using.</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-resources" id="resources">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#128279;</span>
+                <span class="section-label">Resources</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  • Python Official Docs — Built-in Types:</p>
+<p class="content-p">    https://docs.python.org/3/library/stdtypes.html</p>
+<p class="content-p">  • Python Official Docs — Built-in Functions (input, print, type, int, etc.):</p>
+<p class="content-p">    https://docs.python.org/3/library/functions.html</p>
+<p class="content-p">  • freeCodeCamp — Python for Beginners (full course):</p>
+<p class="content-p">    https://www.freecodecamp.org/news/python-tutorial-for-beginners/</p>
+<p class="content-p">  • Bro Code — Python Tutorial for Beginners (YouTube playlist):</p>
+<p class="content-p">    https://www.youtube.com/playlist?list=PLZPZq0r_RZOMhCAyywfnYLlrjiVOkdAI1</p>
+<p class="content-p">  • HackerRank Python Track (start here for practice):</p>
+<p class="content-p">    https://www.hackerrank.com/domains/python</p>
+<p class="content-p">  • W3Schools Python Variables:</p>
+<p class="content-p">    https://www.w3schools.com/python/python_variables.asp</p>
+<div class="spacer"></div>
+<p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+            </div>
+        </section>
+      
+        <section class="day-section box-outcome" id="outcome">
+            <button class="section-header" onclick="toggleSection(this)" aria-expanded="true">
+                <span class="section-icon">&#9989;</span>
+                <span class="section-label">Learning Outcome</span>
+                <span class="section-chevron">&#8964;</span>
+            </button>
+            <div class="section-body">
+                <p class="content-p">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+<div class="spacer"></div>
+<p class="content-p">  By the end of Day 1 you can:</p>
+<p class="content-p">  → Store any kind of data in a named variable.</p>
+<p class="content-p">  → Identify the type of any value using type().</p>
+<p class="content-p">  → Convert safely between int, float, str, and bool.</p>
+<p class="content-p">  → Perform all basic arithmetic including integer division and modulo.</p>
+<p class="content-p">  → Display polished output using f-strings with format specifiers.</p>
+<p class="content-p">  → Accept user input and use it in calculations.</p>
+<p class="content-p">  → Build a working terminal calculator that handles all four operations.</p>
+<div class="spacer"></div>
+<div class="spacer"></div>
+<p class="content-p">################################################################################</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Day Navigation -->
+    <nav class="day-nav">
+      <span class="nav-btn disabled">&#8592; Start</span>
+      <a href="index.html" class="nav-btn home-btn">&#8962; Home</a>
+      <a href="day2.html" class="nav-btn next-btn">Day 2 &#8594;</a>
+    </nav>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
